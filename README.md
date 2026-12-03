@@ -46,3 +46,4 @@ Without `seed.json` the site opens read-only with the workbook data. Select **Re
 
 - PIC phone numbers are not in this site. `data.json` has them removed, and **Backup** leaves them out of `seed.json`, so neither file holds them. The workbook stays the only place they live.
 - PIC names, sites and job notes are still in both files. Keep the repo private (Vercel can deploy from a private repo) and share the site link only with people who should see them.
+
