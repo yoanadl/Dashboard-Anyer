@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Anyer tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a plain tracker, tables first, like the team's Google Sheet
+   IDEA the Job Pending sheet turned into a small app: same statuses, same High/Medium/Low urgency chips
+   PICTURE the Jobs table and the Timeline gantt
+   COLOUR white ground, sheet-style chips (blue in progress, red blocked, green completed, purple on hold, brown cancelled)
+   TYPE Inter throughout
+   LAYOUT tabs on top; each page is a heading, a filter row and a table; tables stack on phones */
+:root{color-scheme:light dark;--u-h:light-dark(#e06666,#d9534f);--u-m:light-dark(#f1c232,#d4a72c);--u-l:light-dark(#6aa84f,#5c9a46);--bg:light-dark(#ffffff,#1a1a1a);--panel:light-dark(#f6f6f4,#232323);--ink:light-dark(#1a1a1a,#efefef);--muted:light-dark(#666,#9c9c9c);--line:light-dark(#e3e3e0,#363636);--head:light-dark(#f1f1ee,#262626);--acc:light-dark(#1a5fd0,#5c9cff);--bad:light-dark(#b3261e,#ff6b62);--ok:light-dark(#11734b,#4cc38a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.bar1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:12px}
+.bar1 h1{font-size:20px;font-weight:600;margin:0;margin-right:auto;letter-spacing:-.01em}
+.who{font-size:12px;color:var(--muted)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:6px}
+nav.tabs a{padding:9px 12px;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;font-weight:500}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+main section{padding:20px 0 48px}
+main section[hidden]{display:none}
+h2{font-size:22px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
+h3{font-size:15px;font-weight:600;margin:0}
+.lead{color:var(--muted);margin:0;max-width:80ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin:0 0 12px}
+.block{margin-top:28px}
+.stats{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;margin:14px 0 0}
+.stats div{flex:1 1 130px;padding:10px 14px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+button,select,input,textarea{font:inherit;font-size:14px;color:var(--ink)}
+button{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:34px;cursor:pointer;font-weight:500}
+button:hover{border-color:var(--muted)}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a.btnlink{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:34px;font-weight:500;text-decoration:none;color:inherit}
+a.btnlink:hover{border-color:var(--muted)}
+button.sm{min-height:28px;padding:2px 9px;font-size:12px}
+button.danger{color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,tr:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+select,input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:34px}
+textarea{min-height:70px;resize:vertical;width:100%}
+input[type=date]{min-height:30px;padding:3px 6px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+label.f>*{color:var(--ink)}
+label.chk{display:flex;gap:8px;align-items:center;font-size:13px}
+label.chk input{min-height:auto;width:16px;height:16px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.form .wide{grid-column:1/-1}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}
+.filters input[type=search]{flex:1 1 200px}
+.count{font-size:12px;color:var(--muted)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;font-weight:600;font-size:12px;color:var(--muted);background:var(--head);border-bottom:1px solid var(--line);padding:7px 8px;white-space:nowrap}
+table.t td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t td.nw{white-space:nowrap}
+table.t tbody tr.click{cursor:pointer}
+table.t tbody tr.click:hover{background:var(--panel)}
+table.t .sub{font-size:12px;color:var(--muted)}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:1px 9px;border-radius:999px;white-space:nowrap;line-height:1.6}
+.s-notstarted{background:light-dark(#e8eaed,#3a3a3a);color:light-dark(#3c4043,#ddd)}
+.s-inprogress{background:light-dark(#bfe1f6,#0a3a5c);color:light-dark(#0a53a8,#bfe1f6)}
+.s-blocked{background:#b10202;color:#fff}
+.s-completed{background:light-dark(#d4edbc,#1d4a1a);color:light-dark(#11734b,#d4edbc)}
+.s-onhold{background:light-dark(#e6cff2,#3d2450);color:light-dark(#5a3286,#e6cff2)}
+.s-cancelled{background:#753800;color:#fff}
+.s-none{border:1px solid var(--line);color:var(--muted)}
+.u-high{background:light-dark(#ffcfc9,#5c1a14);color:light-dark(#b10202,#ffcfc9)}
+.u-medium{background:light-dark(#ffe5a0,#4d3d0a);color:light-dark(#473821,#ffe5a0)}
+.u-low{background:light-dark(#d4edbc,#1d4a1a);color:light-dark(#11734b,#d4edbc)}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-left:6px;white-space:nowrap}
+.tag.over{color:var(--bad);border-color:var(--bad)}
+.warn{color:light-dark(#9a5b00,#e5a43b);font-size:12px}
+.meter{display:flex;align-items:center;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meter i{display:block;width:60px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter i b{display:block;height:100%;background:var(--ok)}
+.hrow{display:grid;grid-template-columns:7em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:6px 0;font-size:12px}
+.hrow .n{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.sbar{display:flex;height:12px;gap:1px;border-radius:3px;overflow:hidden}
+.sbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.vbars{display:flex;gap:6px;align-items:flex-end;height:150px;padding-top:16px}
+.vbars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;font-size:11px;color:var(--muted)}
+.vbars b{display:block;width:100%;max-width:40px;background:var(--acc);border-radius:3px 3px 0 0}
+.vbars em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.board{border-collapse:separate;border-spacing:2px;font-size:12px}
+.board th{font-weight:500;color:var(--muted);text-align:left;padding:2px 6px 2px 0;white-space:nowrap}
+.board thead th.d{height:140px;vertical-align:bottom;padding:0}
+.board thead th.d span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;padding:4px 0}
+.board td.cell{width:34px;height:24px;padding:0;text-align:center}
+.board td.cell label{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:4px;cursor:pointer}
+.board td.cell input{width:16px;height:16px;min-height:0;margin:0;cursor:pointer;accent-color:var(--ok)}
+.board td.cell.na label{background:repeating-linear-gradient(135deg,var(--panel) 0 4px,var(--line) 4px 6px)}
+.board td.cell.part label{background:light-dark(#fff4d6,#3d3313)}
+.board td.cell .pv{font-size:10px;color:var(--muted);margin-left:2px}
+.board td.cell button{all:unset;cursor:pointer;font-size:10px;color:var(--muted);width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.board td.pct{padding-left:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gantt{position:relative;min-width:760px}
+.g-axis,.g-row{display:grid;grid-template-columns:260px minmax(0,1fr)}
+.g-axis{position:sticky;top:0;background:var(--head);border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+.g-axis .lab{padding:6px 8px;font-weight:600}
+.g-ticks{position:relative;height:30px}
+.g-ticks span{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);padding:2px 4px;white-space:nowrap}
+.g-ticks span.m{font-weight:600;color:var(--ink)}
+.g-row{border-bottom:1px solid var(--line);min-height:30px}
+.g-row .lab{padding:5px 8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.g-row.proj{background:var(--panel)}
+.g-row.proj .lab{font-weight:600}
+.g-row.step .lab{padding-left:22px}
+.g-track{position:relative}
+.g-grid{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);opacity:.6}
+.g-today{position:absolute;top:0;bottom:0;border-left:2px solid var(--bad);z-index:2}
+.g-bar{position:absolute;top:7px;height:16px;border-radius:4px;min-width:6px;cursor:pointer;z-index:1}
+.g-bar.proj{top:10px;height:10px;background:var(--ink)!important;opacity:.75}
+.g-bar.nostart{border-left:2px dashed currentColor}
+.g-dia{position:absolute;top:8px;width:13px;height:13px;transform:translateX(-6px) rotate(45deg);border-radius:2px;cursor:pointer;z-index:1}
+.g-row .over{color:var(--bad)}
+dialog{border:1px solid var(--line);border-radius:12px;padding:0;width:min(760px,96vw);max-height:92vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog .in{padding:18px}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.kv{display:grid;grid-template-columns:9em minmax(0,1fr);gap:3px 12px;font-size:13px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.hist{list-style:none;margin:6px 0 0;padding:0;font-size:12px}
+.hist li{padding:4px 0;border-top:1px solid var(--line)}
+.note{background:var(--panel);border-radius:8px;padding:8px 12px;font-size:13px;margin-top:12px}
+.note[hidden]{display:none}
+.empty{color:var(--muted)}
+.week{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:10em minmax(0,1fr);gap:14px}
+.week .wn{font-size:16px;font-weight:600}
+.entry{padding:6px 0;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.entry:last-child{border-bottom:0}
+.entry .ti{font-weight:500}
+.entry .mt{font-size:12px;color:var(--muted)}
+.entry .tx{white-space:pre-line;grid-column:1/-1}
+#toast{position:sticky;bottom:14px;margin:0 auto;width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px}
+#toast[hidden]{display:none}
+.more{margin-top:6px}
+.ssum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;margin:8px 0 4px}
+@media(max-width:800px){.ssum{grid-template-columns:minmax(0,1fr)}}
+.ssum .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px}
+.ssum .tiles div{padding:10px 12px;border-right:1px solid var(--line)}
+.ssum .tiles div:last-child{border-right:0}
+.ssum .tiles b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.ssum .tiles b.bad{color:var(--bad)}
+.ssum .tiles span{font-size:12px;color:var(--muted)}
+.ssum .bars{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.ssum .brow{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.ssum .sb{display:flex;height:12px;border-radius:3px;overflow:hidden;background:var(--panel)}
+.ssum .sb i{display:block;height:100%}
+.ssum .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--muted);grid-column:2}
+.ssum .lg .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.plab{margin:12px 0 4px;font-size:12px;color:var(--muted)}
+.agrid{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:stretch}
+.agrid .stats{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.agrid .stats div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.agrid .stats div:nth-child(2n){border-right:0}
+.agrid .stats div:nth-last-child(-n+2){border-bottom:0}
+.aring{display:flex;align-items:center;justify-content:center}
+@media(max-width:900px){.agrid{grid-template-columns:minmax(0,1fr)}}
+.ab{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;font-size:11px;font-weight:600;box-sizing:border-box;flex:none;vertical-align:middle}
+.ab.s-done{background:var(--ok);color:#fff;border:1.5px solid var(--ok)}
+.ab.s-not{background:var(--bg);border:1.5px solid var(--muted)}
+.ab.s-part{background:linear-gradient(to top,light-dark(#f1c232,#b8901c) var(--p),var(--bg) var(--p));border:1.5px solid light-dark(#b8901c,#f1c232);color:var(--ink)}
+.ab.s-na{background:var(--panel);border:1.5px dashed var(--line);color:var(--muted)}
+.board td.ac{padding:1px;text-align:center}
+.board td.ac button{all:unset;cursor:pointer;display:inline-flex;border-radius:5px}
+.board td.ac button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.board td.ac button:disabled{cursor:default}
+.board thead th.st{height:150px;vertical-align:bottom;padding:0 2px;width:28px}
+.board thead th.st span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.board thead th.st button{all:unset;cursor:pointer}
+.board th.dl{white-space:nowrap;padding-right:10px;text-align:left;color:var(--ink);font-weight:500}
+.board th.gp{color:var(--muted);font-weight:500;font-size:11px;padding-right:8px;white-space:nowrap;vertical-align:middle}
+.board tr.grp-start>*{border-top:1px solid var(--line)}
+.board td.av,.board th.av{font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px;text-align:center;white-space:nowrap}
+.abmenu{position:absolute;z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.2);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:200px}
+.abmenu[hidden]{display:none}
+.abmenu>button{all:unset;display:flex;gap:8px;align-items:center;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:13px}
+.abmenu>button:hover,.abmenu>button:focus-visible{background:var(--panel)}
+.abmenu .count{padding:2px 6px 4px}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+#s-map{position:relative;height:420px;background:light-dark(#eef3f6,#1e2328);touch-action:none;cursor:grab;user-select:none}
+#s-map svg{position:absolute;inset:0;width:100%;height:100%}
+#s-map .mk{cursor:pointer}
+#s-map text{paint-order:stroke;stroke:light-dark(#eef3f6,#1e2328);stroke-width:3px;font-size:11px;fill:var(--ink)}
+.mapfoot{padding:8px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.mapfoot button{all:unset;cursor:pointer;color:var(--acc);text-decoration:underline}
+.stats.sm{margin-top:0}
+.stats.sm div{padding:6px 12px;flex:1 1 90px}
+.stats.sm b{font-size:16px;display:inline;margin-right:6px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:stretch}
+.pgrid #r-kpis{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pgrid #r-kpis div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.pgrid #r-kpis div:nth-child(3n){border-right:0}
+.pgrid #r-kpis div:nth-last-child(-n+3){border-bottom:0}
+.pie{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pie svg{flex:none}
+.pie ul{list-style:none;margin:0;padding:0;font-size:12px;display:grid;gap:2px}
+.pie li{display:flex;align-items:center;gap:6px}
+.pie li b{font-weight:600;margin-left:auto;padding-left:10px;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+h3.dsec{font-size:13px;color:var(--muted);font-weight:600;margin:32px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.dsec-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:32px;padding-top:14px;border-top:1px solid var(--line)}
+.dsec-row h3.dsec{margin:0;padding:0;border:0;font-size:15px;color:var(--ink)}
+#dashboard>h3.dsec:first-of-type{margin-top:8px}
+.cbar{display:grid;grid-template-columns:9em minmax(0,1fr) 2.5em;gap:8px;align-items:center;margin:5px 0;font-size:12px}
+.cbar .tr{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--panel)}
+.cbar .tr i{display:block;height:100%}
+.cbar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.cbar span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbar{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;margin:8px 0 10px}
+.tbar input[type=search]{flex:1 1 240px;min-width:120px}
+.tbar .sp{display:none}
+.fwrap{position:relative;flex:none}
+.fbtn{display:inline-flex;align-items:center;gap:4px;padding:6px 10px}
+.fbtn[aria-expanded=true],.fwrap:hover .fbtn{border-color:var(--muted)}
+.fcount{background:var(--acc);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;line-height:1.5}
+.fpop{display:none;position:absolute;top:100%;left:0;z-index:20;padding-top:6px;min-width:220px}
+.fpop::before{content:"";position:absolute;inset:6px 0 0 0;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.18);z-index:-1}
+.fpop>*{margin:0 12px}
+.fpop>label:first-child{margin-top:12px}
+.fpop label.f{margin-top:8px}
+.fpop label.f select{max-width:none;width:100%}
+.fpop .freset{margin:10px 12px 12px}
+@media(hover:hover){.fwrap:hover .fpop{display:block}}
+.fwrap.open .fpop,.fwrap:has(select:focus) .fpop{display:block}
+.tbar button{white-space:nowrap;flex:none}
+h3 .count{font-weight:400;margin-left:6px}
+.backlog-head{display:block!important}
+.vtog{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.vtog button{border:0;border-radius:0;min-height:32px}
+.vtog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ccard{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.ccard:hover,.ccard:focus-visible{border-color:var(--muted)}
+.ccard .tt{font-weight:600;font-size:14px}
+.ccard .mt{color:var(--muted);font-size:12px}
+.ccard .chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.backlog-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:2px dashed var(--line);padding-top:18px;margin-top:32px;margin-bottom:10px}
+[data-write][hidden]{display:none}
+@media(max-width:700px){
+.fpop{left:auto;right:0}
+.stack thead{display:none}
+.stack tr{display:grid;padding:8px 10px;border-bottom:1px solid var(--line)}
+.stack td{display:flex;justify-content:space-between;gap:12px;border:0!important;padding:2px 0;text-align:right}
+.stack td::before{content:attr(data-l);color:var(--muted);text-align:left;flex:none}
+.stack td:empty{display:none}
+.week{grid-template-columns:minmax(0,1fr)}
+.kv{grid-template-columns:minmax(0,1fr)}
+.g-axis,.g-row{grid-template-columns:150px minmax(0,1fr)}
+.hrow{grid-template-columns:6em minmax(0,1fr) 3em}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="bar1"><h1>IT Anyer tracker</h1><span class="row" style="gap:8px;align-items:center"><span class="who" id="sync">Loading…</span><button type="button" class="sm" data-dl="backup" title="Download all saved data as seed.json">Backup</button><button type="button" class="sm" id="restore-btn" hidden title="Load a seed.json backup into this browser">Restore</button></span></div>
+<nav class="tabs" aria-label="Pages">
+<a href="#dashboard">Dashboard</a><a href="#sites">Sites</a><a href="#assessment">Assessment</a><a href="#jobs">Jobs</a><a href="#timeline">Timeline</a><a href="#log">Weekly log</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+<div class="note" id="banner" hidden></div>
+
+<section id="dashboard">
+<div class="head"><div><h2 id="d-title">Dashboard</h2><p class="lead" id="d-lead">Loading.</p></div>
+<button type="button" data-dl="xlsx-all">Download all (.xlsx)</button></div>
+<div class="dsec-row" style="margin-top:8px;border-top:0;padding-top:0"><h3 class="dsec" id="r-title">This period</h3><div class="row"><button type="button" id="r-copy">Copy summary</button><button type="button" id="r-dl">Download report (.md)</button></div></div>
+<div class="tbar"><select id="r-period" aria-label="Period" style="flex:none;max-width:none"><option value="w0">This week</option><option value="w1">Last week</option><option value="d14" selected>Last 2 weeks</option><option value="m0">This month</option><option value="m1">Last month</option><option value="all">Since tracking started</option><option value="custom">Custom dates</option></select><input type="date" id="r-from" aria-label="From" hidden><input type="date" id="r-to" aria-label="To" hidden><span class="count" id="r-range"></span></div>
+<div class="pgrid block"><div class="box"><h3>All jobs by status</h3><div id="c-pie"></div></div><div class="stats" id="r-kpis"></div></div>
+<div class="two block">
+<div class="box"><h3>Scope vs completed (burn-up)</h3><p class="count" style="margin:2px 0 6px">Top line: all jobs received so far. Bottom line: jobs completed. The gap is what is left.</p><div id="r-burn" style="position:relative;height:230px"></div><div class="legend"><span><i class="sw" style="background:var(--muted)"></i>Total jobs</span><span><i class="sw" style="background:var(--ok)"></i>Completed</span></div></div>
+<div class="box"><h3>Opened vs closed per week</h3><p class="count" style="margin:2px 0 6px">More closed than opened means the pile is shrinking.</p><div id="r-flow"></div></div>
+</div>
+<div class="two block">
+<div><h3>Completed in this period <span class="count" id="r-done-c"></span></h3><div class="scroll" style="margin-top:8px"><table class="t stack" id="r-done"><thead><tr><th>Job ID</th><th>Task</th><th>Project</th><th>Completed</th></tr></thead><tbody></tbody></table></div><div class="more"><a class="btnlink" data-list="done" href="#list-done" hidden></a></div></div>
+<div><h3>New in this period <span class="count" id="r-new-c"></span></h3><div class="scroll" style="margin-top:8px"><table class="t stack" id="r-new"><thead><tr><th>Job ID</th><th>Task</th><th>Urgency</th><th>Status</th></tr></thead><tbody></tbody></table></div><div class="more"><a class="btnlink" data-list="new" href="#list-new" hidden></a></div></div>
+</div>
+<div class="block"><h3>Open jobs older than 30 days <span class="count" id="r-old-c"></span></h3><p class="count" style="margin:2px 0 8px">Age counts from when the job was added. Jobs from the original workbook count from 19 Oct 2026, when tracking started.</p>
+<div class="scroll"><table class="t stack" id="r-old"><thead><tr><th>Job ID</th><th>Task</th><th>Project</th><th>Age</th><th>Urgency</th><th>Status</th></tr></thead><tbody></tbody></table></div><div class="more"><a class="btnlink" data-list="old" href="#list-old" hidden></a></div></div>
+<p class="count block">Jobs completed before the tracker existed have no completion date, so they count as done before the start and do not appear in any period.</p>
+
+<h3 class="dsec">Right now</h3>
+<div class="stats sm" id="kpis"></div>
+<div class="two block">
+<div class="box"><h3>Active jobs by status</h3><p class="count" style="margin:2px 0 8px">Open jobs outside the backlog, with the backlog for comparison.</p><div id="c-status"></div></div>
+<div class="box"><h3>Open jobs by location</h3><p class="count" style="margin:2px 0 4px">The 8 locations with the most active jobs, split by urgency.</p><div class="legend"><span><i class="sw" style="background:var(--u-h)"></i>High</span><span><i class="sw" style="background:var(--u-m)"></i>Medium</span><span><i class="sw" style="background:var(--u-l)"></i>Low</span></div><div id="c-site"></div></div>
+</div>
+<div class="two block">
+<div><h3>High urgency and overdue jobs</h3><p class="count" style="margin:2px 0 8px">Active jobs only. Backlog is not included.</p><div class="scroll"><table class="t stack" id="d-urgent"><thead><tr><th>Job ID</th><th>Task</th><th>Site</th><th>Expected</th><th>Status</th></tr></thead><tbody></tbody></table></div><div class="more"><a class="btnlink" data-list="urgent" href="#list-urgent" hidden></a></div></div>
+<div><h3>Active projects</h3><p class="count" style="margin:2px 0 8px">Highest urgency first.</p><div class="scroll"><table class="t stack" id="d-projects"><thead><tr><th>Project ID</th><th>Project</th><th>Urgency</th><th>Status</th><th>Steps</th></tr></thead><tbody></tbody></table></div><div class="more"><a class="btnlink" data-list="dproj" href="#list-dproj" hidden></a></div></div>
+</div>
+
+<h3 class="dsec">Assessment and areas</h3>
+<div class="two block">
+<div class="box"><h3>Assessment progress by week</h3><p class="count" style="margin:2px 0 0">The figure recorded in the weekly log at the end of each week.</p><div class="vbars" id="weekbars" role="img" aria-label="Assessment progress by week"></div></div>
+<div class="box"><h3>Job status by support area</h3><div class="legend" id="arealegend"></div><div id="areabars"></div></div>
+</div>
+</section>
+
+<section id="sites" hidden>
+<div class="head"><div><h2 id="s-title">Sites</h2><p class="lead">Sites from the Site Location register. Select a marker or a row for its details, jobs, problems and assessment.</p></div></div>
+<div class="box" id="mapbox" style="padding:0;overflow:hidden">
+<div class="mapbar"><span class="legend" style="margin:0"><span><i class="sw" style="background:var(--u-h);border-radius:50%"></i>High</span><span><i class="sw" style="background:var(--u-m);border-radius:50%"></i>Medium</span><span><i class="sw" style="background:var(--u-l);border-radius:50%"></i>Low</span><span><i class="sw" style="background:var(--muted);border-radius:50%"></i>No active jobs</span><span>Marker size: active jobs</span></span><span class="row" style="gap:4px"><button type="button" class="sm" id="m-in" aria-label="Zoom in">+</button><button type="button" class="sm" id="m-out" aria-label="Zoom out">−</button><button type="button" class="sm" id="m-anyer">Anyer area</button><button type="button" class="sm" id="m-fit">All sites</button></span></div>
+<div id="s-map" role="img" aria-label="Map of site locations"></div>
+<div class="mapfoot" id="m-foot"></div>
+</div>
+<div class="block"></div>
+<div class="tbar"><input type="search" id="s-q" placeholder="Search site, PIC or business unit" aria-label="Search sites"><div class="fwrap" id="f-s"><button type="button" class="fbtn" aria-expanded="false" aria-label="Filters" title="Filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span class="fcount" hidden></span></button><div class="fpop" role="group" aria-label="Filters"><label class="f">Business unit<select id="s-sbu" aria-label="Business unit"><option value="">All</option></select></label><button type="button" class="sm freset">Reset</button></div></div><div class="fwrap swrap" id="s-s"><button type="button" class="fbtn" aria-expanded="false" aria-label="Sort" title="Sort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg></button><div class="fpop" role="group" aria-label="Sort"><label class="f">Sort by<select id="s-sort" aria-label="Sort"><option value="id">Site ID</option><option value="name">Name</option><option value="assess">Assessment, lowest first</option><option value="jobs">Most active jobs</option><option value="probs">Most open problems</option></select></label><span style="display:block;height:12px"></span></div></div><span class="count" id="s-count"></span><span style="flex:1"></span><button type="button" class="pri" data-write data-act="new-site">+ Add site</button></div>
+<div class="scroll"><table class="t stack" id="sitetable"><thead><tr><th>ID</th><th>Site</th><th>Type</th><th>Business unit</th><th>PIC</th><th>Site urgency</th><th>Assessment</th><th>Active jobs</th><th>Open problems</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="assessment" hidden>
+<div class="head"><div><h2>Assessment</h2><p class="lead">The initial assessment of each site. Click a box to set it to done, not done, partly done or not applicable. Jobs are separate: ad hoc requests that improve the sites.</p></div>
+<div class="row"><button type="button" data-dl="coverage">Download assessment</button></div></div>
+<div class="agrid">
+<div class="box aring"><div id="a-ring"></div></div>
+<div class="stats" id="a-stats"></div>
+<div class="box"><h3>Completion by deliverable</h3><div id="a-bars" style="margin-top:6px"></div></div>
+</div>
+<div class="legend block"><span><span class="ab s-done" aria-hidden="true">✓</span>Done</span><span><span class="ab s-not" aria-hidden="true"></span>Not done</span><span><span class="ab s-part" aria-hidden="true" style="--p:40%">40</span>Partly done</span><span><span class="ab s-na" aria-hidden="true">–</span>Not applicable</span><span>Digital Backbone is hidden and not counted, as in the workbook.</span></div>
+<div class="scroll bwrap" style="border:0;position:relative"><table class="board" id="board"></table>
+<div id="ab-menu" class="abmenu" hidden role="menu"><div class="count" id="ab-what"></div><button type="button" data-set="100" role="menuitem"><span class="ab s-done">✓</span>Done</button><button type="button" data-set="0" role="menuitem"><span class="ab s-not"></span>Not done</button><div class="row" style="gap:4px;flex-wrap:nowrap;padding:4px 6px"><span class="ab s-part" style="--p:40%">%</span><input type="number" id="ab-pct" min="1" max="99" placeholder="1 to 99" aria-label="Percent done" style="width:80px;min-height:28px"><button type="button" class="sm" data-set="part">Partly</button></div><button type="button" data-set="na" role="menuitem"><span class="ab s-na">–</span>Not applicable</button></div>
+</div>
+<div class="block"><h3>Deliverable details <span class="count" id="t-count"></span></h3>
+<div class="tbar"><input type="search" id="t-q" placeholder="Search note or site" aria-label="Search deliverables"><div class="fwrap" id="f-t"><button type="button" class="fbtn" aria-expanded="false" aria-label="Filters" title="Filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span class="fcount" hidden></span></button><div class="fpop" role="group" aria-label="Filters"><label class="f">Deliverable<select id="t-item" aria-label="Deliverable"><option value="">All</option></select></label><label class="f">Location<select id="t-site" aria-label="Location"><option value="">All</option></select></label><button type="button" class="sm freset">Reset</button></div></div><button type="button" data-dl="deliverables">Download</button></div>
+<div class="scroll"><table class="t stack" id="dels"><thead><tr><th>Site</th><th>Deliverable</th><th>Status</th><th>Planned</th><th>Finished</th><th>Note</th></tr></thead><tbody></tbody></table></div><div class="more"><a class="btnlink" data-list="dels" href="#list-dels" hidden></a></div></div>
+</section>
+
+<section id="jobs" hidden>
+<div class="head"><div><h2 id="j-title">Jobs</h2><p class="lead">Active projects and jobs, highest urgency first. Backlog is at the bottom of this page.</p></div>
+<div class="row"><button type="button" data-dl="xlsx-all">All (.xlsx)</button><a href="#progress" class="btnlink">Job progress log</a></div></div>
+
+<h3>Projects <span class="count" id="pj-count"></span></h3>
+<div class="ssum" id="sum-pj"></div>
+<p class="plab">Preview, highest urgency first</p>
+<div class="tbar">
+<input type="search" id="pj-q" placeholder="Search projects" aria-label="Search projects">
+<div class="fwrap" id="f-pj"><button type="button" class="fbtn" aria-expanded="false" aria-label="Filters" title="Filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span class="fcount" hidden></span></button><div class="fpop" role="group" aria-label="Filters"><label class="f">Show<select id="pj-show" aria-label="Show projects"><option value="active">Active</option><option value="all">All</option><option value="done">Completed</option></select></label><label class="f">Urgency<select id="pj-urg" aria-label="Urgency"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label><label class="f">Location<select id="pj-site" aria-label="Location"><option value="">All</option></select></label><button type="button" class="sm freset">Reset</button></div></div>
+<div class="fwrap swrap" id="s-pj"><button type="button" class="fbtn" aria-expanded="false" aria-label="Sort" title="Sort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg></button><div class="fpop" role="group" aria-label="Sort"><label class="f">Sort by<select id="pj-sort" aria-label="Sort"><option value="urg">Urgency</option><option value="name">Name</option><option value="status">Status</option><option value="target">Target date</option><option value="site">Location</option></select></label><span style="display:block;height:12px"></span></div></div>
+<button type="button" data-dl="projects">Download</button><button type="button" class="pri" data-write data-act="new-project">+ Add project</button>
+</div>
+<div class="scroll"><table class="t stack" id="projtable"><thead><tr><th>Project ID</th><th>Project</th><th>Site</th><th>Urgency</th><th>Status</th><th>Progress</th><th>Next step</th><th>Target</th></tr></thead><tbody></tbody></table></div>
+<div class="more"><a class="btnlink" data-more="proj" href="#projects-all" hidden></a></div>
+
+<div class="block">
+<h3>Jobs <span class="count" id="j-count"></span></h3>
+<div class="ssum" id="sum-j"></div>
+<p class="plab">Preview, highest urgency first</p>
+<div class="tbar">
+<input type="search" id="j-q" placeholder="Search task, site, PIC or note" aria-label="Search jobs">
+<div class="fwrap" id="f-j"><button type="button" class="fbtn" aria-expanded="false" aria-label="Filters" title="Filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span class="fcount" hidden></span></button><div class="fpop" role="group" aria-label="Filters"><label class="f">Status<select id="j-status" aria-label="Status"></select></label><label class="f">Urgency<select id="j-urg" aria-label="Urgency"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label><label class="f">Location<select id="j-site" aria-label="Location"><option value="">All</option></select></label><label class="f">Project<select id="j-proj" aria-label="Project"><option value="">All</option><option value="-">No project</option></select></label><button type="button" class="sm freset">Reset</button></div></div>
+<div class="fwrap swrap" id="s-j"><button type="button" class="fbtn" aria-expanded="false" aria-label="Sort" title="Sort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg></button><div class="fpop" role="group" aria-label="Sort"><label class="f">Sort by<select id="j-sort" aria-label="Sort"><option value="urg">Urgency</option><option value="status">Status</option><option value="exp">Expected date</option><option value="no">Job number</option><option value="site">Location</option></select></label><span style="display:block;height:12px"></span></div></div>
+<button type="button" data-dl="jobs">Download</button><button type="button" class="pri" data-write data-act="new-job">+ Add job</button>
+</div>
+<div class="scroll"><table class="t stack" id="jobtable"><thead><tr><th>Job ID</th><th>Task</th><th>Project</th><th>Site</th><th>PIC</th><th>Start</th><th>Expected</th><th>Urgency</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="more"><a class="btnlink" data-more="jobs" href="#jobs-all" hidden></a></div>
+</div>
+
+<div class="backlog-head"><h3 id="b-title">Backlog</h3><p class="count" style="margin:2px 0 0">Afterthoughts parked until active work is done. They keep their status and urgency but stay out of the lists above.</p></div>
+<div class="ssum" id="sum-b"></div>
+<p class="plab">Preview</p>
+<div class="tbar">
+<input type="search" id="b-q" placeholder="Search backlog" aria-label="Search backlog">
+<div class="fwrap" id="f-b"><button type="button" class="fbtn" aria-expanded="false" aria-label="Filters" title="Filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span class="fcount" hidden></span></button><div class="fpop" role="group" aria-label="Filters"><label class="f">Urgency<select id="b-urg" aria-label="Urgency"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label><label class="f">Location<select id="b-site" aria-label="Location"><option value="">All</option></select></label><button type="button" class="sm freset">Reset</button></div></div>
+<div class="fwrap swrap" id="s-b"><button type="button" class="fbtn" aria-expanded="false" aria-label="Sort" title="Sort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg></button><div class="fpop" role="group" aria-label="Sort"><label class="f">Sort by<select id="b-sort" aria-label="Sort"><option value="urg">Urgency</option><option value="status">Status</option><option value="no">Job number</option><option value="since">Date added</option><option value="site">Location</option></select></label><span style="display:block;height:12px"></span></div></div>
+<button type="button" data-dl="backlog">Download</button><button type="button" class="pri" data-write data-act="new-backlog">+ Add to backlog</button>
+</div>
+<div class="scroll"><table class="t stack" id="b-table"><thead><tr><th>Job ID</th><th>Task</th><th>Project</th><th>Site</th><th>Urgency</th><th>Status</th><th>In backlog since</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="more"><a class="btnlink" data-more="bl" href="#backlog-all" hidden></a></div>
+
+<div class="block" id="probwrap" style="border-top:1px solid var(--line);padding-top:18px;margin-top:32px">
+<div>
+<div class="head"><div><h3>Problems <span class="count" id="p-count"></span></h3><p class="count" style="margin:2px 0 0">Each problem is linked to the project and job that will fix it. Select a row to change it.</p></div></div>
+<div class="ssum" id="sum-p"></div>
+<p class="plab">Preview</p>
+<div class="tbar"><input type="search" id="p-q" placeholder="Search problem or solution" aria-label="Search problems"><div class="fwrap" id="f-p"><button type="button" class="fbtn" aria-expanded="false" aria-label="Filters" title="Filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span class="fcount" hidden></span></button><div class="fpop" role="group" aria-label="Filters"><label class="f">Location<select id="p-site" aria-label="Location"><option value="">All</option></select></label><label class="f">Status<select id="p-status" aria-label="Status"><option value="">All</option></select></label><label class="f">Link<select id="p-link" aria-label="Link"><option value="">All</option><option value="nojob">No job yet</option><option value="noproj">No project</option></select></label><button type="button" class="sm freset">Reset</button></div></div><div class="fwrap swrap" id="s-p"><button type="button" class="fbtn" aria-expanded="false" aria-label="Sort" title="Sort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg></button><div class="fpop" role="group" aria-label="Sort"><label class="f">Sort by<select id="p-sort" aria-label="Sort"><option value="site">Location</option><option value="status">Status</option></select></label><span style="display:block;height:12px"></span></div></div><button type="button" data-dl="problems">Download</button><button type="button" class="pri" data-write data-act="new-problem">+ Add problem</button></div>
+<div class="scroll"><table class="t stack" id="probs"><thead><tr><th>Site</th><th>Problem</th><th>Solution</th><th>Status</th><th>Project and job</th></tr></thead><tbody></tbody></table></div><div class="more"><a class="btnlink" data-list="problems" href="#list-problems" hidden></a></div>
+</div>
+</div>
+</section>
+
+<section id="browse" hidden>
+<div class="head"><div><p style="margin:0 0 4px"><a href="#jobs">← Back to Jobs</a></p><h2><span id="br-title">All</span> <span class="count" id="br-count"></span></h2><p class="lead" id="br-lead"></p></div>
+</div>
+<div class="tbar"><input type="search" id="br-q" placeholder="Search" aria-label="Search"><div class="fwrap" id="f-br"><button type="button" class="fbtn" aria-expanded="false" aria-label="Filters" title="Filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span class="fcount" hidden></span></button><div class="fpop" role="group" aria-label="Filters"><label class="f">Status<select id="br-status" aria-label="Status"></select></label><label class="f">Urgency<select id="br-urg" aria-label="Urgency"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label><label class="f">Location<select id="br-site" aria-label="Location"><option value="">All</option></select></label><button type="button" class="sm freset">Reset</button></div></div><div class="fwrap swrap" id="s-br"><button type="button" class="fbtn" aria-expanded="false" aria-label="Sort" title="Sort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg></button><div class="fpop" role="group" aria-label="Sort"><label class="f">Sort by<select id="br-sort" aria-label="Sort"><option value="urg">Urgency</option><option value="status">Status</option><option value="date">Expected or target date</option><option value="site">Location</option><option value="name">Name or number</option></select></label><span style="display:block;height:12px"></span></div></div><span class="vtog" role="group" aria-label="View"><button type="button" data-view="table" aria-pressed="true">Table</button><button type="button" data-view="cards" aria-pressed="false">Cards</button></span><button type="button" id="br-dl">Download</button></div>
+<div id="br-body"></div>
+</section>
+
+<section id="list" hidden>
+<div class="head"><div><p style="margin:0 0 4px"><a id="l-back" href="#dashboard">← Back</a></p><h2><span id="l-title">All</span> <span class="count" id="l-count"></span></h2></div></div>
+<div class="tbar"><input type="search" id="l-q" placeholder="Search this list" aria-label="Search this list"></div>
+<div class="scroll"><table class="t stack" id="l-table"><thead></thead><tbody></tbody></table></div>
+</section>
+
+<section id="progress" hidden>
+<div class="head"><div><p style="margin:0 0 4px"><a href="#jobs">← Back to Jobs</a></p><h2 id="pg-title">Job progress log</h2><p class="lead">Every status change and progress update on a job, newest first.</p></div>
+</div>
+<div class="tbar"><input type="search" id="pg-q" placeholder="Search job or update" aria-label="Search progress"><div class="fwrap" id="f-pg"><button type="button" class="fbtn" aria-expanded="false" aria-label="Filters" title="Filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span class="fcount" hidden></span></button><div class="fpop" role="group" aria-label="Filters"><label class="f">Status<select id="pg-to" aria-label="Status"><option value="">All</option></select></label><label class="f">Entries<select id="pg-kind" aria-label="Kind"><option value="">All</option><option value="change">Status changes only</option><option value="note">Updates only</option></select></label><button type="button" class="sm freset">Reset</button></div></div><div class="fwrap swrap" id="s-pg"><button type="button" class="fbtn" aria-expanded="false" aria-label="Sort" title="Sort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg></button><div class="fpop" role="group" aria-label="Sort"><label class="f">Sort by<select id="pg-sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="no">Job number</option></select></label><span style="display:block;height:12px"></span></div></div><button type="button" data-dl="progress">Download</button><span class="count" id="pg-count"></span></div>
+<div class="scroll"><table class="t stack" id="pgtable"><thead><tr><th>Date</th><th>Job</th><th>Site</th><th>Change</th><th>Update</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="timeline" hidden>
+<div class="head"><div><h2 id="g-title">Timeline</h2><p class="lead">Each job runs from its start date to its expected date. A diamond means only the expected date is set. The red line is today.</p></div></div>
+<div class="tbar"><div class="fwrap" id="f-g"><button type="button" class="fbtn" aria-expanded="false" aria-label="View options" title="View options"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span class="fcount" hidden></span></button><div class="fpop" role="group" aria-label="View options"><label class="f">Show<select id="g-show" aria-label="Show"><option value="active">Active jobs</option><option value="all">Active and completed</option><option value="backlog">Include backlog</option></select></label><label class="f">Group<select id="g-group" aria-label="Group"><option value="proj">By project</option><option value="site">By location</option><option value="none">No grouping</option></select></label><label class="f">Scale<select id="g-zoom" aria-label="Scale"><option value="week">Weeks</option><option value="month">Months</option></select></label><button type="button" class="sm freset">Reset</button></div></div><span class="legend" id="g-legend" style="margin:0"></span></div>
+<div class="scroll"><div class="gantt" id="gantt"></div></div>
+<div class="block"><h3 id="g-nodate-title">Jobs without dates</h3><p class="count" style="margin:2px 0 8px">Set a start and expected date here and the job joins the timeline.</p>
+<div class="scroll"><table class="t stack" id="g-nodate"><thead><tr><th>Job ID</th><th>Task</th><th>Project</th><th>Urgency</th><th>Start</th><th>Expected</th></tr></thead><tbody></tbody></table></div><div class="more"><a class="btnlink" data-list="nodate" href="#list-nodate" hidden></a></div></div>
+</section>
+
+<section id="log" hidden>
+<div class="head"><div><h2>Weekly log</h2><p class="lead">What you did each week, and what you still need to do.</p></div>
+<div class="row"><button type="button" data-dl="log">Weekly log (.csv)</button><button type="button" data-dl="xlsx-all">All (.xlsx)</button></div></div>
+<div class="two" data-write>
+<form class="box" id="logform">
+<h3 id="lf-title" style="margin-bottom:10px">Log what I did</h3>
+<div class="form">
+<label class="f">Date<input type="date" id="lf-date" required></label>
+<label class="f">Week<input id="lf-week" list="weeklist" required></label>
+<label class="f wide">What I did<input id="lf-item" required placeholder="e.g. Survey titik CCTV di Greenhouse"></label>
+<label class="f">Site<select id="lf-site"></select></label>
+<label class="f">Linked job<select id="lf-job"></select></label>
+<label class="f wide">Notes<textarea id="lf-notes" placeholder="Findings, blockers, who you talked to"></textarea></label>
+<label class="chk wide"><input type="checkbox" id="lf-done">Mark the linked job as completed</label>
+<label class="f">Assessment progress this week (%)<span class="row" style="gap:6px;flex-wrap:nowrap"><input type="number" id="lf-pct" min="0" max="100" step="0.01" placeholder="optional" style="flex:1"><button type="button" class="sm" id="lf-pct-now">Use current</button></span></label>
+</div>
+<div class="row" style="margin-top:10px"><button class="pri" type="submit" id="lf-save">Save log entry</button><button type="button" id="lf-cancel" hidden>Cancel edit</button></div>
+</form>
+<div>
+<div class="head" style="margin-bottom:8px"><h3>What I need to do</h3><button type="button" class="sm pri" data-act="new-job">Add a to-do</button></div>
+<div class="scroll"><table class="t stack" id="todo"><thead><tr><th>Job ID</th><th>Task</th><th>Expected</th><th>Urgency</th><th>Status</th></tr></thead><tbody></tbody></table></div><div class="more"><a class="btnlink" data-list="todo" href="#list-todo" hidden></a></div>
+</div>
+</div>
+<div id="weeks" class="block"></div>
+</section>
+</main>
+
+<datalist id="weeklist"></datalist>
+<datalist id="piclist"></datalist>
+<datalist id="sbulist"></datalist>
+
+<dialog id="jobdlg"><form method="dialog" id="jobform" class="in">
+<div class="dh"><h3 id="jf-title">New job</h3><button type="button" class="sm" data-close>Close</button></div>
+<div class="form">
+<label class="f wide">Task<input id="jf-task" required></label>
+<label class="f">Project<select id="jf-proj"></select></label>
+<label class="f">Site<select id="jf-site"></select></label>
+<label class="f">Support area<select id="jf-area"><option>Hospitality</option><option>Yayasan</option><option>Corporate</option><option>Support Area</option></select></label>
+<label class="f">Urgency<select id="jf-crit"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+<label class="f">Status<select id="jf-status"></select></label>
+<label class="f">PIC<input id="jf-pic" list="piclist"></label>
+<label class="f">Start date<input type="date" id="jf-start"></label>
+<label class="f">Expected date<input type="date" id="jf-exp"></label>
+<label class="chk"><input type="checkbox" id="jf-bl">In backlog</label>
+<label class="f wide">Notes<textarea id="jf-notes"></textarea></label>
+<label class="f wide">Progress update (saved to the job's history)<input id="jf-upd" placeholder="What changed? e.g. Vendor sudah kirim penawaran"></label>
+<label class="chk wide"><input type="checkbox" id="jf-log">Also add this update to the weekly log</label>
+</div>
+<div id="jf-hist"></div>
+<div class="row" style="margin-top:12px"><button type="submit" class="pri" id="jf-save">Save job</button><button type="button" data-close>Cancel</button><span style="flex:1"></span><button type="button" class="danger" id="jf-del" hidden>Delete job</button></div>
+</form></dialog>
+
+<dialog id="projdlg"><form method="dialog" id="projform" class="in">
+<div class="dh"><h3 id="pf-title">New project</h3><button type="button" class="sm" data-close>Close</button></div>
+<div id="pf-view"></div>
+<div class="form" style="margin-top:12px">
+<label class="f wide">Project name<input id="pf-name" required placeholder="e.g. CCTV di Arumdalu Sunset"></label>
+<label class="f">Site<select id="pf-site"></select></label>
+<label class="f">PIC<input id="pf-pic" list="piclist"></label>
+<label class="f">Target date<input type="date" id="pf-target"></label>
+<label class="f" id="pf-tpl-l">Steps from a template<select id="pf-tpl"><option value="">None, add steps later</option><option value="cctv">CCTV: survey, buy, install, test</option><option value="ap">Access point: survey, buy, install, test</option><option value="internet">Internet: survey ISP, order, install, test</option><option value="generic">General: survey, procurement, installation, handover</option></select></label>
+<label class="f wide">Goal and notes<textarea id="pf-notes"></textarea></label>
+</div>
+<div class="row" style="margin-top:12px"><button type="submit" class="pri" id="pf-save">Save project</button><button type="button" id="pf-step" hidden>Add step</button><button type="button" id="pf-bl" hidden>Move open steps to backlog</button><button type="button" data-close>Cancel</button><span style="flex:1"></span><button type="button" class="danger" id="pf-del" hidden>Delete project</button></div>
+</form></dialog>
+
+<dialog id="probdlg"><form method="dialog" id="probform" class="in">
+<div class="dh"><h3 id="rf-title">Problem</h3><button type="button" class="sm" data-close>Close</button></div>
+<div class="form">
+<label class="f">Site<select id="rf-site"></select></label>
+<label class="f">Status<select id="rf-status"></select></label>
+<label class="f wide">Problem<textarea id="rf-problem" required></textarea></label>
+<label class="f wide">Solution<textarea id="rf-solution"></textarea></label>
+<label class="f">Project<select id="rf-proj"></select></label>
+<label class="f">Job that fixes it<select id="rf-job"></select></label>
+<label class="f">Week found<input id="rf-week" list="weeklist"></label>
+</div>
+<div class="row" style="margin-top:12px"><button type="submit" class="pri" id="rf-save">Save problem</button><button type="button" id="rf-mkjob">Save and create a job for it</button><button type="button" data-close>Cancel</button><span style="flex:1"></span><button type="button" class="danger" id="rf-del" hidden>Delete</button></div>
+</form></dialog>
+
+<dialog id="sitefdlg"><form method="dialog" id="siteform" class="in">
+<div class="dh"><h3 id="sf-title">New site</h3><button type="button" class="sm" data-close>Close</button></div>
+<div class="form">
+<label class="f">Site ID<input id="sf-id" required></label>
+<label class="f">Site name<input id="sf-name" required></label>
+<label class="f">Site type<input id="sf-type" placeholder="e.g. Hospitality, Office"></label>
+<label class="f">Business unit / SBU<input id="sf-sbu" list="sbulist"></label>
+<label class="f">Criticality<select id="sf-crit"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+<label class="f">Primary PIC<input id="sf-pic" list="piclist"></label>
+<input id="sf-contact" hidden>
+<label class="f wide">Address<input id="sf-address"></label>
+<label class="f wide">Google Maps link<input id="sf-map" placeholder="https://maps.app.goo.gl/… or a full Google Maps link"></label>
+<label class="f">Latitude<input id="sf-lat" inputmode="decimal" placeholder="-6.1000"></label>
+<label class="f">Longitude<input id="sf-lng" inputmode="decimal" placeholder="105.8900"></label>
+<p class="count wide" style="margin:0">For the map marker, paste a full Google Maps link (with @latitude,longitude) to fill these in, or copy the coordinates from Google Maps: right-click the place, then click the numbers at the top. Short maps.app.goo.gl links can't be read here.</p>
+<label class="f wide">Layout folder (denah) link<input id="sf-layout"></label>
+<label class="f wide">Description<textarea id="sf-desc"></textarea></label>
+</div>
+<div class="row" style="margin-top:12px"><button type="submit" class="pri" id="sf-save">Save site</button><button type="button" data-close>Cancel</button></div>
+</form></dialog>
+
+<dialog id="sitedlg"><div class="in" id="sitebody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="store.js"></script>
+<script>
+{
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const safeUrl = (u) => /^https:\/\//.test(u || '') ? u : '';
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const STATUSES = ['Not Started', 'In Progress', 'Blocked', 'On Hold', 'Completed', 'Cancelled'];
+const OPEN = ['Not Started', 'In Progress', 'Blocked', 'On Hold'];
+const URG = ['High', 'Medium', 'Low'], UR = {High: 0, Medium: 1, Low: 2};
+const SR = {'Blocked': 0, 'In Progress': 1, 'Not Started': 2, 'On Hold': 3, 'Completed': 4, 'Cancelled': 5};
+const stRank = (s) => SR[s] ?? 6;
+const SCOL = {'Not Started': 'light-dark(#c4c7cc,#5a5d61)', 'In Progress': 'light-dark(#4a9be0,#3f8fd9)', 'Blocked': '#b10202', 'On Hold': 'light-dark(#a87cc9,#8c62ad)', 'Completed': 'light-dark(#5fb36b,#4ca35a)', 'Cancelled': '#753800'};
+const key = (s) => String(s || 'none').toLowerCase().replace(/\s+/g, '');
+const chip = (s) => `<span class="chip s-${esc(key(s))}">${esc(s || 'No status')}</span>`;
+const uchip = (u) => u ? `<span class="chip u-${esc(String(u).toLowerCase())}">${esc(u)}</span>` : '';
+const pad = (n) => String(n).padStart(2, '0');
+const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => iso(new Date());
+const parseISO = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
+const fmt = (s) => { if (!isDate(s)) return s || ''; const d = parseISO(s); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
+const fmtS = (s) => { if (!isDate(s)) return ''; const d = parseISO(s); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const JID = (n) => 'JOB-' + String(n ?? '').padStart(3, '0');
+const PID = (p) => (p && p.code) || '';
+const strip = (o) => { const {id, ...rest} = o; return rest; };
+const TEMPLATES = {
+  cctv: ['Survey lokasi & mapping titik CCTV pada denah', 'Pembelian CCTV dan perangkat pendukung (NVR/HDD/SD card, kabel, PoE)', 'Pemasangan CCTV', 'Uji live view, recording dan playback, dokumentasi'],
+  ap: ['Survey coverage Wi-Fi dan tentukan titik AP pada denah', 'Pembelian AP, kabel LAN dan PoE', 'Pemasangan AP', 'Uji koneksi dan coverage, dokumentasi'],
+  internet: ['Survey ketersediaan ISP dan kebutuhan bandwidth', 'Penawaran dan pemesanan layanan internet', 'Pemasangan modem/router', 'Uji koneksi dan stabilitas'],
+  generic: ['Survey dan identifikasi kebutuhan', 'Procurement / pembelian perangkat', 'Pemasangan / instalasi', 'Uji coba, dokumentasi dan handover']
+};
+function weekOf(dateStr) {
+  const d = parseISO(dateStr), mon = new Date(d); mon.setDate(d.getDate() - (d.getDay() + 6) % 7);
+  const thu = new Date(mon); thu.setDate(mon.getDate() + 3);
+  let n;
+  if (mon.getMonth() !== thu.getMonth()) n = 1;
+  else { n = Math.floor((mon.getDate() - 1) / 7) + 1; if ([2, 3, 4].includes(new Date(thu.getFullYear(), thu.getMonth(), 1).getDay())) n += 1; }
+  return {label: `Week ${n} ${MON[thu.getMonth()]}`, start: iso(mon)};
+}
+
+const S = {jobs: [], logs: [], projects: [], progress: [], weeks: [], problems: [], assessment: [], sites: [], live: false, canWrite: false, db: null};
+let W = null, downloads = null, pendingProbLink = null;
+const can = () => S.canWrite && S.live;
+const LT = {}; let LKEY = '';
+function fillT(id, key, title, back, rows, empty) {
+  LT[key] = {id, title, back, rows, empty};
+  const tb = document.querySelector('#' + id + ' tbody'); if (tb) tb.innerHTML = rows.slice(0, 5).join('') || empty;
+  const a = document.querySelector(`[data-list="${key}"]`); if (a) { a.hidden = rows.length <= 5; a.textContent = `Show all ${rows.length} →`; }
+  if (LKEY === key && !$('#list').hidden) renderList();
+}
+function fillAll(id, rows, empty) { const tb = document.querySelector('#' + id + ' tbody'); if (tb) tb.innerHTML = rows.join('') || empty; }
+function renderList() {
+  const t = LT[LKEY]; if (!t) { $('#l-title').textContent = 'Nothing to show'; return; }
+  const src = document.getElementById(t.id); $('#l-table').tHead.innerHTML = src && src.tHead ? src.tHead.innerHTML : '';
+  const q = $('#l-q').value.trim().toLowerCase(), strip = (h) => h.replace(/<[^>]*>/g, ' ').toLowerCase();
+  const rows = q ? t.rows.filter((r) => strip(r).includes(q)) : t.rows;
+  $('#l-title').textContent = t.title; $('#l-count').textContent = q ? `${rows.length} of ${t.rows.length}` : String(t.rows.length);
+  $('#l-back').href = '#' + t.back; $('#l-back').textContent = '← Back to ' + ({dashboard: 'Dashboard', jobs: 'Jobs', sites: 'Sites', assessment: 'Assessment', timeline: 'Timeline', log: 'Weekly log'}[t.back] || 'previous page');
+  $('#l-table tbody').innerHTML = rows.join('') || t.empty;
+}
+const MORE = {proj: false, jobs: false, bl: false}, LIMIT = 5;
+function moreBtn(k, n) { const b = document.querySelector(`[data-more="${k}"]`); if (!b) return; b.hidden = n <= LIMIT; b.textContent = `Show all ${n} →`; }
+const lim = (k, arr) => arr.slice(0, LIMIT);
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 4200); }
+function errMsg(e) { const c = e && e.code; if (c === 'quota_exceeded') return 'Storage is full. Delete old entries, then try again.'; if (c === 'invalid_argument') return 'You do not have permission to change this tracker.'; return 'Could not save. Check your connection and try again.'; }
+
+/* ---------- derived ---------- */
+const SITES = () => (S.sites && S.sites.length ? S.sites.slice().sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, {numeric: true})) : (W ? W.sites : []));
+const siteNames = () => SITES().map((s) => s.name);
+const jobById = (id) => S.jobs.find((j) => j.id === id);
+const projById = (id) => S.projects.find((p) => p.id === id);
+const isOpen = (j) => OPEN.includes(j.status);
+const active = (j) => isOpen(j) && !j.backlog;
+const overdue = (j) => j.expected && isOpen(j) && j.expected < today();
+const urgRank = (u) => UR[u] ?? 3;
+function projStats(p) {
+  const steps = S.jobs.filter((j) => j.project === p.id).sort((a, b) => (a.step ?? a.no) - (b.step ?? b.no));
+  const live = steps.filter((j) => j.status !== 'Cancelled'), done = live.filter((j) => j.status === 'Completed').length;
+  const act = steps.filter(active), bl = steps.filter((j) => isOpen(j) && j.backlog), open = steps.filter(isOpen);
+  let status = 'Not Started';
+  if (live.length && done === live.length) status = 'Completed';
+  else if (!live.length && steps.length) status = 'Cancelled';
+  else if (open.some((j) => j.status === 'Blocked')) status = 'Blocked';
+  else if (open.length && open.every((j) => j.status === 'On Hold')) status = 'On Hold';
+  else if (steps.some((j) => j.status === 'In Progress' || j.status === 'Completed')) status = 'In Progress';
+  const urgency = (act.length ? act : open).map((j) => j.crit).filter(Boolean).sort((a, b) => urgRank(a) - urgRank(b))[0] || '';
+  const probs = S.problems.filter((x) => x.project === p.id), openProbs = probs.filter((x) => x.status !== 'Completed');
+  const next = act.slice().sort((a, b) => (a.step ?? a.no) - (b.step ?? b.no))[0] || bl[0];
+  const dates = steps.map((j) => j.expected).filter(isDate).sort();
+  return {steps, done, total: live.length, status, urgency, act: act.length, bl: bl.length, onlyBacklog: !act.length && bl.length > 0, probs, openProbs, next, needsJob: openProbs.length > 0 && !open.length, end: p.target || dates[dates.length - 1] || ''};
+}
+function weeksSorted() {
+  const m = new Map();
+  S.weeks.forEach((w) => m.set(w.label, {label: w.label, start: w.start || '', pct: w.mapping_pct}));
+  S.logs.forEach((l) => { if (l.week && !m.has(l.week)) m.set(l.week, {label: l.week, start: l.weekStart || '', pct: null}); });
+  return [...m.values()].sort((a, b) => (a.start || '9').localeCompare(b.start || '9'));
+}
+const linkText = (p) => { const pr = p.project && projById(p.project), j = p.job && jobById(p.job); return [pr && pr.name, j && `${JID(j.no)} ${j.task}`].filter(Boolean); };
+
+/* ---------- assessment ---------- */
+const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const ITEMS = () => W ? W.matrix.map((m) => m.item) : [];
+const COUNTED = () => W ? W.matrix.filter((m) => m.group !== 'Assessment').map((m) => m.item) : [];
+function aVal(site, item) {
+  const d = S.assessment.find((a) => a.site === site);
+  if (d && d.values && Object.prototype.hasOwnProperty.call(d.values, item)) return d.values[item];
+  const i = W.matrix_sites.indexOf(site), m = W.matrix.find((x) => x.item === item);
+  return i < 0 || !m ? null : m.values[i];
+}
+const mean = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const siteAvg = (site) => mean(COUNTED().map((it) => aVal(site, it)).filter((v) => v != null).map(Number));
+const itemAvg = (item) => mean(W.matrix_sites.map((s) => aVal(s, item)).filter((v) => v != null).map(Number));
+const overallAvg = () => mean(COUNTED().map(itemAvg).filter((v) => v != null));
+const aQueue = {};
+function setCell(site, item, nv) {
+  if (!can()) return;
+  const values = {}; ITEMS().forEach((it) => { values[it] = aVal(site, it); }); values[item] = nv;
+  const id = 'a-' + slug(site), local = S.assessment.find((a) => a.site === site);
+  if (local) local.values = values; else S.assessment.push({id, site, values});
+  renderTasks(); renderDashboard(); renderSites();
+  aQueue[id] = (aQueue[id] || Promise.resolve()).then(() => S.db.doc('assessment/' + id).set({site, values, updated: new Date().toISOString()})).catch((e) => toast(errMsg(e)));
+}
+
+/* ---------- dashboard ---------- */
+function renderDashboard() {
+  const J = S.jobs, act = J.filter(active), n = (s) => act.filter((j) => j.status === s).length;
+  const done = J.filter((j) => j.status === 'Completed').length, bl = J.filter((j) => isOpen(j) && j.backlog).length;
+  const urgent = act.filter((j) => j.crit === 'High' || overdue(j)).sort((a, b) => (overdue(b) ? 1 : 0) - (overdue(a) ? 1 : 0) || urgRank(a.crit) - urgRank(b.crit) || (a.expected || '9999').localeCompare(b.expected || '9999') || a.no - b.no);
+  const wk = weeksSorted(), wp = wk.filter((w) => w.pct != null && w.pct !== ''), lastPct = wp.length ? +wp[wp.length - 1].pct : null;
+  $('#d-title').textContent = `${act.length} active jobs, ${act.filter((j) => j.crit === 'High').length} high urgency, ${J.filter(overdue).length} overdue`;
+  $('#d-lead').textContent = `${done} of ${J.length} jobs completed. Site assessment is ${W ? (overallAvg() ?? 0).toFixed(1) : '–'}% done.`;
+  const st = (b, s) => `<div><b>${b}</b><span>${s}</span></div>`;
+  $('#kpis').innerHTML = [st(n('Not Started'), 'Not started'), st(n('In Progress'), 'In progress'), st(n('Blocked'), 'Blocked'), st(n('On Hold'), 'On hold'), st(done, 'Completed'), st(bl, 'In backlog'), st(S.problems.filter((x) => x.status !== 'Completed').length, 'Open problems')].join('');
+  fillT('d-urgent', 'urgent', 'High urgency and overdue jobs', 'dashboard', urgent.map((j) => `<tr class="click" data-go="jobs" data-job="${esc(j.id)}" tabindex="0"><td data-l="Job ID" class="nw">${JID(j.no)}</td><td data-l="Task">${esc(j.task)} ${uchip(j.crit)}</td><td data-l="Site">${esc(j.site)}</td><td data-l="Expected" class="nw">${esc(fmt(j.expected))}${overdue(j) ? '<span class="tag over">Overdue</span>' : ''}</td><td data-l="Status">${chip(j.status)}</td></tr>`), '<tr><td colspan="5" class="empty">Nothing high urgency or overdue.</td></tr>');
+  const ps = S.projects.map((p) => [p, projStats(p)]).filter(([, s]) => s.act > 0).sort((a, b) => urgRank(a[1].urgency) - urgRank(b[1].urgency) || a[0].name.localeCompare(b[0].name)).slice(0, 12);
+  fillT('d-projects', 'dproj', 'Active projects', 'dashboard', ps.map(([p, s]) => `<tr class="click" data-go="jobs" data-pid="${esc(p.id)}" tabindex="0"><td data-l="Project ID" class="nw">${esc(PID(p))}</td><td data-l="Project">${esc(p.name)}</td><td data-l="Urgency">${uchip(s.urgency)}</td><td data-l="Status">${chip(s.status)}</td><td data-l="Steps" class="n">${s.done}/${s.total}</td></tr>`), '<tr><td colspan="5" class="empty">No active projects.</td></tr>');
+  $('#weekbars').innerHTML = wk.map((w) => { const p = w.pct == null || w.pct === '' ? null : +w.pct; return `<div title="${esc(w.label)}: ${p == null ? 'no figure' : p.toFixed(2) + '%'}"><em>${p == null ? '–' : Math.round(p) + '%'}</em><b style="height:${p == null ? 2 : Math.max(2, p)}px;${p == null ? 'background:var(--line)' : ''}"></b><span>${esc(w.label.replace('Week ', 'W'))}</span></div>`; }).join('') || '<p class="empty">No weeks logged yet.</p>';
+  $('#weekbars').setAttribute('aria-label', 'Assessment progress by week: ' + wk.map((w) => `${w.label} ${w.pct == null || w.pct === '' ? 'no figure' : w.pct + '%'}`).join(', '));
+  const actJ = J.filter(active), blN = J.filter((j) => isOpen(j) && j.backlog).length;
+  const sRows = [['Blocked', n('Blocked')], ['In Progress', n('In Progress')], ['Not Started', n('Not Started')], ['On Hold', n('On Hold')], ['Backlog', blN]], sMax = Math.max(1, ...sRows.map((r) => r[1]));
+  $('#c-status').innerHTML = sRows.map(([k, v]) => `<div class="cbar"><span>${esc(k)}</span><div class="tr"><i style="width:${v / sMax * 100}%;background:${k === 'Backlog' ? 'repeating-linear-gradient(135deg,var(--muted) 0 3px,transparent 3px 6px)' : SCOL[k]}" title="${esc(k)}: ${v}"></i></div><span class="n">${v}</span></div>`).join('');
+  const bySite = {}; actJ.forEach((j) => { const k = j.site || 'No site'; (bySite[k] = bySite[k] || {High: 0, Medium: 0, Low: 0, t: 0})[j.crit in UR ? j.crit : 'Low']++; bySite[k].t++; });
+  const top = Object.entries(bySite).sort((a, b) => b[1].t - a[1].t || b[1].High - a[1].High).slice(0, 8), tMax = Math.max(1, ...top.map((x) => x[1].t));
+  const UC = {High: 'var(--u-h)', Medium: 'var(--u-m)', Low: 'var(--u-l)'};
+  $('#c-site').innerHTML = top.map(([k, v]) => `<div class="cbar"><span title="${esc(k)}">${esc(k === 'All' ? 'Shared (all sites)' : k)}</span><div class="tr" style="background:transparent">${URG.map((u) => v[u] ? `<i style="width:${v[u] / tMax * 100}%;background:${UC[u]}" title="${esc(k)}, ${u}: ${v[u]}"></i>` : '').join('')}</div><span class="n">${v.t}</span></div>`).join('') || '<p class="empty">No active jobs.</p>';
+  const pieD = [['Completed', J.filter((j) => j.status === 'Completed').length, SCOL['Completed']], ['In Progress', n('In Progress'), SCOL['In Progress']], ['Not Started', n('Not Started'), SCOL['Not Started']], ['Blocked', n('Blocked'), SCOL['Blocked']], ['On Hold', n('On Hold'), SCOL['On Hold']], ['Backlog', blN, 'light-dark(#9aa0a6,#6b6f74)'], ['Cancelled', J.filter((j) => j.status === 'Cancelled').length, SCOL['Cancelled']]];
+  const pieT = pieD.reduce((a, d) => a + d[1], 0) || 1, R0 = 52, C = 2 * Math.PI * R0; let off = 0;
+  const arcs = pieD.filter((d) => d[1]).map(([k, v, c]) => { const len = v / pieT * C, el = `<circle r="${R0}" cx="70" cy="70" fill="none" stroke="${c}" stroke-width="26" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"><title>${esc(k)}: ${v}</title></circle>`; off += len; return el; }).join('');
+  const pct = Math.round(pieD[0][1] / pieT * 100);
+  $('#c-pie').innerHTML = `<div class="pie"><svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="All ${pieT} jobs by status: ${pieD.map((d) => d[0] + ' ' + d[1]).join(', ')}">${arcs}<text x="70" y="68" text-anchor="middle" font-size="22" font-weight="600" fill="var(--ink)">${pct}%</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="var(--muted)">of ${pieT} done</text></svg><ul>${pieD.map(([k, v, c]) => `<li><i class="sw" style="background:${c}"></i>${esc(k)}<b>${v}</b></li>`).join('')}</ul></div>`;
+  $('#arealegend').innerHTML = STATUSES.map((s) => `<span><i class="sw" style="background:${SCOL[s]}"></i>${esc(s)}</span>`).join('');
+  const areas = ['Hospitality', 'Yayasan', 'Corporate', 'Support Area'], max = Math.max(1, ...areas.map((a) => J.filter((j) => j.area === a).length));
+  $('#areabars').innerHTML = areas.map((a) => { const t = J.filter((j) => j.area === a), c = (s) => t.filter((j) => j.status === s).length;
+    return `<div class="hrow"><span>${esc(a)}</span><div class="sbar">${STATUSES.map((s) => c(s) ? `<i style="width:${c(s) / max * 100}%;background:${SCOL[s]}" title="${esc(a)}, ${esc(s)}: ${c(s)}"></i>` : '').join('')}</div><span class="n">${c('Completed')}/${t.length}</span></div>`; }).join('');
+}
+
+/* ---------- sites ---------- */
+function siteStats(name) { return {avg: W.matrix_sites.includes(name) ? siteAvg(name) : null, jobs: S.jobs.filter((j) => j.site === name), probs: S.problems.filter((p) => p.site === name)}; }
+function renderSites() {
+  if (!W) return;
+  const q = $('#s-q').value.trim().toLowerCase(), sb = $('#s-sbu').value, ss = $('#s-sort').value;
+  const sk = (s) => { const st = siteStats(s.name); return {a: st.avg ?? 101, j: st.jobs.filter(active).length, p: st.probs.filter((x) => x.status !== 'Completed').length}; };
+  const list = SITES().filter((s) => (!sb || s.sbu === sb) && (!q || [s.name, s.pic, s.sbu, s.type, s.id].join(' ').toLowerCase().includes(q))).sort(ss === 'name' ? (a, b) => a.name.localeCompare(b.name) : ss === 'assess' ? (a, b) => sk(a).a - sk(b).a : ss === 'jobs' ? (a, b) => sk(b).j - sk(a).j : ss === 'probs' ? (a, b) => sk(b).p - sk(a).p : (a, b) => a.id.localeCompare(b.id));
+  $('#s-count').textContent = `${list.length} of ${SITES().length}`; $('#s-title').textContent = `Sites (${SITES().length})`; renderMap();
+  fillAll('sitetable', list.map((s) => { const st = siteStats(s.name), act = st.jobs.filter(active), op = st.probs.filter((x) => x.status !== 'Completed').length;
+    const u = act.map((j) => j.crit).sort((a, b) => urgRank(a) - urgRank(b))[0] || '';
+    return `<tr class="click" data-site="${esc(s.name)}" tabindex="0"><td data-l="ID" class="nw">${esc(s.id)}</td><td data-l="Site"><b style="font-weight:500">${esc(s.name)}</b></td><td data-l="Type">${esc(s.type)}</td><td data-l="Business unit">${esc(s.sbu)}</td><td data-l="PIC">${esc(s.pic)}</td><td data-l="Site urgency">${uchip(u)}</td><td data-l="Assessment"><span class="meter"><i><b style="width:${st.avg ?? 0}%"></b></i>${st.avg == null ? '–' : st.avg.toFixed(0) + '%'}</span></td><td data-l="Active jobs" class="n">${act.length}</td><td data-l="Open problems" class="n">${op}</td></tr>`; }), '<tr><td colspan="9" class="empty">No sites match.</td></tr>');
+  const si = $('#p-site').value, ps = $('#p-status').value, lk = $('#p-link').value, pq = $('#p-q').value.trim().toLowerCase(), psr = $('#p-sort').value;
+  const rows = S.problems.filter((p) => (!si || p.site === si) && (!ps || (ps === '-' ? !p.status : p.status === ps)) && (!lk || (lk === 'nojob' ? !p.job : !p.project)) && (!pq || [p.problem, p.solution, p.site].join(' ').toLowerCase().includes(pq))).sort(psr === 'status' ? (a, b) => stRank(a.status || 'Not Started') - stRank(b.status || 'Not Started') || (a.order ?? 999) - (b.order ?? 999) : (a, b) => (a.order ?? 999) - (b.order ?? 999));
+  $('#p-count').textContent = `${rows.length}`;
+  
+  fillT('probs', 'problems', 'Problems', 'jobs', rows.map((p) => { const l = linkText(p); return `<tr class="click" data-prob="${esc(p.id)}" tabindex="0"><td data-l="Site">${esc(p.site)}</td><td data-l="Problem">${esc(p.problem || '–')}</td><td data-l="Solution">${esc(p.solution || '–')}</td><td data-l="Status">${chip(p.status)}</td><td data-l="Project and job">${l.length ? l.map(esc).join('<br>') : '<span class="warn">Not linked</span>'}${p.project && !p.job ? '<br><span class="warn">No job yet</span>' : ''}</td></tr>`; }), '<tr><td colspan="5" class="empty">No problems match.</td></tr>');
+}
+function openSite(name) {
+  const s = SITES().find((x) => x.name === name); if (!s) return;
+  const st = siteStats(name), del = W.detail.filter((d) => d.site === name), map = safeUrl(s.map), lay = safeUrl(s.layout);
+  $('#sitebody').innerHTML = `<div class="dh"><div><div class="count">${esc(s.id)} · ${esc(s.sbu)}</div><h2 style="margin:2px 0 0">${esc(s.name)}</h2></div><button type="button" class="sm" data-close>Close</button></div>
+  <dl class="kv"><dt>Type</dt><dd>${esc(s.type)}</dd><dt>Description</dt><dd>${esc(s.desc || '–')}</dd><dt>Site criticality</dt><dd>${uchip(s.crit)}</dd><dt>Primary PIC</dt><dd>${esc(s.pic)}</dd><dt>Address</dt><dd>${esc(s.address || '–')}</dd><dt>Links</dt><dd>${map ? `<a href="${esc(map)}" target="_blank" rel="noopener">Google Maps</a>` : 'No map link'}${lay ? ` · <a href="${esc(lay)}" target="_blank" rel="noopener">Layout folder (denah)</a>` : ''}</dd></dl>
+  <h3 style="margin:16px 0 6px">Jobs (${st.jobs.length})</h3><div class="scroll"><table class="t stack"><thead><tr><th>Job ID</th><th>Task</th><th>Urgency</th><th>Status</th></tr></thead><tbody>${st.jobs.sort((a, b) => a.no - b.no).map((j) => `<tr class="click" data-job="${esc(j.id)}"><td data-l="Job ID" class="nw">${JID(j.no)}</td><td data-l="Task">${esc(j.task)}${j.backlog ? '<span class="tag">Backlog</span>' : ''}</td><td data-l="Urgency">${uchip(j.crit)}</td><td data-l="Status">${chip(j.status)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No jobs.</td></tr>'}</tbody></table></div>
+  <h3 style="margin:16px 0 6px">Problems (${st.probs.length})</h3><div class="scroll"><table class="t stack"><thead><tr><th>Problem</th><th>Solution</th><th>Status</th></tr></thead><tbody>${st.probs.map((p) => `<tr class="click" data-prob="${esc(p.id)}"><td data-l="Problem">${esc(p.problem || '–')}</td><td data-l="Solution">${esc(p.solution || '')}</td><td data-l="Status">${chip(p.status)}</td></tr>`).join('') || '<tr><td colspan="3" class="empty">No problems logged.</td></tr>'}</tbody></table></div>
+  <h3 style="margin:16px 0 6px">Assessment${st.avg == null ? '' : ` (${st.avg.toFixed(1)}%)`}</h3><div class="scroll"><table class="t stack"><thead><tr><th>Deliverable</th><th>Progress</th><th>Actual end</th><th>Note</th></tr></thead><tbody>${del.map((d) => { const v = aVal(d.site, d.item); return `<tr><td data-l="Deliverable">${esc(d.item)}</td><td data-l="Progress" class="n">${v == null ? 'N/A' : v + '%'}</td><td data-l="Actual end" class="nw">${esc(d.act_end || '')}</td><td data-l="Note">${esc(d.note)}</td></tr>`; }).join('')}</tbody></table></div>
+  <div class="row" style="margin-top:14px" ${can() ? '' : 'hidden'}><button type="button" class="pri" data-act="new-job" data-site-pre="${esc(name)}">New job</button><button type="button" data-act="new-project" data-site-pre="${esc(name)}">New project</button><button type="button" data-act="new-problem" data-site-pre="${esc(name)}">New problem</button><button type="button" data-act="edit-site" data-site-pre="${esc(name)}">Edit site</button></div>`;
+  openDlg($('#sitedlg'));
+}
+
+function fillSiteSelects() {
+  const sel = (id, first, shared) => { const el = $(id); if (!el) return; const cur = el.value; el.innerHTML = `<option value="">${first}</option>` + (shared ? '<option value="All">Shared (all sites)</option>' : '') + siteNames().map((n) => `<option>${esc(n)}</option>`).join(''); el.value = cur; };
+  ['#j-site', '#pj-site', '#b-site', '#br-site'].forEach((id) => sel(id, 'All', true)); sel('#p-site', 'All', false);
+  const sb = $('#s-sbu'), cur = sb.value, sbus = [...new Set(SITES().map((x) => x.sbu).filter(Boolean))].sort();
+  sb.innerHTML = '<option value="">All</option>' + sbus.map((x) => `<option>${esc(x)}</option>`).join(''); sb.value = cur;
+  $('#sbulist').innerHTML = sbus.map((x) => `<option value="${esc(x)}">`).join('');
+}
+
+/* ---------- site map ---------- */
+const MV = {lat: null, lng: null, ppd: null};
+const coordsOf = (x) => { const a = parseFloat(x.lat), b = parseFloat(x.lng); return isFinite(a) && isFinite(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180 ? [a, b] : null; };
+function siteUrg(name) { return S.jobs.filter((j) => j.site === name && active(j)).map((j) => j.crit).sort((a, b) => urgRank(a) - urgRank(b))[0] || ''; }
+function mapFit(list) {
+  const el = $('#s-map'), Wd = el.clientWidth || 600, H = el.clientHeight || 420, pts = list.map(coordsOf).filter(Boolean); if (!pts.length) return;
+  const la = pts.map((p) => p[0]), lo = pts.map((p) => p[1]), k = Math.cos(((Math.min(...la) + Math.max(...la)) / 2) * Math.PI / 180);
+  MV.lat = (Math.min(...la) + Math.max(...la)) / 2; MV.lng = (Math.min(...lo) + Math.max(...lo)) / 2;
+  const dLng = Math.max(Math.max(...lo) - Math.min(...lo), .004) * k, dLat = Math.max(Math.max(...la) - Math.min(...la), .004);
+  MV.ppd = Math.min((Wd - 120) / dLng, (H - 70) / dLat);
+}
+function renderMap() {
+  const el = $('#s-map'); if (!el || $('#sites').hidden) return;
+  const all = SITES(), withC = all.filter((x) => coordsOf(x)), none = all.filter((x) => !coordsOf(x));
+  if (MV.ppd == null) { const near = withC.filter((x) => { const c = coordsOf(x); return Math.abs(c[0] + 6.11) < .06 && Math.abs(c[1] - 105.89) < .06; }); mapFit(near.length > 2 ? near : withC); }
+  const Wd = el.clientWidth || 600, H = el.clientHeight || 420, k = Math.cos((MV.lat || 0) * Math.PI / 180);
+  const px = (c) => [Wd / 2 + (c[1] - MV.lng) * k * MV.ppd, H / 2 - (c[0] - MV.lat) * MV.ppd];
+  const UC = {High: 'var(--u-h)', Medium: 'var(--u-m)', Low: 'var(--u-l)'};
+  const km = 111.32, target = 120 / MV.ppd * km, nice = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50].find((v) => v >= target / 2) || 50, barPx = nice / km * MV.ppd;
+  const step = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2].find((v) => v * MV.ppd >= 90) || 0.5;
+  const latMin = MV.lat - H / 2 / MV.ppd, latMax = MV.lat + H / 2 / MV.ppd, lngMin = MV.lng - Wd / 2 / MV.ppd / k, lngMax = MV.lng + Wd / 2 / MV.ppd / k;
+  let g = '';
+  for (let v = Math.ceil(latMin / step) * step; v <= latMax; v += step) { const y = px([v, MV.lng])[1]; g += `<line x1="0" x2="${Wd}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="4" y="${y - 3}" style="font-size:10px;fill:var(--muted)">${Math.abs(v).toFixed(3)}°${v < 0 ? 'S' : 'N'}</text>`; }
+  for (let v = Math.ceil(lngMin / step) * step; v <= lngMax; v += step) { const x = px([MV.lat, v])[0]; g += `<line y1="0" y2="${H}" x1="${x}" x2="${x}" stroke="var(--line)"/><text x="${x + 3}" y="${H - 4}" style="font-size:10px;fill:var(--muted)">${v.toFixed(3)}°E</text>`; }
+  const pts = withC.map((x) => { const c = coordsOf(x), [X, Y] = px(c), n = S.jobs.filter((j) => j.site === x.name && active(j)).length; return {x, X, Y, n, u: siteUrg(x.name)}; }).sort((a, b) => a.n - b.n);
+  const placed = [], labels = pts.slice().sort((a, b) => b.n - a.n || URANKS(a.u) - URANKS(b.u)).filter((p) => { const w = p.x.name.length * 5.6 + 6, box = [p.X + 9, p.Y - 7, p.X + 9 + w, p.Y + 6]; if (box[2] > Wd || p.X < 0 || p.Y < 0 || p.Y > H) return false; if (placed.some((b) => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) return false; placed.push(box); return true; });
+  const mk = pts.map((p) => { const r = 5 + Math.min(p.n, 6) * 1.6; return `<g class="mk" data-site="${esc(p.x.name)}" tabindex="0" role="button" aria-label="${esc(p.x.name)}: ${p.n} active jobs"><circle cx="${p.X}" cy="${p.Y}" r="${r}" fill="${UC[p.u] || 'var(--muted)'}" stroke="var(--bg)" stroke-width="2"><title>${esc(p.x.name)} · ${p.n} active job${p.n === 1 ? '' : 's'}${p.u ? ' · highest urgency ' + p.u : ''}</title></circle></g>`; }).join('');
+  const lb = labels.map((p) => `<text x="${p.X + 9}" y="${p.Y + 4}" data-site="${esc(p.x.name)}" class="mk">${esc(p.x.name)}</text>`).join('');
+  el.innerHTML = `<svg width="${Wd}" height="${H}">${g}${mk}${lb}<g transform="translate(${Wd - barPx - 16},${H - 26})"><rect x="-6" y="-14" width="${barPx + 12}" height="24" rx="4" fill="var(--bg)" opacity=".85"/><line x1="0" x2="${barPx}" y1="0" y2="0" stroke="var(--ink)" stroke-width="2"/><line x1="0" x2="0" y1="-4" y2="4" stroke="var(--ink)" stroke-width="2"/><line x1="${barPx}" x2="${barPx}" y1="-4" y2="4" stroke="var(--ink)" stroke-width="2"/><text x="${barPx / 2}" y="-4" text-anchor="middle" style="font-size:10px">${nice < 1 ? nice * 1000 + ' m' : nice + ' km'}</text></g></svg>`;
+  const allLink = W && safeUrl(W.map_all);
+  $('#m-foot').innerHTML = `<span>${withC.length} of ${all.length} sites on the map. Positions come from the coordinates and plus codes in the register; there is no street map underneath.</span>${allLink ? `<a href="${esc(allLink)}" target="_blank" rel="noopener">Open the Anyer list in Google Maps</a>` : ''}${none.length ? `<span>Not on the map yet (add coordinates): ${none.map((x) => `<button type="button" data-act="edit-site" data-site-pre="${esc(x.name)}">${esc(x.name)}</button>`).join(', ')}</span>` : ''}`;
+}
+const URANKS = (u) => UR[u] ?? 3;
+(function mapControls() {
+  const el = $('#s-map'); let drag = null;
+  const zoom = (f) => { if (MV.ppd) { MV.ppd *= f; renderMap(); } };
+  $('#m-in').addEventListener('click', () => zoom(1.5)); $('#m-out').addEventListener('click', () => zoom(1 / 1.5));
+  $('#m-fit').addEventListener('click', () => { mapFit(SITES().filter((x) => coordsOf(x))); renderMap(); });
+  $('#m-anyer').addEventListener('click', () => { MV.ppd = null; renderMap(); });
+  el.addEventListener('wheel', (e) => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.25 : 0.8); }, {passive: false});
+  el.addEventListener('pointerdown', (e) => { if (e.target.closest('.mk')) return; drag = {x: e.clientX, y: e.clientY, lat: MV.lat, lng: MV.lng}; el.setPointerCapture(e.pointerId); el.style.cursor = 'grabbing'; });
+  el.addEventListener('pointermove', (e) => { if (!drag || !MV.ppd) return; const k = Math.cos(MV.lat * Math.PI / 180); MV.lng = drag.lng - (e.clientX - drag.x) / MV.ppd / k; MV.lat = drag.lat + (e.clientY - drag.y) / MV.ppd; renderMap(); });
+  const end = () => { drag = null; el.style.cursor = ''; }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.closest('.mk')) openSite(e.target.closest('.mk').dataset.site); });
+  new ResizeObserver(() => renderMap()).observe(el);
+})();
+
+/* ---------- site form ---------- */
+let editingSite = null;
+function parseLatLng(url) { const m = String(url || '').match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || String(url || '').match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || String(url || '').match(/[?&](?:q|query|ll)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/); return m ? [m[1], m[2]] : null; }
+function openSiteForm(name) {
+  const x = name ? SITES().find((y) => y.name === name) : null; editingSite = x;
+  const nextId = () => { const n = Math.max(0, ...SITES().map((y) => +String(y.id || '').replace(/\D/g, '') || 0)) + 1; return `ANYER - ${String(n).padStart(3, '0')}`; };
+  $('#sf-title').textContent = x ? `Edit ${x.name}` : 'New site';
+  const v = x || {id: nextId(), crit: 'Medium'};
+  $('#sf-id').value = v.id || ''; $('#sf-name').value = v.name || ''; $('#sf-type').value = v.type || ''; $('#sf-sbu').value = v.sbu || ''; $('#sf-crit').value = URG.includes(v.crit) ? v.crit : 'Medium';
+  $('#sf-pic').value = v.pic || ''; $('#sf-contact').value = v.contact || ''; $('#sf-address').value = v.address || ''; $('#sf-map').value = v.map || ''; $('#sf-lat').value = v.lat ?? ''; $('#sf-lng').value = v.lng ?? ''; $('#sf-layout').value = v.layout || ''; $('#sf-desc').value = v.desc || '';
+  ['#sf-id','#sf-name','#sf-type','#sf-sbu','#sf-crit','#sf-pic','#sf-contact','#sf-address','#sf-map','#sf-lat','#sf-lng','#sf-layout','#sf-desc','#sf-save'].forEach((y) => { $(y).disabled = !can(); });
+  openDlg($('#sitefdlg'));
+}
+$('#sf-map').addEventListener('input', () => { const c = parseLatLng($('#sf-map').value); if (c) { $('#sf-lat').value = c[0]; $('#sf-lng').value = c[1]; } });
+$('#siteform').addEventListener('submit', async (e) => {
+  e.preventDefault(); if (!can()) return;
+  const name = $('#sf-name').value.trim(), id = $('#sf-id').value.trim(); if (!name || !id) return;
+  if (SITES().some((y) => y.name === name && y !== editingSite)) { toast('Another site already has that name.'); return; }
+  const lat = $('#sf-lat').value.trim(), lng = $('#sf-lng').value.trim();
+  if ((lat || lng) && !coordsOf({lat, lng})) { toast('Latitude and longitude need to be numbers, like -6.1 and 105.89.'); return; }
+  const data = {id, name, type: $('#sf-type').value.trim(), sbu: $('#sf-sbu').value.trim(), crit: $('#sf-crit').value, pic: $('#sf-pic').value.trim(), address: $('#sf-address').value.trim(), map: $('#sf-map').value.trim(), map_label: editingSite ? editingSite.map_label || '' : '', lat: lat === '' ? null : +lat, lng: lng === '' ? null : +lng, layout: $('#sf-layout').value.trim(), desc: $('#sf-desc').value.trim(), updated: new Date().toISOString()};
+  const docId = editingSite && editingSite._doc ? editingSite._doc : slug(id) || ('site-' + Date.now());
+  try {
+    await S.db.doc('sites/' + docId).set(data);
+    const old = editingSite && editingSite.name;
+    if (old && old !== name) {
+      for (const j of S.jobs.filter((y) => y.site === old)) await S.db.doc('jobs/' + j.id).update({site: name});
+      for (const p of S.problems.filter((y) => y.site === old)) await S.db.doc('problems/' + p.id).update({site: name});
+      for (const p of S.projects.filter((y) => y.site === old)) await S.db.doc('projects/' + p.id).update({site: name});
+    }
+    closeDlg($('#sitefdlg')); toast(editingSite ? 'Site saved.' : 'Site added.');
+  } catch (err) { toast(errMsg(err)); }
+});
+
+/* ---------- tasks ---------- */
+const HIDE_ITEMS = ['Digital Backbone'];
+const aState = (v) => v == null ? 'na' : v >= 100 ? 'done' : v <= 0 ? 'not' : 'part';
+const aLabel = (v) => v == null ? 'Not applicable' : v >= 100 ? 'Done' : v <= 0 ? 'Not done' : `Partly done (${Math.round(v)}%)`;
+const abox = (v) => { const st = aState(v); return `<span class="ab s-${st}" ${st === 'part' ? `style="--p:${v}%"` : ''}>${st === 'done' ? '✓' : st === 'part' ? Math.round(v) : st === 'na' ? '–' : ''}</span>`; };
+function dmy(s) { const m = String(s || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if (!m || +m[3] < 2000) return s ? String(s) : ''; return `${+m[1]} ${MON[+m[2] - 1]}`; }
+const span2 = (a, b) => a && b ? (a === b ? a : `${a} to ${b}`) : a || b || '';
+function renderTasks() {
+  if (!W) return;
+  const Sx = W.matrix_sites, M = W.matrix.filter((m) => !HIDE_ITEMS.includes(m.item)), w = can();
+  const avg = Object.fromEntries(Sx.map((x) => [x, siteAvg(x)])), ov = overallAvg() ?? 0;
+  const full = Sx.filter((x) => (avg[x] ?? 0) >= 100).length;
+  let doneN = 0, appN = 0; Sx.forEach((x) => M.forEach((m) => { const v = aVal(x, m.item); if (v != null) { appN++; if (v >= 100) doneN++; } }));
+  const ia = M.map((m) => [m.item, itemAvg(m.item)]).filter((x) => x[1] != null), weakest = ia.slice().sort((a, b) => a[1] - b[1])[0];
+  const R0 = 46, C = 2 * Math.PI * R0;
+  $('#a-ring').innerHTML = `<svg width="130" height="130" viewBox="0 0 130 130" role="img" aria-label="Assessment ${ov.toFixed(1)}% done"><circle cx="65" cy="65" r="${R0}" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="65" cy="65" r="${R0}" fill="none" stroke="var(--ok)" stroke-width="14" stroke-dasharray="${C * ov / 100} ${C}" transform="rotate(-90 65 65)" stroke-linecap="round"/><text x="65" y="66" text-anchor="middle" font-size="22" font-weight="600" fill="var(--ink)">${ov.toFixed(1)}%</text><text x="65" y="84" text-anchor="middle" font-size="11" fill="var(--muted)">done overall</text></svg>`;
+  const st = (b, l) => `<div><b>${b}</b><span>${l}</span></div>`;
+  $('#a-stats').innerHTML = [st(`${full}/${Sx.length}`, 'Sites complete'), st(`${doneN}/${appN}`, 'Boxes done'), st(Sx.filter((x) => (avg[x] ?? 0) < 100).length, 'Sites with gaps'), st(weakest ? Math.round(weakest[1]) + '%' : '–', weakest ? 'Weakest: ' + esc(weakest[0]) : 'Weakest deliverable')].join('');
+  $('#a-bars').innerHTML = ia.map(([k, v]) => `<div class="cbar" style="grid-template-columns:11em minmax(0,1fr) 3em"><span title="${esc(k)}">${esc(k)}</span><div class="tr"><i style="width:${v}%;background:${v >= 100 ? 'var(--ok)' : v >= 50 ? 'var(--u-m)' : 'var(--u-h)'}"></i></div><span class="n">${Math.round(v)}%</span></div>`).join('');
+  let h = '<thead><tr><th></th><th></th>' + Sx.map((x) => `<th class="st"><button type="button" data-site="${esc(x)}" title="${esc(x)}"><span>${esc(x)}</span></button></th>`).join('') + '<th class="av" style="vertical-align:bottom">Avg</th></tr></thead><tbody>';
+  let lastG = '';
+  M.forEach((m) => { const g = m.group !== lastG; lastG = m.group; const span = M.filter((x) => x.group === m.group).length;
+    h += `<tr class="${g ? 'grp-start' : ''}">${g ? `<th class="gp" rowspan="${span}">${esc(m.group)}</th>` : ''}<th class="dl">${esc(m.item)}</th>` + Sx.map((x) => { const v = aVal(x, m.item); return `<td class="ac"><button type="button" data-cell="${esc(x)}" data-item="${esc(m.item)}" aria-label="${esc(x)}, ${esc(m.item)}: ${aLabel(v)}" title="${esc(x)} · ${esc(m.item)}: ${aLabel(v)}" ${w ? '' : 'disabled'}>${abox(v)}</button></td>`; }).join('') + `<td class="av">${(() => { const v = itemAvg(m.item); return v == null ? '–' : Math.round(v) + '%'; })()}</td></tr>`; });
+  h += '</tbody><tfoot><tr class="grp-start"><th></th><th class="dl">Site average</th>' + Sx.map((x) => `<td class="av">${avg[x] == null ? '–' : Math.round(avg[x])}</td>`).join('') + '<td></td></tr></tfoot>';
+  $('#board').innerHTML = h;
+  const it = $('#t-item').value, si = $('#t-site').value, tq = $('#t-q').value.trim().toLowerCase();
+  const so = (d) => Sx.indexOf(d.site) * 100 + W.matrix.findIndex((m) => m.item === d.item);
+  const rows = W.detail.filter((d) => !HIDE_ITEMS.includes(d.item) && (!it || d.item === it) && (!si || d.site === si) && (!tq || [d.site, d.item, d.note].join(' ').toLowerCase().includes(tq))).sort((a, b) => so(a) - so(b));
+  $('#t-count').textContent = `${rows.length}`;
+  fillT('dels', 'dels', 'Deliverable details', 'assessment', rows.map((d) => { const v = aVal(d.site, d.item), stt = aState(v), chipc = stt === 'done' ? 's-completed' : stt === 'part' ? 's-inprogress' : stt === 'na' ? 's-none' : 's-notstarted';
+    return `<tr><td data-l="Site"><b style="font-weight:500">${esc(d.site)}</b></td><td data-l="Deliverable">${esc(d.item)}</td><td data-l="Status"><span class="chip ${chipc}">${esc(aLabel(v))}</span></td><td data-l="Planned" class="nw">${esc(span2(dmy(d.exp_start), dmy(d.exp_end)))}</td><td data-l="Finished" class="nw">${esc(dmy(d.act_end))}</td><td data-l="Note"><span class="sub" style="color:var(--ink)">${esc(d.note)}</span></td></tr>`; }), '<tr><td colspan="6" class="empty">Nothing matches.</td></tr>');
+}
+let abTarget = null;
+$('#board').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-cell]'); if (!b || b.disabled) return;
+  const menu = $('#ab-menu'), wrap = b.closest('.bwrap'), r = b.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+  abTarget = {site: b.dataset.cell, item: b.dataset.item};
+  const v = aVal(abTarget.site, abTarget.item);
+  $('#ab-what').textContent = `${abTarget.site} · ${abTarget.item}`; $('#ab-pct').value = v != null && v > 0 && v < 100 ? Math.round(v) : '';
+  menu.hidden = false;
+  let left = r.left - wr.left + wrap.scrollLeft + r.width + 6; if (left + 220 > wrap.scrollLeft + wr.width) left = r.left - wr.left + wrap.scrollLeft - 226;
+  menu.style.left = Math.max(0, left) + 'px'; menu.style.top = (r.top - wr.top + wrap.scrollTop - 10) + 'px';
+  menu.querySelector('button').focus();
+});
+$('#ab-menu').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-set]'); if (!b || !abTarget) return;
+  let nv; if (b.dataset.set === 'na') nv = null; else if (b.dataset.set === 'part') { nv = Math.round(+$('#ab-pct').value); if (!(nv >= 1 && nv <= 99)) { toast('Enter a percentage from 1 to 99.'); $('#ab-pct').focus(); return; } } else nv = +b.dataset.set;
+  $('#ab-menu').hidden = true; const t = abTarget; abTarget = null; setCell(t.site, t.item, nv);
+});
+document.addEventListener('click', (e) => { if (!$('#ab-menu').hidden && !e.target.closest('#ab-menu') && !e.target.closest('button[data-cell]')) $('#ab-menu').hidden = true; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#ab-menu').hidden) $('#ab-menu').hidden = true; });
+
+/* ---------- jobs ---------- */
+function jobRow(j, withBl) {
+  const p = j.project && projById(j.project);
+  return `<tr class="click" data-job="${esc(j.id)}" tabindex="0"><td data-l="Job ID" class="nw">${JID(j.no)}</td><td data-l="Task">${esc(j.task)}${j.notes ? `<div class="sub">${esc(j.notes)}</div>` : ''}</td><td data-l="Project">${p ? `<span class="sub">${esc(PID(p))}</span> ${esc(p.name)}` : ''}</td><td data-l="Site">${esc(j.site)}</td><td data-l="PIC">${esc(j.pic)}</td><td data-l="Start" class="nw">${esc(fmtS(j.start))}</td><td data-l="Expected" class="nw">${esc(fmtS(j.expected))}${overdue(j) ? '<span class="tag over">Overdue</span>' : ''}</td><td data-l="Urgency">${uchip(j.crit)}</td><td data-l="Status">${chip(j.status)}</td><td>${withBl && can() && isOpen(j) ? `<button type="button" class="sm" data-act="to-backlog" data-jid="${esc(j.id)}">To backlog</button>` : ''}</td></tr>`;
+}
+function filteredJobs() {
+  const q = $('#j-q').value.trim().toLowerCase(), st = $('#j-status').value, ug = $('#j-urg').value, si = $('#j-site').value, pr = $('#j-proj').value, so = $('#j-sort').value;
+  const r = S.jobs.filter((j) => !j.backlog && (st === 'open' ? isOpen(j) : !st || j.status === st) && (!ug || j.crit === ug) && (!si || j.site === si) && (!pr || (pr === '-' ? !j.project : j.project === pr)) && (!q || [j.task, j.site, j.pic, j.notes, String(j.no), JID(j.no)].join(' ').toLowerCase().includes(q)));
+  const sr = (j) => j.status === 'Blocked' ? 0 : j.status === 'In Progress' ? 1 : j.status === 'Not Started' ? 2 : j.status === 'On Hold' ? 3 : 4;
+  return r.sort(so === 'status' ? (a, b) => stRank(a.status) - stRank(b.status) || urgRank(a.crit) - urgRank(b.crit) || a.no - b.no : so === 'site' ? (a, b) => (a.site || '').localeCompare(b.site || '') || urgRank(a.crit) - urgRank(b.crit) || a.no - b.no : so === 'exp' ? (a, b) => (a.expected || '9999').localeCompare(b.expected || '9999') || a.no - b.no : so === 'no' ? (a, b) => a.no - b.no
+    : (a, b) => (overdue(b) ? 1 : 0) - (overdue(a) ? 1 : 0) || (isOpen(b) ? 1 : 0) - (isOpen(a) ? 1 : 0) || urgRank(a.crit) - urgRank(b.crit) || sr(a) - sr(b) || (a.expected || '9999').localeCompare(b.expected || '9999') || a.no - b.no);
+}
+
+const UCOL = {High: 'var(--u-h)', Medium: 'var(--u-m)', Low: 'var(--u-l)'};
+function sumBar(label, keys, cnt, col) {
+  const tot = keys.reduce((a, k) => a + cnt(k), 0); if (!tot) return `<div class="brow"><span>${label}</span><span class="empty">None</span></div>`;
+  return `<div class="brow"><span>${label}</span><div class="sb">${keys.map((k) => cnt(k) ? `<i style="width:${cnt(k) / tot * 100}%;background:${col[k]}" title="${esc(k)}: ${cnt(k)}"></i>` : '').join('')}</div><div class="lg">${keys.filter((k) => cnt(k)).map((k) => `<span><i class="sw" style="background:${col[k]}"></i>${esc(k)} ${cnt(k)}</span>`).join('')}</div></div>`;
+}
+function sumBox(id, tiles, bars) {
+  const el = document.getElementById(id); if (!el) return;
+  el.innerHTML = `<div class="tiles">${tiles.map(([n, l, bad]) => `<div><b class="${bad && n ? 'bad' : ''}">${n}</b><span>${l}</span></div>`).join('')}</div><div class="bars">${bars.join('')}</div>`;
+}
+function renderSummaries() {
+  const t = today();
+  const pst = S.projects.map((p) => projStats(p)), popen = pst.filter((x) => x.status !== 'Completed' && x.status !== 'Cancelled');
+  sumBox('sum-pj', [[popen.length, 'Open'], [pst.filter((x) => x.status === 'Completed').length, 'Completed'], [popen.filter((x) => x.urgency === 'High').length, 'High urgency', 1], [pst.filter((x) => x.needsJob).length, 'Problems, no job', 1]],
+    [sumBar('Status', STATUSES, (k) => pst.filter((x) => x.status === k).length, SCOL), sumBar('Open by urgency', URG, (k) => popen.filter((x) => x.urgency === k).length, UCOL)]);
+  const js = S.jobs.filter((j) => !j.backlog), ja = js.filter(active);
+  const late = ja.filter((j) => j.expected && j.expected < t).length;
+  sumBox('sum-j', [[ja.length, 'Active'], [ja.filter((j) => j.crit === 'High').length, 'High urgency', 1], [js.filter((j) => j.status === 'Blocked').length, 'Blocked', 1], [late, 'Past expected date', 1]],
+    [sumBar('Status', STATUSES, (k) => js.filter((j) => j.status === k).length, SCOL), sumBar('Active by urgency', URG, (k) => ja.filter((j) => j.crit === k).length, UCOL)]);
+  const bl = S.jobs.filter((j) => j.backlog && j.status !== 'Completed' && j.status !== 'Cancelled');
+  const sites = new Set(bl.map((j) => j.site).filter(Boolean)).size;
+  sumBox('sum-b', [[bl.length, 'Parked'], [bl.filter((j) => j.crit === 'High').length, 'High urgency', 1], [bl.filter((j) => j.project).length, 'In a project'], [sites, 'Sites']],
+    [sumBar('Urgency', URG, (k) => bl.filter((j) => j.crit === k).length, UCOL), sumBar('Status', STATUSES, (k) => bl.filter((j) => j.status === k).length, SCOL)]);
+  const pr = S.problems, popn = pr.filter((x) => x.status !== 'Completed');
+  const PS = STATUSES.concat(['No status']), PSC = Object.assign({'No status': 'var(--line)'}, SCOL);
+  sumBox('sum-p', [[pr.length, 'Problems'], [popn.length, 'Not solved'], [pr.filter((x) => x.status === 'Completed').length, 'Solved'], [pr.filter((x) => !x.project && !x.job).length, 'Not linked', 1]],
+    [sumBar('Status', PS, (k) => pr.filter((x) => (x.status || 'No status') === k).length, PSC), sumBar('Open by site', [...new Set(popn.map((x) => x.site || '–'))].sort((a, b) => popn.filter((x) => (x.site || '–') === b).length - popn.filter((x) => (x.site || '–') === a).length).slice(0, 5), (k) => popn.filter((x) => (x.site || '–') === k).length, new Proxy({}, {get: (o, k) => ['#4a9be0', '#a87cc9', '#e69138', '#5fb36b', '#c27ba0'][[...new Set(popn.map((x) => x.site || '–'))].sort((a, b) => popn.filter((x) => (x.site || '–') === b).length - popn.filter((x) => (x.site || '–') === a).length).indexOf(k) % 5]}))]);
+}
+function renderJobs() {
+  renderSummaries();
+  const act = S.jobs.filter(active);
+  $('#j-title').textContent = `${act.length} active jobs, ${act.filter((j) => j.crit === 'High').length} high urgency`;
+  const show = $('#pj-show').value;
+  const pq = $('#pj-q').value.trim().toLowerCase(), pu = $('#pj-urg').value, psrt = $('#pj-sort').value, psi = $('#pj-site').value;
+  const ps = S.projects.map((p) => [p, projStats(p)]).filter(([p, s]) => (show === 'all' ? true : show === 'done' ? s.status === 'Completed' : s.status !== 'Completed' && s.status !== 'Cancelled' && !s.onlyBacklog) && (!pu || s.urgency === pu) && (!psi || p.site === psi) && (!pq || [p.name, p.site, p.notes, PID(p)].join(' ').toLowerCase().includes(pq)))
+    .sort(psrt === 'status' ? (a, b) => stRank(a[1].status) - stRank(b[1].status) || urgRank(a[1].urgency) - urgRank(b[1].urgency) || a[0].name.localeCompare(b[0].name) : psrt === 'name' ? (a, b) => a[0].name.localeCompare(b[0].name) : psrt === 'site' ? (a, b) => (a[0].site || '').localeCompare(b[0].site || '') || urgRank(a[1].urgency) - urgRank(b[1].urgency) : psrt === 'target' ? (a, b) => (a[0].target || '9999').localeCompare(b[0].target || '9999') || a[0].name.localeCompare(b[0].name) : (a, b) => (b[1].act ? 1 : 0) - (a[1].act ? 1 : 0) || urgRank(a[1].urgency) - urgRank(b[1].urgency) || a[0].name.localeCompare(b[0].name));
+  $('#pj-count').textContent = `${ps.length}`;
+  moreBtn('proj', ps.length);
+  $('#projtable tbody').innerHTML = lim('proj', ps).map(([p, s]) => `<tr class="click" data-pid="${esc(p.id)}" tabindex="0"><td data-l="Project ID" class="nw">${esc(PID(p))}</td><td data-l="Project"><b style="font-weight:500">${esc(p.name)}</b>${s.needsJob ? '<div class="warn">Open problems, no job yet</div>' : ''}${s.bl ? `<div class="sub">${s.bl} step${s.bl > 1 ? 's' : ''} in backlog</div>` : ''}</td><td data-l="Site">${esc(p.site)}</td><td data-l="Urgency">${uchip(s.urgency)}</td><td data-l="Status">${chip(s.status)}</td><td data-l="Progress"><span class="meter"><i><b style="width:${s.total ? s.done / s.total * 100 : 0}%"></b></i>${s.done}/${s.total}</span></td><td data-l="Next step">${s.next ? `${JID(s.next.no)} ${esc(s.next.task)}` : '<span class="empty">–</span>'}</td><td data-l="Target" class="nw">${esc(fmtS(p.target))}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">No projects to show.</td></tr>';
+  const rows = filteredJobs();
+  $('#j-count').textContent = `${rows.length}`;
+  moreBtn('jobs', rows.length);
+  $('#jobtable tbody').innerHTML = lim('jobs', rows).map((j) => jobRow(j, true)).join('') || '<tr><td colspan="10" class="empty">No jobs match.</td></tr>';
+  const bq = $('#b-q').value.trim().toLowerCase(), bu = $('#b-urg').value, bs = $('#b-site').value, bsrt = $('#b-sort').value;
+  const blAll = S.jobs.filter((j) => j.backlog && j.status !== 'Completed' && j.status !== 'Cancelled');
+  const bl = blAll.filter((j) => (!bu || j.crit === bu) && (!bs || j.site === bs) && (!bq || [j.task, j.site, j.notes, String(j.no), (projById(j.project) || {}).name].join(' ').toLowerCase().includes(bq))).sort(bsrt === 'status' ? (a, b) => stRank(a.status) - stRank(b.status) || urgRank(a.crit) - urgRank(b.crit) || a.no - b.no : bsrt === 'no' ? (a, b) => a.no - b.no : bsrt === 'since' ? (a, b) => (b.backlog_date || '').localeCompare(a.backlog_date || '') || a.no - b.no : bsrt === 'site' ? (a, b) => (a.site || '').localeCompare(b.site || '') || a.no - b.no : ((a, b) => urgRank(a.crit) - urgRank(b.crit) || a.no - b.no));
+  $('#b-title').textContent = `Backlog (${blAll.length})`;
+  moreBtn('bl', bl.length);
+  $('#b-table tbody').innerHTML = lim('bl', bl).map((j) => { const p = j.project && projById(j.project); return `<tr class="click" data-job="${esc(j.id)}" tabindex="0"><td data-l="Job ID" class="nw">${JID(j.no)}</td><td data-l="Task">${esc(j.task)}${j.notes ? `<div class="sub">${esc(j.notes)}</div>` : ''}</td><td data-l="Project">${p ? esc(p.name) : ''}</td><td data-l="Site">${esc(j.site)}</td><td data-l="Urgency">${uchip(j.crit)}</td><td data-l="Status">${chip(j.status)}</td><td data-l="Since" class="nw">${esc(fmtS(j.backlog_date))}</td><td>${can() ? `<button type="button" class="sm" data-act="activate" data-jid="${esc(j.id)}">Move to active</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="8" class="empty">The backlog is empty.</td></tr>';
+  renderProgress(); renderBrowse();
+}
+let BR = 'jobs', VIEW = 'table';
+try { VIEW = localStorage.getItem('itanyer-view') || 'table'; } catch {}
+const BRMAP = {'projects-all': 'proj', 'jobs-all': 'jobs', 'backlog-all': 'bl'};
+function browseRows() {
+  const q = $('#br-q').value.trim().toLowerCase(), st = $('#br-status').value, ug = $('#br-urg').value, si = $('#br-site').value, so = $('#br-sort').value;
+  if (BR === 'proj') {
+    return S.projects.map((p) => [p, projStats(p)]).filter(([p, s]) => (!st || (st === 'open' ? s.status !== 'Completed' && s.status !== 'Cancelled' : s.status === st)) && (!ug || s.urgency === ug) && (!si || p.site === si) && (!q || [p.name, p.site, p.notes, PID(p)].join(' ').toLowerCase().includes(q)))
+      .sort(so === 'status' ? (a, b) => stRank(a[1].status) - stRank(b[1].status) || urgRank(a[1].urgency) - urgRank(b[1].urgency) : so === 'date' ? (a, b) => (a[0].target || '9999').localeCompare(b[0].target || '9999') : so === 'site' ? (a, b) => (a[0].site || '').localeCompare(b[0].site || '') : so === 'name' ? (a, b) => a[0].name.localeCompare(b[0].name) : (a, b) => (b[1].act ? 1 : 0) - (a[1].act ? 1 : 0) || urgRank(a[1].urgency) - urgRank(b[1].urgency) || a[0].name.localeCompare(b[0].name));
+  }
+  const base = BR === 'bl' ? S.jobs.filter((j) => j.backlog) : S.jobs.filter((j) => !j.backlog);
+  return base.filter((j) => (!st || (st === 'open' ? isOpen(j) : j.status === st)) && (!ug || j.crit === ug) && (!si || j.site === si) && (!q || [j.task, j.site, j.pic, j.notes, String(j.no), (projById(j.project) || {}).name].join(' ').toLowerCase().includes(q)))
+    .sort(so === 'status' ? (a, b) => stRank(a.status) - stRank(b.status) || urgRank(a.crit) - urgRank(b.crit) || a.no - b.no : so === 'date' ? (a, b) => (a.expected || '9999').localeCompare(b.expected || '9999') || a.no - b.no : so === 'site' ? (a, b) => (a.site || '').localeCompare(b.site || '') || a.no - b.no : so === 'name' ? (a, b) => a.no - b.no : (a, b) => (overdue(b) ? 1 : 0) - (overdue(a) ? 1 : 0) || (isOpen(b) ? 1 : 0) - (isOpen(a) ? 1 : 0) || urgRank(a.crit) - urgRank(b.crit) || (a.expected || '9999').localeCompare(b.expected || '9999') || a.no - b.no);
+}
+function renderBrowse() {
+  const sec = $('#browse'); if (sec.hidden) return;
+  const name = BR === 'proj' ? 'projects' : BR === 'bl' ? 'backlog jobs' : 'jobs';
+  $$('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === VIEW)));
+  const rows = browseRows(), total = BR === 'proj' ? S.projects.length : S.jobs.filter((j) => BR === 'bl' ? j.backlog : !j.backlog).length;
+  $('#br-title').textContent = `All ${name} (${total})`;
+  $('#br-lead').textContent = BR === 'proj' ? 'Every project, active first, highest urgency first.' : BR === 'bl' ? 'Everything parked in the backlog.' : 'Every job outside the backlog, overdue and highest urgency first.';
+  $('#br-count').textContent = rows.length === total ? '' : `${rows.length} shown`;
+  let h = '';
+  if (BR === 'proj') {
+    h = VIEW === 'cards' ? `<div class="cgrid">${rows.map(([p, s]) => `<button type="button" class="ccard" data-pid="${esc(p.id)}"><span class="mt">${esc(PID(p))}</span><span class="tt">${esc(p.name)}</span><span class="chips">${uchip(s.urgency)} ${chip(s.status)}</span><span class="mt">${esc(p.site || 'No site')}${p.target ? ' · target ' + esc(fmtS(p.target)) : ''}</span><span class="meter"><i><b style="width:${s.total ? s.done / s.total * 100 : 0}%"></b></i>${s.done}/${s.total} steps${s.bl ? ` · ${s.bl} in backlog` : ''}</span>${s.next ? `<span class="mt">Next: ${JID(s.next.no)} ${esc(s.next.task)}</span>` : ''}${s.needsJob ? '<span class="warn">Open problems, no job yet</span>' : ''}</button>`).join('')}</div>`
+      : `<div class="scroll"><table class="t stack"><thead><tr><th>Project ID</th><th>Project</th><th>Site</th><th>Urgency</th><th>Status</th><th>Progress</th><th>Next step</th><th>Target</th></tr></thead><tbody>${rows.map(([p, s]) => `<tr class="click" data-pid="${esc(p.id)}" tabindex="0"><td data-l="Project ID" class="nw">${esc(PID(p))}</td><td data-l="Project"><b style="font-weight:500">${esc(p.name)}</b>${s.needsJob ? '<div class="warn">Open problems, no job yet</div>' : ''}</td><td data-l="Site">${esc(p.site)}</td><td data-l="Urgency">${uchip(s.urgency)}</td><td data-l="Status">${chip(s.status)}</td><td data-l="Progress"><span class="meter"><i><b style="width:${s.total ? s.done / s.total * 100 : 0}%"></b></i>${s.done}/${s.total}</span></td><td data-l="Next step">${s.next ? `${JID(s.next.no)} ${esc(s.next.task)}` : ''}</td><td data-l="Target" class="nw">${esc(fmtS(p.target))}</td></tr>`).join('')}</tbody></table></div>`;
+  } else {
+    const btn = (j) => can() && isOpen(j) ? (BR === 'bl' ? `<button type="button" class="sm" data-act="activate" data-jid="${esc(j.id)}">Move to active</button>` : `<button type="button" class="sm" data-act="to-backlog" data-jid="${esc(j.id)}">To backlog</button>`) : '';
+    h = VIEW === 'cards' ? `<div class="cgrid">${rows.map((j) => { const p = j.project && projById(j.project); return `<div class="ccard" data-job="${esc(j.id)}" tabindex="0" role="button"><span class="tt">${JID(j.no)} ${esc(j.task)}</span><span class="chips">${uchip(j.crit)} ${chip(j.status)}${overdue(j) ? '<span class="tag over">Overdue</span>' : ''}</span><span class="mt">${esc(j.site)}${p ? ' · ' + esc(p.name) : ''}</span><span class="mt">${j.pic ? esc(j.pic) + ' · ' : ''}${j.start || j.expected ? `${esc(fmtS(j.start) || '?')} → ${esc(fmtS(j.expected) || '?')}` : 'No dates'}</span>${j.notes ? `<span class="mt">${esc(j.notes)}</span>` : ''}${btn(j) ? `<span>${btn(j)}</span>` : ''}</div>`; }).join('')}</div>`
+      : `<div class="scroll"><table class="t stack"><thead><tr><th>Job ID</th><th>Task</th><th>Project</th><th>Site</th><th>PIC</th><th>Start</th><th>Expected</th><th>Urgency</th><th>Status</th><th></th></tr></thead><tbody>${rows.map((j) => jobRow(j, false).replace(/<td><\/td><\/tr>$/, `<td>${btn(j)}</td></tr>`)).join('')}</tbody></table></div>`;
+  }
+  $('#br-body').innerHTML = rows.length ? h : '<p class="empty">Nothing matches.</p>';
+}
+function renderProgress() {
+  const q = $('#pg-q').value.trim().toLowerCase(), to = $('#pg-to').value, kind = $('#pg-kind').value, psr = $('#pg-sort').value;
+  const all = S.progress.slice().sort(psr === 'old' ? (a, b) => String(a.at || '').localeCompare(String(b.at || '')) : psr === 'no' ? (a, b) => (+a.no || 0) - (+b.no || 0) || String(b.at || '').localeCompare(String(a.at || '')) : (a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+  const rows = all.filter((u) => { const ch = u.from && u.from !== u.to; return (!to || u.to === to) && (!kind || (kind === 'change' ? ch : !ch)) && (!q || [u.task, u.note, String(u.no), (jobById(u.job) || {}).site].join(' ').toLowerCase().includes(q)); });
+  $('#pg-title').textContent = `Job progress log (${all.length})`;
+  $('#pg-count').textContent = `${rows.length} of ${all.length}`;
+  $('#pgtable tbody').innerHTML = rows.map((u) => { const j = jobById(u.job); return `<tr class="click" data-job="${esc(u.job)}" tabindex="0"><td data-l="Date" class="nw">${esc(fmt(u.date))}</td><td data-l="Job">${esc(JID(u.no))} ${esc(u.task)}</td><td data-l="Site">${esc(j ? j.site : '')}</td><td data-l="Change">${u.from && u.from !== u.to ? `${chip(u.from)} → ${chip(u.to)}` : u.from ? 'Update' : chip(u.to)}</td><td data-l="Update">${esc(u.note)}</td></tr>`; }).join('') || '<tr><td colspan="5" class="empty">No entries match.</td></tr>';
+}
+async function setBacklog(ids, on, note) {
+  if (!can()) return;
+  const now = new Date().toISOString();
+  try {
+    for (const id of ids) { const j = jobById(id); if (!j || !!j.backlog === on) continue;
+      await S.db.doc('jobs/' + id).update({backlog: on, backlog_date: on ? today() : '', updated: now});
+      await S.db.collection('progress').add({job: id, no: j.no, task: j.task, from: j.status, to: j.status, note, date: today(), at: now}); }
+    toast(on ? 'Moved to backlog.' : 'Moved to active.');
+  } catch (err) { toast(errMsg(err)); }
+}
+
+/* ---------- timeline ---------- */
+function renderTimeline() {
+  const show = $('#g-show').value, group = $('#g-group').value, zoom = $('#g-zoom').value;
+  $('#g-legend').innerHTML = STATUSES.map((s) => `<span><i class="sw" style="background:${SCOL[s]}"></i>${esc(s)}</span>`).join('');
+  const pool = S.jobs.filter((j) => show === 'backlog' ? j.status !== 'Cancelled' : show === 'all' ? !j.backlog && j.status !== 'Cancelled' : active(j));
+  const dated = pool.filter((j) => isDate(j.expected) || isDate(j.start)), nodate = pool.filter((j) => !isDate(j.expected) && !isDate(j.start));
+  $('#g-title').textContent = `Timeline: ${dated.length} of ${pool.length} jobs have dates`;
+  const nd = nodate.slice().sort((a, b) => urgRank(a.crit) - urgRank(b.crit) || a.no - b.no);
+  $('#g-nodate-title').textContent = `Jobs without dates (${nd.length})`;
+  fillT('g-nodate', 'nodate', 'Jobs without dates', 'timeline', nd.map((j) => { const p = j.project && projById(j.project); return `<tr><td data-l="Job ID" class="nw">${JID(j.no)}</td><td data-l="Task"><button type="button" style="all:unset;cursor:pointer" data-job="${esc(j.id)}">${esc(j.task)}</button></td><td data-l="Project">${p ? esc(p.name) : ''}</td><td data-l="Urgency">${uchip(j.crit)}</td><td data-l="Start"><input type="date" data-date="start" data-jid="${esc(j.id)}" value="${esc(j.start || '')}" ${can() ? '' : 'disabled'} aria-label="Start date for job ${j.no}"></td><td data-l="Expected"><input type="date" data-date="expected" data-jid="${esc(j.id)}" value="${esc(j.expected || '')}" ${can() ? '' : 'disabled'} aria-label="Expected date for job ${j.no}"></td></tr>`; }), '<tr><td colspan="6" class="empty">Every job here has a date.</td></tr>');
+  const g = $('#gantt');
+  if (!dated.length) { g.innerHTML = '<p class="empty" style="padding:14px">No jobs have a start or expected date yet. Add dates below, or in a job, and they appear here.</p>'; return; }
+  const ds = dated.flatMap((j) => [j.start, j.expected]).filter(isDate).concat([today()]).sort();
+  const min = parseISO(ds[0]), max = parseISO(ds[ds.length - 1]);
+  min.setDate(min.getDate() - ((min.getDay() + 6) % 7) - 7); max.setDate(max.getDate() + 14);
+  const span = (max - min) / 864e5, pos = (s) => (parseISO(s) - min) / 864e5 / span * 100;
+  const ticks = [];
+  if (zoom === 'week') { for (let d = new Date(min); d <= max; d.setDate(d.getDate() + 7)) ticks.push({p: (d - min) / 864e5 / span * 100, t: `${d.getDate()} ${MON[d.getMonth()]}`, m: d.getDate() <= 7}); }
+  else { const d = new Date(min.getFullYear(), min.getMonth() + 1, 1); for (; d <= max; d.setMonth(d.getMonth() + 1)) ticks.push({p: (d - min) / 864e5 / span * 100, t: `${MON[d.getMonth()]} ${d.getFullYear()}`, m: true}); }
+  const grid = ticks.map((t) => `<i class="g-grid" style="left:${t.p}%"></i>`).join('') + `<i class="g-today" style="left:${pos(today())}%" title="Today, ${esc(fmt(today()))}"></i>`;
+  const bar = (j) => { const c = SCOL[j.status] || SCOL['Not Started'], tip = `${JID(j.no)} ${j.task}: ${j.start ? fmt(j.start) : 'no start'} to ${j.expected ? fmt(j.expected) : 'no expected date'} · ${j.status}${j.backlog ? ' · backlog' : ''}`;
+    if (isDate(j.start) && isDate(j.expected) && j.expected >= j.start) { const l = pos(j.start), r = pos(j.expected) + 100 / span; return `<i class="g-bar" data-job="${esc(j.id)}" style="left:${l}%;width:${Math.max(r - l, .6)}%;background:${c}" title="${esc(tip)}"></i>`; }
+    const d = isDate(j.expected) ? j.expected : j.start; return `<i class="g-dia" data-job="${esc(j.id)}" style="left:${pos(d) + 50 / span}%;background:${c}" title="${esc(tip)}"></i>`; };
+  const jobLine = (j, cls) => `<div class="g-row ${cls}"><div class="lab ${overdue(j) ? 'over' : ''}" data-job="${esc(j.id)}" title="${esc(j.task)}">${JID(j.no)} ${esc(j.task)}${j.backlog ? ' (backlog)' : ''}</div><div class="g-track">${grid}${bar(j)}</div></div>`;
+  let rows = '';
+  const sortJ = (a, b) => (a.start || a.expected || '9').localeCompare(b.start || b.expected || '9') || a.no - b.no;
+  if (group === 'none') rows = dated.slice().sort(sortJ).map((j) => jobLine(j, '')).join('');
+  else {
+    const keyOf = (j) => group === 'proj' ? (j.project || '') : (j.site || '');
+    const groups = [...new Set(dated.map(keyOf))].map((k) => ({k, js: dated.filter((j) => keyOf(j) === k).sort(sortJ)}));
+    groups.sort((a, b) => (a.js[0].start || a.js[0].expected || '').localeCompare(b.js[0].start || b.js[0].expected || ''));
+    rows = groups.map(({k, js}) => {
+      const name = group === 'proj' ? (k ? (projById(k) || {}).name || 'Unknown project' : 'No project') : (k || 'No site');
+      const all = js.flatMap((j) => [j.start, j.expected]).filter(isDate).sort(), l = pos(all[0]), r = pos(all[all.length - 1]) + 100 / span;
+      return `<div class="g-row proj"><div class="lab" ${group === 'proj' && k ? `data-pid="${esc(k)}"` : ''} title="${esc(name)}">${esc(name)}</div><div class="g-track">${grid}<i class="g-bar proj" style="left:${l}%;width:${Math.max(r - l, .6)}%" title="${esc(name)}: ${esc(fmt(all[0]))} to ${esc(fmt(all[all.length - 1]))}"></i></div></div>` + js.map((j) => jobLine(j, 'step')).join('');
+    }).join('');
+  }
+  g.innerHTML = `<div class="g-axis"><div class="lab">${group === 'site' ? 'Site and job' : group === 'proj' ? 'Project and job' : 'Job'}</div><div class="g-ticks">${ticks.map((t) => `<span class="${t.m ? 'm' : ''}" style="left:${t.p}%">${esc(t.t)}</span>`).join('')}</div></div>${rows}`;
+}
+document.addEventListener('change', async (e) => {
+  const inp = e.target.closest('input[data-date]'); if (!inp || !can()) return;
+  const j = jobById(inp.dataset.jid); if (!j) return;
+  try { await S.db.doc('jobs/' + j.id).update({[inp.dataset.date]: inp.value, updated: new Date().toISOString()}); toast('Date saved.'); } catch (err) { toast(errMsg(err)); }
+});
+
+/* ---------- report ---------- */
+const BASE = '2026-10-19';
+const addD = (s, n) => { const d = parseISO(s); d.setDate(d.getDate() + n); return iso(d); };
+const monOf = (s) => { const d = parseISO(s); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return iso(d); };
+const createdOf = (j) => { const t = j.created ? new Date(j.created) : null, c = t && !isNaN(t) ? iso(t) : ''; return isDate(c) && c > BASE ? c : BASE; };
+const doneOf = (j) => j.status === 'Completed' ? (isDate(j.done_date) ? j.done_date : BASE) : null;
+function rRange() {
+  const v = $('#r-period').value, t = today(), m = monOf(t), d = parseISO(t);
+  $('#r-from').hidden = $('#r-to').hidden = v !== 'custom';
+  if (v === 'w0') return [m, t];
+  if (v === 'w1') return [addD(m, -7), addD(m, -1)];
+  if (v === 'd14') return [addD(t, -13), t];
+  if (v === 'm0') return [iso(new Date(d.getFullYear(), d.getMonth(), 1)), t];
+  if (v === 'm1') return [iso(new Date(d.getFullYear(), d.getMonth() - 1, 1)), iso(new Date(d.getFullYear(), d.getMonth(), 0))];
+  if (v === 'all') return [BASE, t];
+  const f = $('#r-from').value || addD(t, -13), to = $('#r-to').value || t; return f <= to ? [f, to] : [to, f];
+}
+function reportData() {
+  const [from, to] = rRange(), inR = (x) => x && x > BASE && x >= from && x <= to;
+  const J = S.jobs.filter((j) => j.status !== 'Cancelled');
+  const done = J.filter((j) => inR(doneOf(j))).sort((a, b) => doneOf(b).localeCompare(doneOf(a)));
+  const opened = S.jobs.filter((j) => inR(createdOf(j)) && createdOf(j) !== BASE).sort((a, b) => createdOf(b).localeCompare(createdOf(a)));
+  const open = S.jobs.filter(isOpen), age = (j) => Math.round((parseISO(today()) - parseISO(createdOf(j))) / 864e5);
+  const old = open.filter((j) => age(j) > 30).sort((a, b) => age(b) - age(a) || urgRank(a.crit) - urgRank(b.crit));
+  return {from, to, done, opened, open, old, age};
+}
+function drawBurn() {
+  const el = $('#r-burn'); if (!el || $('#dashboard').hidden) return;
+  const J = S.jobs.filter((j) => j.status !== 'Cancelled'), t = today(), weeks = [];
+  for (let w = monOf(BASE); w <= monOf(t); w = addD(w, 7)) weeks.push(w);
+  const pts = weeks.map((w) => { const end = addD(w, 6) > t ? t : addD(w, 6); return {w, total: J.filter((j) => createdOf(j) <= end).length, done: J.filter((j) => { const d = doneOf(j); return d && d <= end; }).length}; });
+  const W0 = el.clientWidth || 400, H = 230, m = {l: 30, r: 10, t: 12, b: 24}, max = Math.max(1, ...pts.map((p) => p.total));
+  const x = (i) => m.l + (pts.length < 2 ? 0 : i / (pts.length - 1) * (W0 - m.l - m.r)), y = (v) => H - m.b - v / max * (H - m.t - m.b);
+  const line = (k) => pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join('');
+  const step = Math.max(1, Math.ceil(pts.length / Math.max(2, Math.floor(W0 / 70))));
+  el.innerHTML = `<svg width="${W0}" height="${H}" role="img" aria-label="Burn-up: ${pts.length ? `${pts[pts.length - 1].total} jobs received, ${pts[pts.length - 1].done} completed` : 'no data'}">
+  ${[0, .5, 1].map((f) => `<line x1="${m.l}" x2="${W0 - m.r}" y1="${y(max * f)}" y2="${y(max * f)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${y(max * f) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${Math.round(max * f)}</text>`).join('')}
+  ${pts.map((p, i) => i % step ? '' : `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(fmtS(p.w))}</text>`).join('')}
+  <path d="${line('total')}" fill="none" stroke="var(--muted)" stroke-width="2"/><path d="${line('done')}" fill="none" stroke="var(--ok)" stroke-width="2.5"/>
+  ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.done)}" r="3" fill="var(--ok)"><title>Week of ${esc(fmt(p.w))}: ${p.done} of ${p.total} completed</title></circle>`).join('')}</svg>`;
+  const rows = pts.slice(-8).map((p, i, a) => { const prev = pts[pts.indexOf(p) - 1] || {total: p.total, done: p.done}; return {w: p.w, o: p.total - prev.total, c: p.done - prev.done}; });
+  const mx = Math.max(1, ...rows.flatMap((r) => [r.o, r.c]));
+  $('#r-flow').innerHTML = rows.map((r) => `<div class="hrow" style="grid-template-columns:5.5em minmax(0,1fr)"><span>${esc(fmtS(r.w))}</span><div><div style="display:flex;align-items:center;gap:6px;font-size:11px"><i style="display:block;height:8px;width:${r.o / mx * 85}%;min-width:${r.o ? 2 : 0}px;background:var(--acc);border-radius:2px"></i>${r.o} opened</div><div style="display:flex;align-items:center;gap:6px;font-size:11px;margin-top:2px"><i style="display:block;height:8px;width:${r.c / mx * 85}%;min-width:${r.c ? 2 : 0}px;background:var(--ok);border-radius:2px"></i>${r.c} closed</div></div></div>`).join('') || '<p class="empty">No weeks yet.</p>';
+}
+function renderReport() {
+  const r = reportData(), net = r.opened.length - r.done.length;
+  $('#r-range').textContent = `${fmt(r.from)} to ${fmt(r.to)}`;
+  $('#r-title').textContent = `This period: ${r.done.length} completed, ${r.opened.length} new`;
+  const st = (b, l) => `<div><b>${b}</b><span>${l}</span></div>`;
+  $('#r-kpis').innerHTML = [st(r.done.length, 'Completed'), st(r.opened.length, 'New jobs'), st((net > 0 ? '+' : '') + net, net > 0 ? 'Pile grew' : net < 0 ? 'Pile shrank' : 'No change'), st(r.open.filter((j) => !j.backlog).length, 'Open now (active)'), st(r.open.filter((j) => j.backlog).length, 'Open in backlog'), st(r.old.length, 'Open over 30 days')].join('');
+  const pn = (j) => { const p = j.project && projById(j.project); return p ? `<span class="sub">${esc(PID(p))}</span> ${esc(p.name)}` : ''; };
+  $('#r-done-c').textContent = r.done.length; $('#r-new-c').textContent = r.opened.length; $('#r-old-c').textContent = r.old.length;
+  fillT('r-done', 'done', 'Completed in this period', 'dashboard', r.done.map((j) => `<tr class="click" data-go="jobs" data-job="${esc(j.id)}" tabindex="0"><td data-l="Job ID" class="nw">${JID(j.no)}</td><td data-l="Task">${esc(j.task)}<div class="sub">${esc(j.site)}</div></td><td data-l="Project">${pn(j)}</td><td data-l="Completed" class="nw">${esc(fmtS(doneOf(j)))}</td></tr>`), '<tr><td colspan="4" class="empty">Nothing completed in this period.</td></tr>');
+  fillT('r-new', 'new', 'New in this period', 'dashboard', r.opened.map((j) => `<tr class="click" data-go="jobs" data-job="${esc(j.id)}" tabindex="0"><td data-l="Job ID" class="nw">${JID(j.no)}</td><td data-l="Task">${esc(j.task)}<div class="sub">${esc(j.site)} · added ${esc(fmtS(createdOf(j)))}</div></td><td data-l="Urgency">${uchip(j.crit)}</td><td data-l="Status">${chip(j.status)}</td></tr>`), '<tr><td colspan="4" class="empty">No new jobs in this period.</td></tr>');
+  fillT('r-old', 'old', 'Open jobs older than 30 days', 'dashboard', r.old.map((j) => `<tr class="click" data-go="jobs" data-job="${esc(j.id)}" tabindex="0"><td data-l="Job ID" class="nw">${JID(j.no)}</td><td data-l="Task">${esc(j.task)}${j.backlog ? '<span class="tag">Backlog</span>' : ''}<div class="sub">${esc(j.site)}</div></td><td data-l="Project">${pn(j)}</td><td data-l="Age" class="n">${r.age(j)} days</td><td data-l="Urgency">${uchip(j.crit)}</td><td data-l="Status">${chip(j.status)}</td></tr>`), '<tr><td colspan="6" class="empty">No open job is older than 30 days.</td></tr>');
+  drawBurn();
+}
+function reportText() {
+  const r = reportData(), net = r.opened.length - r.done.length, pn = (j) => { const p = j.project && projById(j.project); return p ? ` (${PID(p)} ${p.name})` : ''; };
+  return [`# IT Anyer progress report`, `Period: ${fmt(r.from)} to ${fmt(r.to)}`, '',
+    `- Completed: ${r.done.length}`, `- New jobs: ${r.opened.length}`, `- Net change in open jobs: ${net > 0 ? '+' : ''}${net}`, `- Open now: ${r.open.filter((j) => !j.backlog).length} active, ${r.open.filter((j) => j.backlog).length} in backlog`, `- Open over 30 days: ${r.old.length}`, `- Site assessment: ${W ? (overallAvg() ?? 0).toFixed(1) : '-'}% done`, '',
+    '## Completed', ...(r.done.length ? r.done.map((j) => `- [x] ${JID(j.no)} ${j.task}, ${j.site}${pn(j)}, ${fmt(doneOf(j))}`) : ['- None']), '',
+    '## New this period', ...(r.opened.length ? r.opened.map((j) => `- ${JID(j.no)} ${j.task}, ${j.site}, ${j.crit} urgency, ${j.status}`) : ['- None']), '',
+    '## Open over 30 days', ...(r.old.length ? r.old.map((j) => `- [ ] ${JID(j.no)} ${j.task}, ${j.site}, ${r.age(j)} days, ${j.status}${j.backlog ? ', backlog' : ''}`) : ['- None'])].join('\n');
+}
+$('#r-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(reportText()); toast('Summary copied.'); } catch { toast('Copy is not allowed here. Use Download instead.'); } });
+$('#r-dl').addEventListener('click', () => { const [f, t] = rRange(); save(`IT Anyer report ${f} to ${t}.md`, reportText()); });
+['#r-period','#r-from','#r-to'].forEach((x) => $(x).addEventListener('input', renderReport));
+new ResizeObserver(() => drawBurn()).observe($('#r-burn'));
+
+/* ---------- weekly log ---------- */
+function renderLog() {
+  const wk = weeksSorted().reverse();
+  $('#weeklist').innerHTML = weeksSorted().map((w) => `<option value="${esc(w.label)}">`).join('');
+  $('#weeks').innerHTML = wk.map((w) => { const es = S.logs.filter((l) => l.week === w.label).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.order ?? 0) - (b.order ?? 0));
+    return `<div class="week"><div><div class="wn">${esc(w.label)}</div><div class="count">${w.start ? 'from ' + esc(fmt(w.start)) : ''}</div><div class="count">${w.pct == null || w.pct === '' ? 'No assessment figure' : 'Assessment ' + (+w.pct).toFixed(2) + '%'}</div></div><div>${es.map((l) => { const u = safeUrl(l.link), j = l.job && jobById(l.job);
+      return `<div class="entry"><div><div class="ti">${esc(l.item || '(no title)')}</div><div class="mt">${[l.date && fmt(l.date), l.site, j && `${JID(j.no)} ${j.task}`].filter(Boolean).map(esc).join(' · ')}</div></div><div class="row" ${can() ? '' : 'hidden'}><button type="button" class="sm" data-act="edit-log" data-log="${esc(l.id)}">Edit</button><button type="button" class="sm danger" data-act="del-log" data-log="${esc(l.id)}">Delete</button></div>${l.notes ? `<div class="tx">${esc(l.notes)}</div>` : ''}${u ? `<div class="tx"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l.link_label || 'Link')}</a></div>` : ''}</div>`; }).join('') || '<div class="empty">No entries.</div>'}</div></div>`; }).join('') || '<p class="empty">No log entries yet.</p>';
+  const todo = S.jobs.filter(active).sort((a, b) => (overdue(b) ? 1 : 0) - (overdue(a) ? 1 : 0) || urgRank(a.crit) - urgRank(b.crit) || (a.expected || '9999').localeCompare(b.expected || '9999') || a.no - b.no).slice(0, 15);
+  fillT('todo', 'todo', 'What I need to do', 'log', todo.map((j) => `<tr class="click" data-job="${esc(j.id)}" tabindex="0"><td data-l="Job ID" class="nw">${JID(j.no)}</td><td data-l="Task">${esc(j.task)}<div class="sub">${esc(j.site)}</div></td><td data-l="Expected" class="nw">${esc(fmtS(j.expected))}${overdue(j) ? '<span class="tag over">Overdue</span>' : ''}</td><td data-l="Urgency">${uchip(j.crit)}</td><td data-l="Status">${chip(j.status)}</td></tr>`), '<tr><td colspan="5" class="empty">Nothing active.</td></tr>');
+  const sel = $('#lf-job'), cur = sel.value;
+  sel.innerHTML = '<option value="">None</option>' + S.jobs.filter((j) => isOpen(j) || j.id === cur).sort((a, b) => a.no - b.no).map((j) => `<option value="${esc(j.id)}">${JID(j.no)} ${esc(j.task.slice(0, 60))}</option>`).join('');
+  sel.value = cur;
+}
+
+/* ---------- render all ---------- */
+function render() {
+  renderDashboard(); renderSites(); renderTasks(); renderJobs(); renderTimeline(); renderLog(); renderReport();
+  const pics = new Set(['Jason']); SITES().forEach((s) => s.pic && pics.add(s.pic));
+  fillSiteSelects(); S.jobs.forEach((j) => j.pic && pics.add(j.pic));
+  $('#piclist').innerHTML = [...pics].map((p) => `<option value="${esc(p)}">`).join('');
+  const pf = $('#j-proj'), cur = pf.value;
+  pf.innerHTML = '<option value="">All</option><option value="-">No project</option>' + S.projects.slice().sort((a, b) => a.name.localeCompare(b.name)).map((p) => `<option value="${esc(p.id)}">${esc((PID(p) ? PID(p) + ' ' : '') + p.name)}</option>`).join('');
+  pf.value = cur;
+  $$('[data-write]').forEach((el) => { el.hidden = !can(); });
+  updateFilterCounts();
+}
+
+/* ---------- dialogs ---------- */
+function openDlg(d) { ['#sitedlg', '#sitefdlg', '#jobdlg', '#projdlg', '#probdlg'].forEach((x) => { if ($(x) !== d) closeDlg($(x)); }); try { d.showModal(); } catch { d.setAttribute('open', ''); } }
+function closeDlg(d) { if (!d.open) return; try { d.close(); } catch { d.removeAttribute('open'); } }
+const siteOpts = (extra = []) => ['<option value="">Choose a site</option>', ...extra.map((x) => `<option>${esc(x)}</option>`), ...siteNames().map((n) => `<option>${esc(n)}</option>`)].join('');
+function areaForSite(name) { const c = {}; S.jobs.filter((j) => j.site === name).forEach((j) => { c[j.area] = (c[j.area] || 0) + 1; }); const best = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; if (best) return best[0]; const s = SITES().find((x) => x.name === name); return s && /Yayasan/.test(s.sbu) ? 'Yayasan' : s && /Hospitality|FnB|Tourism/.test(s.type) ? 'Hospitality' : 'Corporate'; }
+const statusOpts = (blank) => (blank ? `<option value="">${blank}</option>` : '') + STATUSES.map((s) => `<option>${esc(s)}</option>`).join('');
+
+let editingJob = null;
+function openJob(id, pre = {}) {
+  const j = id ? jobById(id) : null; editingJob = j; if (j) pendingProbLink = null;
+  $('#jf-title').textContent = j ? `${JID(j.no)}` : pre.backlog ? 'Add to backlog' : 'New job';
+  $('#jf-site').innerHTML = siteOpts(['All']);
+  $('#jf-proj').innerHTML = '<option value="">No project</option>' + S.projects.slice().sort((a, b) => a.name.localeCompare(b.name)).map((p) => `<option value="${esc(p.id)}">${esc((PID(p) ? PID(p) + ' ' : '') + p.name)}</option>`).join('');
+  const v = j || {task: pre.task || '', project: pre.project || '', site: pre.site || '', area: pre.site ? areaForSite(pre.site) : 'Hospitality', crit: pre.backlog ? 'Low' : 'Medium', pic: pre.pic || '', start: '', expected: '', status: 'Not Started', notes: '', backlog: !!pre.backlog};
+  $('#jf-task').value = v.task; $('#jf-proj').value = v.project || ''; $('#jf-site').value = v.site || ''; $('#jf-area').value = v.area || 'Hospitality'; $('#jf-crit').value = URG.includes(v.crit) ? v.crit : 'Medium';
+  $('#jf-status').value = STATUSES.includes(v.status) ? v.status : 'Not Started'; $('#jf-pic').value = v.pic || ''; $('#jf-start').value = v.start || ''; $('#jf-exp').value = v.expected || ''; $('#jf-bl').checked = !!v.backlog;
+  $('#jf-notes').value = v.notes || ''; $('#jf-upd').value = ''; $('#jf-log').checked = false;
+  const rp = j ? S.problems.filter((x) => x.job === j.id) : [], hist = j ? S.progress.filter((u) => u.job === j.id).sort((a, b) => String(b.at || '').localeCompare(String(a.at || ''))) : [];
+  $('#jf-hist').innerHTML = (rp.length ? `<h3 style="margin:14px 0 4px;font-size:13px">Problems this job fixes</h3><ul class="hist">${rp.map((x) => `<li><button type="button" style="all:unset;cursor:pointer" data-prob="${esc(x.id)}">${esc(x.problem)}</button> ${chip(x.status)}</li>`).join('')}</ul>` : '') + (j ? `<h3 style="margin:14px 0 4px;font-size:13px">Progress history</h3><ul class="hist">${hist.map((u) => `<li>${esc(fmt(u.date))} · ${u.from && u.from !== u.to ? esc(u.from) + ' → ' : ''}${esc(u.to)}${u.note ? ' · ' + esc(u.note) : ''}</li>`).join('') || '<li class="empty">No updates yet.</li>'}</ul>` : '');
+  const del = $('#jf-del'); del.hidden = !j; del.textContent = 'Delete job'; del.dataset.armed = '';
+  ['#jf-task','#jf-proj','#jf-site','#jf-area','#jf-crit','#jf-status','#jf-pic','#jf-start','#jf-exp','#jf-bl','#jf-notes','#jf-upd','#jf-log','#jf-save'].forEach((s) => { $(s).disabled = !can(); });
+  openDlg($('#jobdlg'));
+}
+$('#jf-status').addEventListener('change', () => { if ($('#jf-status').value === 'Completed') $('#jf-log').checked = true; });
+const nextNo = () => Math.max(0, ...S.jobs.map((j) => +j.no || 0)) + 1;
+async function ensureWeek(label, start, pct) {
+  const id = 'w-' + label.toLowerCase().replace(/[^a-z0-9]+/g, '-'), ex = S.weeks.find((w) => w.id === id);
+  if (!ex) await S.db.doc('weeks/' + id).set({label, start: start || '', mapping_pct: pct ?? null});
+  else if (pct != null && +ex.mapping_pct !== +pct) await S.db.doc('weeks/' + id).update({mapping_pct: pct});
+}
+async function addLog(entry) { const w = weekOf(entry.date); await S.db.collection('logs').add({week: w.label, weekStart: w.start, created: new Date().toISOString(), ...entry}); await ensureWeek(w.label, w.start); }
+$('#jobform').addEventListener('submit', async (e) => {
+  e.preventDefault(); if (!can()) return;
+  const task = $('#jf-task').value.trim(); if (!task) { $('#jf-task').focus(); return; }
+  const prev = editingJob, now = new Date().toISOString(), bl = $('#jf-bl').checked;
+  const data = {task, project: $('#jf-proj').value, site: $('#jf-site').value, area: $('#jf-area').value, crit: $('#jf-crit').value, status: $('#jf-status').value, pic: $('#jf-pic').value.trim(), start: $('#jf-start').value, expected: $('#jf-exp').value, notes: $('#jf-notes').value.trim(), backlog: bl, backlog_date: bl ? (prev && prev.backlog ? prev.backlog_date || today() : today()) : '', updated: now};
+  if (data.start && data.expected && data.expected < data.start) { toast('Expected date is before the start date.'); $('#jf-exp').focus(); return; }
+  const upd = $('#jf-upd').value.trim(), toLog = $('#jf-log').checked;
+  $('#jf-save').disabled = true;
+  try {
+    let id, no;
+    if (prev) { id = prev.id; no = prev.no; await S.db.doc('jobs/' + id).set({...strip(prev), ...data, done_date: data.status === 'Completed' ? (prev.done_date || today()) : ''}); }
+    else { no = nextNo(); id = 'j' + String(no).padStart(3, '0'); while (jobById(id)) id += 'x'; const step = data.project ? Math.max(0, ...S.jobs.filter((x) => x.project === data.project).map((x) => +x.step || 0)) + 1 : no; await S.db.doc('jobs/' + id).set({no, ...data, created: now, done_date: data.status === 'Completed' ? today() : '', step}); }
+    const changed = !prev || prev.status !== data.status, blChanged = prev && !!prev.backlog !== bl;
+    if (changed || upd || blChanged) await S.db.collection('progress').add({job: id, no, task, from: prev ? prev.status : '', to: data.status, note: upd || (!prev ? (bl ? 'Added to backlog' : 'Job created') : blChanged ? (bl ? 'Moved to backlog' : 'Moved back from backlog') : ''), date: today(), at: now});
+    if (!prev && pendingProbLink) { const pp = S.problems.find((x) => x.id === pendingProbLink); if (pp) await S.db.doc('problems/' + pp.id).set({...strip(pp), job: id, project: pp.project || data.project, updated: now}); pendingProbLink = null; }
+    if (toLog) await addLog({date: today(), item: `${JID(no)} ${task}${changed ? ': ' + data.status.toLowerCase() : ''}`, site: data.site, notes: upd, job: id});
+    closeDlg($('#jobdlg')); toast(prev ? 'Job saved.' : bl ? `Job ${JID(no)} added to the backlog.` : `Job ${JID(no)} added.`);
+  } catch (err) { toast(errMsg(err)); }
+  finally { $('#jf-save').disabled = false; }
+});
+$('#jf-del').addEventListener('click', async () => {
+  const b = $('#jf-del'); if (!editingJob) return;
+  if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Click again to delete'; return; }
+  try { for (const x of S.problems.filter((p) => p.job === editingJob.id)) await S.db.doc('problems/' + x.id).update({job: ''}); await S.db.doc('jobs/' + editingJob.id).delete(); closeDlg($('#jobdlg')); toast('Job deleted.'); } catch (err) { toast(errMsg(err)); }
+});
+
+let editingProj = null;
+function openProject(id, pre = {}) {
+  const p = id ? projById(id) : null; editingProj = p;
+  $('#pf-title').textContent = p ? `${PID(p)} ${p.name}`.trim() : 'New project';
+  $('#pf-site').innerHTML = siteOpts(['All']);
+  $('#pf-name').value = p ? p.name : ''; $('#pf-site').value = p ? p.site || '' : pre.site || ''; $('#pf-pic').value = p ? p.pic || '' : ''; $('#pf-target').value = p ? p.target || '' : ''; $('#pf-notes').value = p ? p.notes || '' : ''; $('#pf-tpl').value = '';
+  $('#pf-tpl-l').hidden = !!p; $('#pf-step').hidden = !p || !can(); $('#pf-bl').hidden = !p || !can();
+  if (p) { const s = projStats(p);
+    $('#pf-view').innerHTML = `<div class="row" style="margin-bottom:8px">${uchip(s.urgency)} ${chip(s.status)} <span class="count">${s.done}/${s.total} steps done${s.bl ? ` · ${s.bl} in backlog` : ''}</span></div>
+    <div class="scroll"><table class="t stack"><thead><tr><th>Step</th><th>Task</th><th>Start</th><th>Expected</th><th>Urgency</th><th>Status</th></tr></thead><tbody>${s.steps.map((j, i) => `<tr class="click" data-job="${esc(j.id)}"><td data-l="Step" class="n">${i + 1}</td><td data-l="Task">${JID(j.no)} ${esc(j.task)}${j.backlog ? '<span class="tag">Backlog</span>' : ''}</td><td data-l="Start" class="nw">${esc(fmtS(j.start))}</td><td data-l="Expected" class="nw">${esc(fmtS(j.expected))}${overdue(j) ? '<span class="tag over">Overdue</span>' : ''}</td><td data-l="Urgency">${uchip(j.crit)}</td><td data-l="Status">${chip(j.status)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No steps yet.</td></tr>'}</tbody></table></div>
+    ${s.probs.length ? `<h3 style="margin:12px 0 4px;font-size:13px">Problems this fixes (${s.openProbs.length} open of ${s.probs.length})</h3><ul class="hist">${s.probs.map((x) => `<li><button type="button" style="all:unset;cursor:pointer" data-prob="${esc(x.id)}">${esc(x.problem)}</button> ${chip(x.status)}</li>`).join('')}</ul>` : ''}
+    ${s.needsJob ? '<p class="warn">Open problems but no open job. Add a step.</p>' : ''}<h3 style="margin:14px 0 0;font-size:13px">Project details</h3>`;
+  } else $('#pf-view').innerHTML = '';
+  const del = $('#pf-del'); del.hidden = !p || !can(); del.textContent = 'Delete project'; del.dataset.armed = '';
+  ['#pf-name','#pf-site','#pf-pic','#pf-target','#pf-tpl','#pf-notes','#pf-save'].forEach((x) => { $(x).disabled = !can(); });
+  openDlg($('#projdlg'));
+}
+$('#pf-step').addEventListener('click', () => { if (!editingProj) return; pendingProbLink = null; openJob(null, {project: editingProj.id, site: editingProj.site, pic: editingProj.pic}); });
+$('#pf-bl').addEventListener('click', () => { if (!editingProj) return; setBacklog(S.jobs.filter((j) => j.project === editingProj.id && isOpen(j) && j.status !== 'In Progress').map((j) => j.id), true, 'Project steps moved to backlog'); closeDlg($('#projdlg')); });
+$('#projform').addEventListener('submit', async (e) => {
+  e.preventDefault(); if (!can()) return;
+  const name = $('#pf-name').value.trim(); if (!name) { $('#pf-name').focus(); return; }
+  const data = {name, site: $('#pf-site').value, pic: $('#pf-pic').value.trim(), target: $('#pf-target').value, notes: $('#pf-notes').value.trim(), updated: new Date().toISOString()};
+  try {
+    if (editingProj) { await S.db.doc('projects/' + editingProj.id).set({...strip(editingProj), ...data}); toast('Project saved.'); }
+    else {
+      const nextCode = 'PRJ-' + String(Math.max(0, ...S.projects.map((x) => +String(x.code || '').replace(/\D/g, '') || 0)) + 1).padStart(3, '0');
+      const ref = await S.db.collection('projects').add({...data, code: nextCode, created: data.updated});
+      const tpl = TEMPLATES[$('#pf-tpl').value] || []; let no = nextNo(); const area = data.site ? areaForSite(data.site) : 'Hospitality', now = new Date().toISOString();
+      for (const [i, t] of tpl.entries()) { await S.db.doc('jobs/j' + String(no).padStart(3, '0')).set({no, task: t, project: ref.id, site: data.site, area, crit: 'Medium', pic: data.pic, start: '', expected: '', status: 'Not Started', notes: '', backlog: false, created: now, updated: now, done_date: '', step: i + 1}); no++; }
+      toast(tpl.length ? `Project added with ${tpl.length} steps.` : 'Project added. Add its steps next.');
+    }
+    closeDlg($('#projdlg'));
+  } catch (err) { toast(errMsg(err)); }
+});
+$('#pf-del').addEventListener('click', async () => {
+  const b = $('#pf-del'); if (!editingProj) return;
+  if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Click again: jobs and problems are kept'; return; }
+  try { for (const j of S.jobs.filter((x) => x.project === editingProj.id)) await S.db.doc('jobs/' + j.id).update({project: ''}); for (const x of S.problems.filter((p) => p.project === editingProj.id)) await S.db.doc('problems/' + x.id).update({project: ''}); await S.db.doc('projects/' + editingProj.id).delete(); closeDlg($('#projdlg')); toast('Project deleted. Its jobs and problems are kept.'); } catch (err) { toast(errMsg(err)); }
+});
+
+/* ---------- problems ---------- */
+let editingProb = null;
+function fillProbJobs() {
+  const site = $('#rf-site').value, pr = $('#rf-proj').value, cur = $('#rf-job').value;
+  const js = S.jobs.filter((j) => (pr && j.project === pr) || (!pr && (!site || j.site === site)) || j.id === cur).sort((a, b) => a.no - b.no);
+  $('#rf-job').innerHTML = '<option value="">No job yet</option>' + js.map((j) => `<option value="${esc(j.id)}">${JID(j.no)} ${esc(j.task.slice(0, 60))} (${esc(j.status)})</option>`).join('');
+  $('#rf-job').value = cur;
+}
+function fillProbProjects() {
+  const site = $('#rf-site').value, cur = $('#rf-proj').value;
+  $('#rf-proj').innerHTML = '<option value="">No project</option>' + S.projects.filter((p) => !site || p.site === site || p.id === cur).map((p) => `<option value="${esc(p.id)}">${esc((PID(p) ? PID(p) + ' ' : '') + p.name)}</option>`).join('');
+  $('#rf-proj').value = cur;
+}
+function openProblem(id, pre = {}) {
+  const p = id ? S.problems.find((x) => x.id === id) : null; editingProb = p;
+  $('#rf-title').textContent = p ? 'Problem' : 'New problem';
+  $('#rf-site').innerHTML = siteOpts(); $('#rf-site').value = p ? p.site : pre.site || '';
+  $('#rf-status').innerHTML = statusOpts('No status'); $('#rf-status').value = p ? p.status || '' : 'Not Started';
+  $('#rf-problem').value = p ? p.problem : ''; $('#rf-solution').value = p ? p.solution || '' : ''; $('#rf-week').value = p ? p.week || '' : weekOf(today()).label;
+  $('#rf-proj').innerHTML = `<option value="${esc(p ? p.project || '' : '')}"></option>`; $('#rf-proj').value = p ? p.project || '' : ''; fillProbProjects();
+  $('#rf-job').innerHTML = `<option value="${esc(p ? p.job || '' : '')}"></option>`; $('#rf-job').value = p ? p.job || '' : ''; fillProbJobs();
+  const del = $('#rf-del'); del.hidden = !p || !can(); del.textContent = 'Delete'; del.dataset.armed = '';
+  ['#rf-site','#rf-status','#rf-problem','#rf-solution','#rf-proj','#rf-job','#rf-week','#rf-save','#rf-mkjob'].forEach((x) => { $(x).disabled = !can(); });
+  openDlg($('#probdlg'));
+}
+$('#rf-site').addEventListener('change', () => { fillProbProjects(); fillProbJobs(); });
+$('#rf-proj').addEventListener('change', fillProbJobs);
+async function saveProblem() {
+  const problem = $('#rf-problem').value.trim(); if (!problem) { $('#rf-problem').focus(); return null; }
+  const site = $('#rf-site').value;
+  const data = {site, area: editingProb ? editingProb.area || '' : (site ? areaForSite(site) : ''), problem, solution: $('#rf-solution').value.trim(), status: $('#rf-status').value, week: $('#rf-week').value.trim(), project: $('#rf-proj').value, job: $('#rf-job').value, updated: new Date().toISOString()};
+  if (editingProb) { await S.db.doc('problems/' + editingProb.id).set({...strip(editingProb), ...data}); return {id: editingProb.id, ...data}; }
+  const order = Math.max(0, ...S.problems.map((x) => +x.order || 0)) + 1;
+  const ref = await S.db.collection('problems').add({...data, order, created: data.updated});
+  return {id: ref.id, ...data};
+}
+$('#probform').addEventListener('submit', async (e) => {
+  e.preventDefault(); if (!can()) return; $('#rf-save').disabled = true;
+  try { const r = await saveProblem(); if (r) { closeDlg($('#probdlg')); toast('Problem saved.'); } } catch (err) { toast(errMsg(err)); } finally { $('#rf-save').disabled = false; }
+});
+$('#rf-mkjob').addEventListener('click', async () => {
+  if (!can()) return;
+  try { const r = await saveProblem(); if (!r) return; pendingProbLink = r.id; openJob(null, {site: r.site, project: r.project, task: r.solution || r.problem}); pendingProbLink = r.id; } catch (err) { toast(errMsg(err)); }
+});
+$('#rf-del').addEventListener('click', async () => {
+  const b = $('#rf-del'); if (!editingProb) return;
+  if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Click again to delete'; return; }
+  try { await S.db.doc('problems/' + editingProb.id).delete(); closeDlg($('#probdlg')); toast('Problem deleted.'); } catch (err) { toast(errMsg(err)); }
+});
+
+/* ---------- log form ---------- */
+let editingLog = null;
+function resetLogForm() {
+  editingLog = null; $('#lf-title').textContent = 'Log what I did'; $('#lf-save').textContent = 'Save log entry'; $('#lf-cancel').hidden = true;
+  $('#lf-date').value = today(); $('#lf-week').value = weekOf(today()).label; $('#lf-item').value = ''; $('#lf-notes').value = ''; $('#lf-done').checked = false; $('#lf-pct').value = ''; $('#lf-job').value = ''; $('#lf-site').value = '';
+}
+$('#lf-date').addEventListener('change', () => { if ($('#lf-date').value) $('#lf-week').value = weekOf($('#lf-date').value).label; });
+$('#lf-job').addEventListener('change', () => { const j = jobById($('#lf-job').value); if (j && !$('#lf-site').value) $('#lf-site').value = j.site; });
+$('#lf-cancel').addEventListener('click', resetLogForm);
+$('#lf-pct-now').addEventListener('click', () => { if (W) $('#lf-pct').value = (overallAvg() ?? 0).toFixed(2); });
+$('#logform').addEventListener('submit', async (e) => {
+  e.preventDefault(); if (!can()) return;
+  const item = $('#lf-item').value.trim(), date = $('#lf-date').value, week = $('#lf-week').value.trim(); if (!item || !date || !week) return;
+  const jobId = $('#lf-job').value, pctRaw = $('#lf-pct').value, pct = pctRaw === '' ? null : Math.max(0, Math.min(100, +pctRaw));
+  const wo = weekOf(date), start = wo.label === week ? wo.start : ((S.weeks.find((w) => w.label === week) || {}).start || wo.start);
+  const data = {date, week, weekStart: start, item, site: $('#lf-site').value, notes: $('#lf-notes').value.trim(), job: jobId};
+  $('#lf-save').disabled = true;
+  try {
+    if (editingLog) await S.db.doc('logs/' + editingLog.id).set({...strip(editingLog), ...data, updated: new Date().toISOString()});
+    else await S.db.collection('logs').add({...data, created: new Date().toISOString()});
+    await ensureWeek(week, start, pct);
+    const j = jobId && jobById(jobId), now = new Date().toISOString();
+    if (j && $('#lf-done').checked && j.status !== 'Completed') { await S.db.doc('jobs/' + j.id).update({status: 'Completed', done_date: date, updated: now}); await S.db.collection('progress').add({job: j.id, no: j.no, task: j.task, from: j.status, to: 'Completed', note: item, date, at: now}); }
+    else if (j && !editingLog) await S.db.collection('progress').add({job: j.id, no: j.no, task: j.task, from: j.status, to: j.status, note: item, date, at: now});
+    toast(editingLog ? 'Entry updated.' : 'Logged.'); resetLogForm();
+  } catch (err) { toast(errMsg(err)); }
+  finally { $('#lf-save').disabled = false; }
+});
+function editLog(id) {
+  const l = S.logs.find((x) => x.id === id); if (!l) return; editingLog = l;
+  $('#lf-title').textContent = 'Edit log entry'; $('#lf-save').textContent = 'Save changes'; $('#lf-cancel').hidden = false;
+  $('#lf-date').value = l.date || (l.weekStart || today()); $('#lf-week').value = l.week || ''; $('#lf-item').value = l.item || ''; $('#lf-site').value = l.site || ''; $('#lf-job').value = l.job || ''; $('#lf-notes').value = l.notes || ''; $('#lf-done').checked = false; $('#lf-pct').value = '';
+  $('#logform').scrollIntoView({block: 'start'}); $('#lf-item').focus();
+}
+const armed = new Set();
+async function delLog(id, btn) {
+  if (!armed.has(id)) { armed.add(id); btn.textContent = 'Click again'; setTimeout(() => { armed.delete(id); if (btn.isConnected) btn.textContent = 'Delete'; }, 4000); return; }
+  try { await S.db.doc('logs/' + id).delete(); toast('Entry deleted.'); } catch (err) { toast(errMsg(err)); }
+}
+
+/* ---------- downloads ---------- */
+const jobCols = [['Job ID',(j) => JID(j.no)],['Task','task'],['Project ID',(j) => PID(projById(j.project))],['Project',(j) => (projById(j.project) || {}).name || ''],['Support area','area'],['Site','site'],['Urgency','crit'],['Status','status'],['Backlog',(j) => j.backlog ? 'Yes' : ''],['PIC','pic'],['Start date','start'],['Expected date','expected'],['Overdue',(j) => overdue(j) ? 'Yes' : ''],['Completed on','done_date'],['Notes','notes'],['Last updated',(j) => (j.updated || '').slice(0, 10)]];
+const progCols = [['Date','date'],['Job ID',(u) => JID(u.no)],['Task','task'],['From','from'],['To','to'],['Update','note']];
+const logCols = [['Week','week'],['Week starts','weekStart'],['Date','date'],['What I did','item'],['Site','site'],['Linked job',(l) => { const j = l.job && jobById(l.job); return j ? JID(j.no) + ' ' + j.task : ''; }],['Notes','notes'],['Link','link']];
+const projCols = [['Project ID',(p) => PID(p)],['Project','name'],['Site','site'],['Urgency',(p) => projStats(p).urgency],['Status',(p) => projStats(p).status],['Steps done',(p) => projStats(p).done],['Steps',(p) => projStats(p).total],['Steps in backlog',(p) => projStats(p).bl],['PIC','pic'],['Target date','target'],['Notes','notes']];
+const probCols = [['Site','site'],['Support area','area'],['Problem','problem'],['Solution','solution'],['Status','status'],['Week','week'],['Project ID',(p) => PID(projById(p.project))],['Project',(p) => (projById(p.project) || {}).name || ''],['Job',(p) => { const j = p.job && jobById(p.job); return j ? JID(j.no) + ' ' + j.task : ''; }]];
+const sortedProbs = () => S.problems.slice().sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+const assessRows = () => W.matrix_sites.map((x) => ({site: x}));
+const assessCols = () => [['Site','site']].concat(W.matrix.filter((m) => m.item !== 'Digital Backbone').map((m) => [m.item, (r) => { const v = aVal(r.site, m.item); return v == null ? 'N/A' : v; }])).concat([['Site average', (r) => { const v = siteAvg(r.site); return v == null ? '' : Math.round(v * 10) / 10; }]]);
+const val = (r, c) => typeof c[1] === 'function' ? c[1](r) : (r[c[1]] ?? '');
+function toCsv(rows, cols) { const q = (v) => { const s = String(v ?? ''); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }; return '﻿' + [cols.map((c) => q(c[0])).join(',')].concat(rows.map((r) => cols.map((c) => q(val(r, c))).join(','))).join('\r\n'); }
+const toObjs = (rows, cols) => rows.map((r) => Object.fromEntries(cols.map((c) => [c[0], val(r, c)])));
+const sortedLogs = () => S.logs.slice().sort((a, b) => (a.weekStart || '').localeCompare(b.weekStart || '') || (a.date || '').localeCompare(b.date || '') || (a.order ?? 0) - (b.order ?? 0));
+const byNo = (a) => a.slice().sort((x, y) => x.no - y.no);
+function loadXlsx() { return window.XLSX ? Promise.resolve(window.XLSX) : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = () => res(window.XLSX); s.onerror = rej; document.head.append(s); }); }
+async function save(filename, data) {
+  if (!downloads) { toast('Downloads are not available in this view. Open the page in claude.ai in a browser.'); return; }
+  try { await downloads.save({filename, data}); }
+  catch (e) { const c = e && e.code; if (c === 'declined') return; toast(c === 'rate_limited' ? 'A download prompt is already open.' : c === 'host_unavailable' ? 'This app cannot save files. Open the page in a browser.' : 'The download could not start here.'); }
+}
+async function dl(kind) {
+  const stamp = today();
+  if (kind === 'backup') {
+    if (!S.live) { toast('Saved data is not loaded, so there is nothing to back up yet.'); return; }
+    const out = {app: 'it-anyer-tracker', exported: new Date().toISOString(), collections: {}};
+    for (const n of ['jobs', 'logs', 'projects', 'progress', 'weeks', 'problems', 'assessment', 'sites']) out.collections[n] = (S[n] || []).map((r) => { const {_doc, ...d} = r; const id = n === 'sites' ? _doc : r.id; if (n !== 'sites') delete d.id; if (n === 'sites') delete d.contact; return {_id: id, data: d}; });
+    toast('Backup excludes PIC phone numbers.'); return save('seed.json', JSON.stringify(out, null, 1));
+  }
+  if (kind === 'jobs') return save(`Jobs ${stamp}.csv`, toCsv(byNo(S.jobs.filter((j) => !j.backlog)), jobCols));
+  if (kind === 'projects') return save(`Projects ${stamp}.csv`, toCsv(S.projects.slice().sort((a, b) => a.name.localeCompare(b.name)), projCols));
+  if (kind === 'backlog') return save(`Backlog ${stamp}.csv`, toCsv(byNo(S.jobs.filter((j) => j.backlog)), jobCols.concat([['In backlog since','backlog_date']])));
+  if (kind === 'progress') return save(`Job progress ${stamp}.csv`, toCsv(S.progress.slice().sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))), progCols));
+  if (kind === 'log') return save(`Weekly log ${stamp}.csv`, toCsv(sortedLogs(), logCols));
+  if (kind === 'problems') return save(`Problems ${stamp}.csv`, toCsv(sortedProbs(), probCols));
+  if (!W) return;
+  if (kind === 'coverage') return save(`Assessment ${stamp}.csv`, toCsv(assessRows(), assessCols()));
+  if (kind === 'deliverables') return save('Assessment deliverables.csv', toCsv(W.detail, [['Deliverable','item'],['Site','site'],['Progress',(d) => { const v = aVal(d.site, d.item); return v == null ? 'N/A' : v; }],['Expected start','exp_start'],['Expected end','exp_end'],['Actual start','act_start'],['Actual end','act_end'],['Status','status'],['Note','note']]));
+  if (kind === 'xlsx-all') {
+    let X; try { X = await loadXlsx(); } catch { toast('The spreadsheet tool could not load. Use the CSV downloads instead.'); return; }
+    const wb = X.utils.book_new();
+    const add = (name, rows, cols) => { const ws = X.utils.json_to_sheet(toObjs(rows, cols), {header: cols.map((c) => c[0])}); ws['!cols'] = cols.map((c) => ({wch: Math.min(60, Math.max(10, c[0].length + 2, ...rows.slice(0, 200).map((r) => String(val(r, c)).length)))})); X.utils.book_append_sheet(wb, ws, name); };
+    add('Jobs', byNo(S.jobs.filter((j) => !j.backlog)), jobCols);
+    add('Backlog', byNo(S.jobs.filter((j) => j.backlog)), jobCols.concat([['In backlog since','backlog_date']]));
+    add('Job progress', S.progress.slice().sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))), progCols);
+    add('Projects', S.projects, projCols);
+    add('Problems', sortedProbs(), probCols);
+    add('Weekly log', sortedLogs(), logCols);
+    add('Assessment by week', weeksSorted(), [['Week','label'],['Week starts','start'],['Assessment %','pct']]);
+    add('Assessment', assessRows(), assessCols());
+    return save(`IT Anyer tracker ${stamp}.xlsx`, X.write(wb, {type: 'array', bookType: 'xlsx'}));
+  }
+}
+
+/* ---------- filter popovers ---------- */
+function updateFilterCounts() {
+  $$('.fwrap:not(.swrap)').forEach((w) => { const n = [...w.querySelectorAll('select')].filter((x) => !/sort/.test(x.id) && x.selectedIndex > 0).length; const c = w.querySelector('.fcount'); c.hidden = !n; c.textContent = n; });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.fbtn');
+  $$('.fwrap').forEach((w) => { if (b && w.contains(b)) { const o = !w.classList.contains('open'); w.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); } else if (!w.contains(e.target)) { w.classList.remove('open'); w.querySelector('.fbtn').setAttribute('aria-expanded', 'false'); } });
+  const r = e.target.closest('.freset'); if (r) { r.closest('.fwrap').querySelectorAll('select').forEach((x) => { x.selectedIndex = 0; }); render(); renderTimeline(); updateFilterCounts(); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.fwrap.open').forEach((w) => { w.classList.remove('open'); w.querySelector('.fbtn').setAttribute('aria-expanded', 'false'); w.querySelector('.fbtn').focus(); }); });
+document.addEventListener('input', (e) => { if (e.target.closest('.fwrap')) updateFilterCounts(); });
+
+/* ---------- events ---------- */
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (t.closest('#board') || t.closest('input,select,textarea,label.chk')) { if (!t.closest('[data-site]')) return; }
+  const c = t.closest('[data-close]'); if (c) { closeDlg(c.closest('dialog')); return; }
+  const d = t.closest('[data-dl]'); if (d) { dl(d.dataset.dl); return; }
+  const vb = t.closest('[data-view]'); if (vb) { VIEW = vb.dataset.view; try { localStorage.setItem('itanyer-view', VIEW); } catch {} renderBrowse(); return; }
+  if (t.id === 'br-dl') { const rows = browseRows(); if (BR === 'proj') save(`Projects ${today()}.csv`, toCsv(rows.map((r) => r[0]), projCols)); else save(`${BR === 'bl' ? 'Backlog' : 'Jobs'} ${today()}.csv`, toCsv(rows, jobCols)); return; }
+  const a = t.closest('[data-act]');
+  if (a) { const act = a.dataset.act;
+    if (act === 'new-job') { pendingProbLink = null; openJob(null, {site: a.dataset.sitePre || ''}); }
+    else if (act === 'new-backlog') { pendingProbLink = null; openJob(null, {backlog: true}); }
+    else if (act === 'new-project') openProject(null, {site: a.dataset.sitePre || ''});
+    else if (act === 'new-problem') openProblem(null, {site: a.dataset.sitePre || ''});
+    else if (act === 'new-site') openSiteForm(null);
+    else if (act === 'edit-site') openSiteForm(a.dataset.sitePre);
+    else if (act === 'to-backlog') setBacklog([a.dataset.jid], true, 'Moved to backlog');
+    else if (act === 'activate') setBacklog([a.dataset.jid], false, 'Moved back from backlog');
+    else if (act === 'edit-log') editLog(a.dataset.log);
+    else if (act === 'del-log') delLog(a.dataset.log, a);
+    return; }
+  const go = t.closest('[data-go]'); if (go && location.hash !== '#' + go.dataset.go) location.hash = '#' + go.dataset.go;
+  const pb = t.closest('[data-prob]'); if (pb) { openProblem(pb.dataset.prob); return; }
+  const j = t.closest('[data-job]'); if (j && j.dataset.job) { openJob(j.dataset.job); return; }
+  const p = t.closest('[data-pid]'); if (p) { openProject(p.dataset.pid); return; }
+  const s = t.closest('[data-site]'); if (s && W) openSite(s.dataset.site);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !e.target.matches('tr[tabindex]')) return;
+  const r = e.target; if (r.dataset.job) openJob(r.dataset.job); else if (r.dataset.pid) openProject(r.dataset.pid); else if (r.dataset.prob) openProblem(r.dataset.prob); else if (r.dataset.site) openSite(r.dataset.site);
+});
+['#s-q','#s-sbu','#s-sort','#p-site','#p-status','#p-link','#p-q','#p-sort'].forEach((s) => $(s).addEventListener('input', renderSites));
+['#t-item','#t-site','#t-q'].forEach((s) => $(s).addEventListener('input', renderTasks));
+['#j-q','#j-status','#j-urg','#j-site','#j-proj','#j-sort','#pj-show','#pj-q','#pj-urg','#pj-sort','#pj-site','#b-q','#b-urg','#b-site','#b-sort'].forEach((s) => $(s).addEventListener('input', renderJobs));
+['#g-show','#g-group','#g-zoom'].forEach((s) => $(s).addEventListener('input', renderTimeline));
+['#pg-q','#pg-to','#pg-kind','#pg-sort'].forEach((s) => $(s).addEventListener('input', renderProgress));
+$('#l-q').addEventListener('input', renderList);
+['#br-q','#br-status','#br-urg','#br-site','#br-sort'].forEach((s) => $(s).addEventListener('input', renderBrowse));
+$('#pg-to').insertAdjacentHTML('beforeend', STATUSES.map((s) => `<option>${esc(s)}</option>`).join(''));
+$('#j-status').innerHTML = '<option value="open">Open</option><option value="">All statuses</option>' + STATUSES.map((s) => `<option>${esc(s)}</option>`).join('');
+$('#jf-status').innerHTML = statusOpts();
+$('#p-status').innerHTML = '<option value="">All</option>' + STATUSES.map((s) => `<option>${esc(s)}</option>`).join('') + '<option value="-">No status</option>';
+
+function route() {
+  const id = (location.hash || '#dashboard').slice(1), ok0 = ['dashboard','sites','assessment','jobs','timeline','log','progress'].includes(id) ? id : id.startsWith('list-') ? 'list' : BRMAP[id] ? 'browse' : id === 'tasks' ? 'assessment' : 'dashboard', ok = ok0;
+  if (BRMAP[id] && (BR !== BRMAP[id] || !$('#br-status').options.length)) { BR = BRMAP[id]; $('#br-q').value = ''; $('#br-urg').value = ''; $('#br-site').value = ''; $('#br-status').innerHTML = (BR === 'proj' ? '<option value="open">Not completed</option><option value="">All</option>' : '<option value="">All</option><option value="open">Open</option>') + STATUSES.map((x) => `<option>${esc(x)}</option>`).join(''); }
+  $$('main section').forEach((s) => { s.hidden = s.id !== ok; });
+  if (ok === 'list') { LKEY = id.slice(5); $('#l-q').value = ''; }
+  const nv = ok === 'progress' || ok === 'browse' ? 'jobs' : ok === 'list' ? ((LT[LKEY] || {}).back || 'dashboard') : ok;
+  window.scrollTo(0, 0);
+  $$('nav.tabs a').forEach((a) => { if (a.getAttribute('href') === '#' + nv) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (ok === 'timeline') renderTimeline();
+  if (ok === 'dashboard') renderReport();
+  if (ok === 'sites') renderMap();
+  if (ok === 'browse') renderBrowse();
+  if (ok === 'list') renderList();
+}
+window.addEventListener('hashchange', route); route();
+
+/* ---------- data ---------- */
+function fallbackFromWorkbook() {
+  if (S.live || !W) return;
+  S.jobs = W.jobs.map((j) => ({id: 'j' + String(j.no).padStart(3, '0'), no: j.no, task: j.task, area: j.area, site: j.site, crit: j.crit, pic: j.pic, status: j.status, notes: [j.notes, j.extra].filter(Boolean).join(' · '), expected: '', start: '', project: ''}));
+  const starts = {'Week 3 Oct':'2026-10-19','Week 4 Oct':'2026-10-26','Week 1 Nov':'2026-11-02','Week 2 Nov':'2026-11-09','Week 3 Nov':'2026-11-16','Week 4 Nov':'2026-11-23','Week 1 Dec':'2026-11-30'};
+  S.logs = W.log.map((l, i) => ({id: 'x' + i, week: l.week, weekStart: starts[l.week] || '', item: l.item, site: l.loc, notes: l.notes, link: l.link, link_label: l.link_label, order: i}));
+  S.problems = W.problems.map((p, i) => ({id: 'pr' + String(i + 1).padStart(2, '0'), ...p, project: '', job: '', order: i + 1}));
+  S.weeks = Object.entries(starts).map(([label, start]) => ({id: label, label, start, mapping_pct: (W.progress.find((p) => p.week === label) || {}).pct ?? null}));
+  render();
+}
+fetch('data.json').then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
+  W = d;
+  $('#t-item').insertAdjacentHTML('beforeend', W.matrix.filter((m) => m.item !== 'Digital Backbone').map((m) => `<option>${esc(m.item)}</option>`).join(''));
+  $('#t-site').insertAdjacentHTML('beforeend', W.matrix_sites.map((s) => `<option>${esc(s)}</option>`).join(''));
+  fillSiteSelects();
+  $('#lf-site').innerHTML = siteOpts(['All']);
+  resetLogForm();
+  if (!S.live) fallbackFromWorkbook(); else render();
+}).catch(() => { $('#banner').hidden = false; $('#banner').textContent = 'The workbook data could not be loaded. Reload the page to try again.'; });
+
+function banner(msg) { const b = $('#banner'); b.textContent = msg; b.hidden = !msg; }
+(async () => {
+  if (!window.claude || !window.claude.use) { $('#sync').textContent = 'Read-only view'; banner('Saving is not available in this view. Open the page in claude.ai to add jobs and log entries.'); return; }
+  window.claude.use('downloads').then((x) => { downloads = x; }).catch(() => {});
+  const [db, user] = await Promise.all([window.claude.use('db').catch(() => null), window.claude.use('user').catch(() => null)]);
+  if (!db) { $('#sync').textContent = 'Read-only view'; banner('Saved jobs and log entries cannot be reached in this view (you may be signed out). Showing the workbook as it was.'); return; }
+  S.db = db;
+  try { const c = user && await user.can('data.write'); S.canWrite = c !== false; } catch { S.canWrite = true; }
+  const got = new Set(), cols = ['jobs', 'logs', 'projects', 'progress', 'weeks', 'problems', 'assessment', 'sites'], pend = {};
+  const timer = setTimeout(() => { if (!S.live) { $('#sync').textContent = 'Not connected'; banner('Saved data cannot be reached yet. Showing the workbook as it was.'); } }, 10000);
+  for (const name of cols) {
+    db.collection(name).onSnapshot((snap) => {
+      const rows = name === 'sites' ? snap.docs.map((d) => ({...d.data(), _doc: d.id})) : snap.docs.map((d) => ({...d.data(), id: d.id}));
+      if (S.live) { S[name] = rows; if (W) render(); return; }
+      pend[name] = rows; if (!snap.metadata.fromCache) got.add(name);
+      if (got.size === cols.length) { clearTimeout(timer); Object.assign(S, pend); S.live = true; banner(''); $('#sync').textContent = S.canWrite ? 'Saved in this browser' : 'View only'; if (W) render(); }
+    }, () => { clearTimeout(timer); if (!S.live) { $('#sync').textContent = 'Not connected'; banner('No saved data in this browser yet, so the workbook is shown read-only. Select Restore and pick a seed.json backup, or add seed.json to the site.'); } else { $('#sync').textContent = 'Connection lost'; banner('The connection to saved data was lost. Reload the page to reconnect.'); } });
+  }
+})();
+}
+</script>
+</body>
+</html>

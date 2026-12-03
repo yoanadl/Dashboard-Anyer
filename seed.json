@@ -1,0 +1,3171 @@
+{
+ "app": "it-anyer-tracker",
+ "exported": "2026-12-03T19:30:26.667Z",
+ "collections": {
+  "jobs": [
+   {
+    "_id": "j001",
+    "data": {
+     "area": "Hospitality",
+     "backlog": false,
+     "backlog_date": "",
+     "crit": "High",
+     "done_date": "2026-12-04",
+     "expected": "2026-11-28",
+     "no": 1,
+     "notes": "Denah sudah diheatmap dengan aplikasi ruijie",
+     "pic": "",
+     "project": "p-oja-network",
+     "site": "Omah Jati Anyer",
+     "start": "",
+     "status": "Completed",
+     "step": 1,
+     "task": "Heatmapping Site OJA",
+     "updated": "2026-12-03T18:32:06.906Z"
+    }
+   },
+   {
+    "_id": "j002",
+    "data": {
+     "area": "Hospitality",
+     "crit": "Medium",
+     "no": 2,
+     "notes": "denah, konfirmasi apakah modem orbit sudah dibayar atau belum",
+     "project": "p-vb-internet",
+     "site": "Villa Batu",
+     "status": "Completed",
+     "step": 1,
+     "task": "Cek 3 modem orbit"
+    }
+   },
+   {
+    "_id": "j003",
+    "data": {
+     "area": "Yayasan",
+     "crit": "High",
+     "no": 3,
+     "notes": "denah, cek perangkat pendukung, mapping titik CCTV",
+     "project": "p-tamanbatu",
+     "site": "Taman Batu",
+     "status": "Completed",
+     "step": 1,
+     "task": "Pemasangan CCTV 7 Unit"
+    }
+   },
+   {
+    "_id": "j004",
+    "data": {
+     "area": "Hospitality",
+     "crit": "Low",
+     "no": 4,
+     "notes": "denah, sudah dibayar, koordinasi dengan sales biznet",
+     "project": "p-bobo-cctv",
+     "site": "Bobocabin (Taman Batu)",
+     "status": "Completed",
+     "step": 1,
+     "task": "Replacement modem (upgrade layanan)"
+    }
+   },
+   {
+    "_id": "j005",
+    "data": {
+     "area": "Corporate",
+     "backlog": true,
+     "backlog_date": "2026-12-04",
+     "crit": "Low",
+     "no": 5,
+     "notes": "denah, interview kebutuhan & rencana operasional · sudah CCTV",
+     "project": "p-gc-fp",
+     "site": "Gudang Ciwandan",
+     "status": "Not Started",
+     "step": 3,
+     "task": "Penambahan fingerprint"
+    }
+   },
+   {
+    "_id": "j006",
+    "data": {
+     "area": "Corporate",
+     "crit": "Low",
+     "no": 6,
+     "notes": "denah, interview kebutuhan & rencana operasional",
+     "project": "p-vl-internet",
+     "site": "Vegan Leather",
+     "status": "In Progress",
+     "step": 1,
+     "task": "Pemasangan internet"
+    }
+   },
+   {
+    "_id": "j007",
+    "data": {
+     "area": "Yayasan",
+     "crit": "High",
+     "no": 7,
+     "notes": "titik CCTV di rak lt.2 · sudah CCTV (kebun sapi)",
+     "project": "p-vu-cctv",
+     "site": "Villa Utama",
+     "status": "In Progress",
+     "step": 2,
+     "task": "Replacement CCTV"
+    }
+   },
+   {
+    "_id": "j008",
+    "data": {
+     "area": "Yayasan",
+     "crit": "High",
+     "no": 8,
+     "notes": "denah, cek perangkat pendukung, mapping titik CCTV",
+     "project": "p-lobster",
+     "site": "Kolam Lobster",
+     "status": "Completed",
+     "step": 1,
+     "task": "Pemasangan CCTV 6 Unit"
+    }
+   },
+   {
+    "_id": "j009",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Medium",
+     "no": 9,
+     "notes": "ok dengan pemasangan wifi, penambahan titik CCTV, cek denah ada atau ga",
+     "project": "p-naga",
+     "site": "Kebun Buah Naga",
+     "status": "Completed",
+     "step": 2,
+     "task": "Pemasangan CCTV 2 Unit"
+    }
+   },
+   {
+    "_id": "j010",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Medium",
+     "no": 10,
+     "notes": "denah, cek perangkat pendukung, mapping titik CCTV",
+     "project": "p-pisang",
+     "site": "Kebun Pisang",
+     "status": "Completed",
+     "step": 1,
+     "task": "Pemasangan CCTV 4 Unit"
+    }
+   },
+   {
+    "_id": "j011",
+    "data": {
+     "area": "Hospitality",
+     "crit": "Low",
+     "no": 11,
+     "notes": "denah · sudah CCTV",
+     "project": "p-vb-ap",
+     "site": "Villa Batu",
+     "status": "Not Started",
+     "step": 3,
+     "task": "Penambahan AP"
+    }
+   },
+   {
+    "_id": "j012",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Medium",
+     "no": 12,
+     "notes": "denah, cek perangkat pendukung, mapping titik CCTV",
+     "project": "p-padi",
+     "site": "Penggilingan Padi",
+     "status": "Completed",
+     "step": 1,
+     "task": "Pemasangan CCTV 4 unit"
+    }
+   },
+   {
+    "_id": "j013",
+    "data": {
+     "area": "Support Area",
+     "backlog": false,
+     "backlog_date": "",
+     "crit": "Medium",
+     "done_date": "2026-12-04",
+     "expected": "2026-11-27",
+     "no": 13,
+     "notes": "login ke all akun Bardi dengan email bmss_anyer@baramultigroup.co.id",
+     "pic": "",
+     "project": "p-all-docs",
+     "site": "All",
+     "start": "",
+     "status": "Completed",
+     "step": 1,
+     "task": "Akun Bardi",
+     "updated": "2026-12-03T19:19:06.722Z"
+    }
+   },
+   {
+    "_id": "j014",
+    "data": {
+     "area": "Support Area",
+     "crit": "Medium",
+     "no": 14,
+     "notes": "update format BASO",
+     "project": "p-vu-cctv",
+     "site": "Villa Utama",
+     "status": "Not Started",
+     "step": 3,
+     "task": "Pembuatan BASO Villa Utama"
+    }
+   },
+   {
+    "_id": "j015",
+    "data": {
+     "area": "Support Area",
+     "backlog": false,
+     "backlog_date": "",
+     "crit": "Low",
+     "no": 15,
+     "notes": "",
+     "project": "p-all-docs",
+     "site": "All",
+     "status": "Not Started",
+     "step": 2,
+     "task": "Konfirmasi template BASO IT",
+     "updated": "2026-12-03T17:31:47.570Z"
+    }
+   },
+   {
+    "_id": "j016",
+    "data": {
+     "area": "Hospitality",
+     "crit": "Medium",
+     "no": 16,
+     "notes": "",
+     "project": "p-bai-cctv",
+     "site": "Bukit Arumdalu",
+     "status": "Completed",
+     "step": 2,
+     "task": "Akun Bardi Bukit Arumdalu"
+    }
+   },
+   {
+    "_id": "j017",
+    "data": {
+     "area": "Hospitality",
+     "backlog": true,
+     "backlog_date": "2026-12-04",
+     "crit": "Low",
+     "no": 17,
+     "notes": "",
+     "project": "p-bai-cctv",
+     "site": "Bukit Arumdalu",
+     "status": "Not Started",
+     "step": 3,
+     "task": "Take down CCTV lama"
+    }
+   },
+   {
+    "_id": "j018",
+    "data": {
+     "area": "Hospitality",
+     "crit": "Medium",
+     "no": 18,
+     "notes": "",
+     "project": "p-bai-cctv",
+     "site": "Bukit Arumdalu",
+     "status": "Not Started",
+     "step": 4,
+     "task": "Pembuatan rekomendasi sistem CCTV"
+    }
+   },
+   {
+    "_id": "j019",
+    "data": {
+     "area": "Hospitality",
+     "crit": "Low",
+     "no": 19,
+     "notes": "",
+     "project": "p-bai-cctv",
+     "site": "Bukit Arumdalu",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Request denah ke Ametha (arsitek)"
+    }
+   },
+   {
+    "_id": "j020",
+    "data": {
+     "area": "Hospitality",
+     "crit": "Medium",
+     "no": 20,
+     "notes": "",
+     "project": "p-sunset-cctv",
+     "site": "Arumdalu Sunset",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Pembuatan rekomendasi sistem CCTV"
+    }
+   },
+   {
+    "_id": "j021",
+    "data": {
+     "area": "Hospitality",
+     "crit": "High",
+     "no": 21,
+     "notes": "tukik beach house 2, bukit arumdalu 2, villa batu check · sudah CCTV; belum ada internet (orbit)",
+     "project": "p-tbh-microsd",
+     "site": "Tukik Beach House",
+     "status": "In Progress",
+     "step": 1,
+     "task": "Pembelian MicroSD Card"
+    }
+   },
+   {
+    "_id": "j022",
+    "data": {
+     "area": "Hospitality",
+     "crit": "High",
+     "no": 22,
+     "notes": "cek historical, mapping settingan network, vendor penarikan",
+     "project": "p-tbh-panel",
+     "site": "Tukik Beach House",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Koordinasi pemindahan mounting rack"
+    }
+   },
+   {
+    "_id": "j023",
+    "data": {
+     "area": "Corporate",
+     "crit": "Low",
+     "no": 23,
+     "notes": "follow up ke PIC",
+     "project": "p-dss-cctv",
+     "site": "Spektrum Studio",
+     "status": "Completed",
+     "step": 1,
+     "task": "Konfirmasi denah ke PIC"
+    }
+   },
+   {
+    "_id": "j024",
+    "data": {
+     "area": "Corporate",
+     "backlog": true,
+     "backlog_date": "2026-12-04",
+     "crit": "Medium",
+     "no": 24,
+     "notes": "",
+     "project": "p-dss-cctv",
+     "site": "Spektrum Studio",
+     "status": "Not Started",
+     "step": 2,
+     "task": "Pembuatan rekomendasi sistem CCTV",
+     "updated": "2026-12-03T17:31:02.902Z"
+    }
+   },
+   {
+    "_id": "j025",
+    "data": {
+     "area": "Hospitality",
+     "crit": "Low",
+     "no": 25,
+     "notes": "",
+     "project": "p-vb-ap",
+     "site": "Villa Batu",
+     "status": "Completed",
+     "step": 1,
+     "task": "Akses Akun Bardi Villa Batu"
+    }
+   },
+   {
+    "_id": "j026",
+    "data": {
+     "area": "Hospitality",
+     "crit": "Low",
+     "no": 26,
+     "notes": "",
+     "project": "p-vb-internet",
+     "site": "Villa Batu",
+     "status": "Completed",
+     "step": 2,
+     "task": "Foto inventaris modem"
+    }
+   },
+   {
+    "_id": "j027",
+    "data": {
+     "area": "Hospitality",
+     "crit": "Low",
+     "no": 27,
+     "notes": "",
+     "project": "p-vb-internet",
+     "site": "Villa Batu",
+     "status": "Completed",
+     "step": 3,
+     "task": "Contact Sales Biznet"
+    }
+   },
+   {
+    "_id": "j028",
+    "data": {
+     "area": "Hospitality",
+     "crit": "Medium",
+     "no": 28,
+     "notes": "konfirmasi dengan tim Biznet, konfirmasi dengan tim It internal",
+     "project": "p-vb-ap",
+     "site": "Villa Batu",
+     "status": "Not Started",
+     "step": 2,
+     "task": "Koordinasi saran penarikan AP"
+    }
+   },
+   {
+    "_id": "j029",
+    "data": {
+     "area": "Hospitality",
+     "crit": "Low",
+     "no": 29,
+     "notes": "1 CCTV terlebih dahulu, cek modem",
+     "project": "p-bobo-cctv",
+     "site": "Bobocabin (Taman Batu)",
+     "status": "Not Started",
+     "step": 2,
+     "task": "Koordinasi saran penambahan CCTV pada Bobocabin"
+    }
+   },
+   {
+    "_id": "j030",
+    "data": {
+     "area": "Corporate",
+     "crit": "Medium",
+     "no": 30,
+     "notes": "",
+     "project": "p-gc-fp",
+     "site": "Gudang Ciwandan",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Pembuatan rekomendasi sistem Internet"
+    }
+   },
+   {
+    "_id": "j031",
+    "data": {
+     "area": "Corporate",
+     "crit": "High",
+     "no": 31,
+     "notes": "cari vendor CCTV",
+     "project": "p-gc-cctv",
+     "site": "Gudang Ciwandan",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Fix jaringan cam 1"
+    }
+   },
+   {
+    "_id": "j032",
+    "data": {
+     "area": "Corporate",
+     "crit": "Medium",
+     "no": 32,
+     "notes": "",
+     "project": "p-gc-fp",
+     "site": "Gudang Ciwandan",
+     "status": "Not Started",
+     "step": 2,
+     "task": "Pembuatan rekomendasi sistem fingerprint"
+    }
+   },
+   {
+    "_id": "j033",
+    "data": {
+     "area": "Corporate",
+     "backlog": true,
+     "backlog_date": "2026-12-04",
+     "crit": "Low",
+     "no": 33,
+     "notes": "follow up ke PIC",
+     "project": "p-vl-cctv",
+     "site": "Vegan Leather",
+     "status": "Not Started",
+     "step": 2,
+     "task": "Penambahan satu titik CCTV di bagian belakang (blindspot)"
+    }
+   },
+   {
+    "_id": "j034",
+    "data": {
+     "area": "Corporate",
+     "backlog": true,
+     "backlog_date": "2026-12-04",
+     "crit": "Low",
+     "no": 34,
+     "notes": "follow up ke PIC",
+     "project": "p-vl-cctv",
+     "site": "Vegan Leather",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Akses CCTV vegan leather"
+    }
+   },
+   {
+    "_id": "j035",
+    "data": {
+     "area": "Yayasan",
+     "backlog": true,
+     "backlog_date": "2026-12-04",
+     "crit": "Low",
+     "no": 35,
+     "notes": "",
+     "project": "p-rkb-parkir",
+     "site": "Rumah Kupu-Kupu Bandulu",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Follow up denah bangunan"
+    }
+   },
+   {
+    "_id": "j036",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Medium",
+     "no": 36,
+     "notes": "cek denah, availability network",
+     "project": "p-rkb-parkir",
+     "site": "Rumah Kupu-Kupu Bandulu",
+     "status": "Not Started",
+     "step": 2,
+     "task": "Koordinasi dengan tim Biznet terkait jaringan"
+    }
+   },
+   {
+    "_id": "j037",
+    "data": {
+     "area": "Yayasan",
+     "backlog": false,
+     "backlog_date": "",
+     "crit": "Low",
+     "no": 37,
+     "notes": "diskusi internal",
+     "project": "p-ky-storage",
+     "site": "Kantor Yayasan",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Rekomendasi layanan storage",
+     "updated": "2026-12-03T17:31:50.628Z"
+    }
+   },
+   {
+    "_id": "j038",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Low",
+     "no": 38,
+     "notes": "tanya ke mba anggrek untuk TV monitor",
+     "project": "p-ky-cctv",
+     "site": "Kantor Yayasan",
+     "status": "In Progress",
+     "step": 2,
+     "task": "Set up TV monitor CCTV"
+    }
+   },
+   {
+    "_id": "j039",
+    "data": {
+     "area": "Yayasan",
+     "backlog": true,
+     "backlog_date": "2026-12-04",
+     "crit": "Low",
+     "no": 39,
+     "notes": "",
+     "project": "p-ky-switch",
+     "site": "Kantor Yayasan",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Penambahan AC pada mounting rack lt. 2"
+    }
+   },
+   {
+    "_id": "j040",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Low",
+     "no": 40,
+     "notes": "",
+     "project": "p-ky-cctv",
+     "site": "Kantor Yayasan",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Update Denah"
+    }
+   },
+   {
+    "_id": "j041",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Low",
+     "no": 41,
+     "notes": "",
+     "project": "p-vu-cctv",
+     "site": "Villa Utama",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Update Denah"
+    }
+   },
+   {
+    "_id": "j042",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Low",
+     "no": 42,
+     "notes": "",
+     "project": "p-tbm-cctv",
+     "site": "Tukik Taman Bacaan Masyarakat (TBM)",
+     "status": "Completed",
+     "step": 1,
+     "task": "Update Denah"
+    }
+   },
+   {
+    "_id": "j043",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Low",
+     "no": 43,
+     "notes": "",
+     "project": "p-tbm-wifi",
+     "site": "Tukik Taman Bacaan Masyarakat (TBM)",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Rekomendasi Sosialisasi Refresh Password Wi-Fi"
+    }
+   },
+   {
+    "_id": "j044",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Medium",
+     "no": 44,
+     "notes": "pembuatan rencana CCTV",
+     "project": "p-tbm-cctv",
+     "site": "Tukik Taman Bacaan Masyarakat (TBM)",
+     "status": "Not Started",
+     "step": 2,
+     "task": "Pembuatan rekomendasi sistem CCTV"
+    }
+   },
+   {
+    "_id": "j045",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Medium",
+     "no": 45,
+     "notes": "menggunakan wi-fi/tidak",
+     "project": "p-naga",
+     "site": "Kebun Buah Naga",
+     "status": "Completed",
+     "step": 1,
+     "task": "Koordinasi keputusan CCTV dan Wi-Fi"
+    }
+   },
+   {
+    "_id": "j046",
+    "data": {
+     "area": "Yayasan",
+     "backlog": false,
+     "backlog_date": "",
+     "crit": "High",
+     "done_date": "2026-12-04",
+     "expected": "2026-11-27",
+     "no": 46,
+     "notes": "sudah CCTV; 13 static, 6 360",
+     "pic": "",
+     "project": "p-cctv-greenhouse",
+     "site": "Greenhouse",
+     "start": "",
+     "status": "Completed",
+     "step": 1,
+     "task": "Survey lokasi untuk CCTV/penambahan AP",
+     "updated": "2026-12-03T19:19:38.188Z"
+    }
+   },
+   {
+    "_id": "j047",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Medium",
+     "no": 47,
+     "notes": "akan diambil CCTV dari kandang sapi",
+     "project": "p-kop-cctv",
+     "site": "Koperasi Serba Usaha Kasih Ibu",
+     "status": "Not Started",
+     "step": 1,
+     "task": "Koordinasi penentuan titik CCTV"
+    }
+   },
+   {
+    "_id": "j048",
+    "data": {
+     "area": "Yayasan",
+     "crit": "Medium",
+     "no": 48,
+     "notes": "atur schedule meeting dengan pak Roy",
+     "project": "p-kop-pos",
+     "site": "Koperasi Serba Usaha Kasih Ibu",
+     "status": "Cancelled",
+     "step": 1,
+     "task": "Penambahan POS System"
+    }
+   },
+   {
+    "_id": "j049",
+    "data": {
+     "area": "Yayasan",
+     "crit": "High",
+     "no": 49,
+     "notes": "perlu pembuatan PR",
+     "project": "p-cctv-greenhouse",
+     "site": "Greenhouse",
+     "status": "Not Started",
+     "step": 2,
+     "task": "Pembelian Bardi + SD Card"
+    }
+   },
+   {
+    "_id": "j050",
+    "data": {
+     "area": "Yayasan",
+     "backlog": false,
+     "backlog_date": "",
+     "created": "2026-12-03T17:55:48.095Z",
+     "crit": "High",
+     "done_date": "",
+     "expected": "",
+     "no": 50,
+     "notes": "",
+     "pic": "",
+     "project": "p-cctv-greenhouse",
+     "site": "Greenhouse",
+     "start": "",
+     "status": "Not Started",
+     "step": 3,
+     "task": "Pemasangan CCTV",
+     "updated": "2026-12-03T17:55:48.095Z"
+    }
+   },
+   {
+    "_id": "j051",
+    "data": {
+     "area": "Hospitality",
+     "backlog": false,
+     "backlog_date": "",
+     "created": "2026-12-03T17:57:00.587Z",
+     "crit": "Medium",
+     "done_date": "",
+     "expected": "",
+     "no": 51,
+     "notes": "",
+     "pic": "",
+     "project": "p-tbh-microsd",
+     "site": "Tukik Beach House",
+     "start": "",
+     "status": "Not Started",
+     "step": 2,
+     "task": "Pemasangan SD Card pada CCTV",
+     "updated": "2026-12-03T17:57:00.587Z"
+    }
+   },
+   {
+    "_id": "j052",
+    "data": {
+     "area": "Hospitality",
+     "backlog": false,
+     "backlog_date": "",
+     "created": "2026-12-03T18:34:22.522Z",
+     "crit": "Medium",
+     "done_date": "",
+     "expected": "2026-12-06",
+     "no": 52,
+     "notes": "",
+     "pic": "",
+     "project": "p-oja-network",
+     "site": "Omah Jati Anyer",
+     "start": "2026-11-29",
+     "status": "Not Started",
+     "step": 2,
+     "task": "Deck Usulan Refreshment Network",
+     "updated": "2026-12-03T18:34:22.522Z"
+    }
+   }
+  ],
+  "logs": [
+   {
+    "_id": "wb00",
+    "data": {
+     "date": "",
+     "item": "Informasi karyawan existing",
+     "job": "",
+     "notes": "Belum ada karyawan di bagian IT Infrastruktur untuk support 3 area di Anyer (Hospitality, Yayasan, Corporate)\n\n- Karyawan existing (Leo) sudah tidak berada pada tim IT, namun membantu untuk handle website yayasan\n- Karyawan existing (Robin) project based, fokus pada pengembangan IoT system (sensor kualitas air) di area Kolam Lobster",
+     "order": 0,
+     "site": "",
+     "week": "Week 3 Oct",
+     "weekStart": "2026-10-19"
+    }
+   },
+   {
+    "_id": "wb01",
+    "data": {
+     "date": "",
+     "item": "Informasi Gudang Ciwandan",
+     "job": "",
+     "notes": "Gudang Ciwandan merupakan area corporate, informasi tambahan request perlu dikonfirmasi ke PIC terkait (Muhammad Iqbal)",
+     "order": 1,
+     "site": "",
+     "week": "Week 3 Oct",
+     "weekStart": "2026-10-19"
+    }
+   },
+   {
+    "_id": "wb02",
+    "data": {
+     "date": "",
+     "item": "Target mapping area",
+     "job": "",
+     "notes": "Mapping area akan difokuskan ke 5 Area:\n- Bukit Arumdalu\n- Tukik Beach House\n- Villa Utama\n- Kantor Yayasan\n- Kebun Pisang",
+     "order": 2,
+     "site": "",
+     "week": "Week 3 Oct",
+     "weekStart": "2026-10-19"
+    }
+   },
+   {
+    "_id": "wb03",
+    "data": {
+     "date": "",
+     "item": "Job Pending",
+     "job": "",
+     "notes": "Job Pending difokuskan ke 4 Job dengan priority \"High\". Perlu breakdown timeline pengerjaan",
+     "order": 3,
+     "site": "",
+     "week": "Week 3 Oct",
+     "weekStart": "2026-10-19"
+    }
+   },
+   {
+    "_id": "wb04",
+    "data": {
+     "date": "",
+     "item": "Denah lahan dan bangunan",
+     "job": "",
+     "notes": "Peta denah area (outdoor dan bangunan) beberapa area berikut akan dimintakan ke tim surveyor:\n- Kolam Lobster\n- Kebun Pisang\n- Kebun Buah Naga\n- Baros\n- Kolam Gurame Cikolelet\n- Sereh Wangi\n- Koperasi Serba Usaha Kasih Ibu\n- JJ Pottery",
+     "order": 4,
+     "site": "",
+     "week": "Week 3 Oct",
+     "weekStart": "2026-10-19"
+    }
+   },
+   {
+    "_id": "wb05",
+    "data": {
+     "date": "",
+     "item": "Pemasangan CCTV",
+     "job": "",
+     "notes": "Terdapat 19 CCTV yang sudah dibeli untuk site berikut, 13 unit static, 6 unit 360 view :\n- Taman Batu (kandang sapi) - 7 unit\n- Kolam Lobster - 6 unit\n- Kebun Buah Naga - 2 unit\n- Kebun Pisang -  4 unit\n\nPerlu assessment ulang",
+     "order": 5,
+     "site": "",
+     "week": "Week 3 Oct",
+     "weekStart": "2026-10-19"
+    }
+   },
+   {
+    "_id": "wb06",
+    "data": {
+     "date": "",
+     "item": "Mapping OJAA",
+     "job": "",
+     "notes": "Belum ada update denah lahan terbaru dari arsitek (Mum's statue, new pathway, toilet belakang. tempat event, etc)",
+     "order": 6,
+     "site": "Omah Jati Anyer",
+     "week": "Week 4 Oct",
+     "weekStart": "2026-10-26"
+    }
+   },
+   {
+    "_id": "wb07",
+    "data": {
+     "date": "",
+     "item": "Mapping Bukit Arumdalu",
+     "job": "",
+     "notes": "Belum ada denah bangunan",
+     "order": 7,
+     "site": "Bukit Arumdalu",
+     "week": "Week 4 Oct",
+     "weekStart": "2026-10-26"
+    }
+   },
+   {
+    "_id": "wb08",
+    "data": {
+     "date": "",
+     "item": "Mapping Villa Utama",
+     "job": "",
+     "link": "https://drive.google.com/file/d/12y7OlWLXQAnanJFiBaOYctvWpHt0x2fW/view?usp=sharing",
+     "link_label": "Weekly Meeting IT Anyer - 2026/10/30 14:59 WIB - Recording",
+     "notes": "Belum ada topologi CCTV",
+     "order": 8,
+     "site": "Villa Utama",
+     "week": "Week 4 Oct",
+     "weekStart": "2026-10-26"
+    }
+   },
+   {
+    "_id": "wb09",
+    "data": {
+     "date": "",
+     "item": "Penambahan AP OJAA",
+     "job": "",
+     "notes": "- Perlu konfirmasi ke Pak Ilham Permana untuk konfigurasi network existing\n- Gap analysis kondisi existing dan ideal\n- Blocker : denah",
+     "order": 9,
+     "site": "Omah Jati Anyer",
+     "week": "Week 4 Oct",
+     "weekStart": "2026-10-26"
+    }
+   },
+   {
+    "_id": "wb10",
+    "data": {
+     "date": "",
+     "item": "Pemasangan CCTV 7 unit Taman Batu Kandang Sapi",
+     "job": "",
+     "notes": "- Sudah ada CCTV terpasang, CCTV yg dibelikan akan dialihkan ke site lain\n- Perlu reset password dan reset device\n- Perlu aktivasi modem",
+     "order": 10,
+     "site": "Taman Batu (Kandang Sapi)",
+     "week": "Week 4 Oct",
+     "weekStart": "2026-10-26"
+    }
+   },
+   {
+    "_id": "wb11",
+    "data": {
+     "date": "",
+     "item": "Replacement CCTV",
+     "job": "",
+     "notes": "- Ada 5 unit yang sudah dibelikan, total 7 yang mati\n- Jalur kabel CCTV banyak yang sudah tidak aktif, akan dibuatkan laporan dan rekomendasi ideal",
+     "order": 11,
+     "site": "Villa Utama",
+     "week": "Week 4 Oct",
+     "weekStart": "2026-10-26"
+    }
+   },
+   {
+    "_id": "wb12",
+    "data": {
+     "date": "",
+     "item": "Pemasangan CCTV 6 unit",
+     "job": "",
+     "notes": "- Penambahan 1 titik CCTV di dalam ruang Lab (concern: barang-barang lab)\n- Perlu modem di tengah area kolam untuk CCTV + IoT Sensor (nomor sedang dibelikan)\n- Tambahan 1 CCTV diambil dari CCTV Taman Sapi\n- Modem dipasang dari unit xx",
+     "order": 12,
+     "site": "Kolam Lobster",
+     "week": "Week 4 Oct",
+     "weekStart": "2026-10-26"
+    }
+   },
+   {
+    "_id": "wb13",
+    "data": {
+     "date": "",
+     "item": "Pemasangan CCTV 4 unit",
+     "job": "",
+     "notes": "- 1 titik di area greenhouse dipasang 360 untuk cover 2 arah",
+     "order": 13,
+     "site": "Kebun Pisang",
+     "week": "Week 4 Oct",
+     "weekStart": "2026-10-26"
+    }
+   },
+   {
+    "_id": "wb14",
+    "data": {
+     "date": "",
+     "item": "Cek 3 modem orbit",
+     "job": "",
+     "notes": "- Modem Biznet sudah menyala (paket metronet, up tp 100mbps)\n- Invoice dikirimkan ke email finance (nina), koordinasi untuk list layanan tempat, jenis, dan PIC dengan vendor\n- 2 CCTV belakang villa sudah aktif, 3 CCTV depan belum dicek, menunggu kunci box panel yg akan dikirim oleh mas Andrie\n- 2 CCTV bobocabin tidak aktif, 1 CCTV dan box panel dipindahkan ke pohon di dekat patung besar untuk pengawasan 2 kamera artist",
+     "order": 14,
+     "site": "Villa Batu",
+     "week": "Week 4 Oct",
+     "weekStart": "2026-10-26"
+    }
+   },
+   {
+    "_id": "wb15",
+    "data": {
+     "date": "",
+     "item": "Pemasangan CCTV 4 unit",
+     "job": "",
+     "notes": "- CCTV diambil dari 7 unit yang dibelikan untuk Taman Sapi (sisa 3)\n- Modem dipasang dari unit xx",
+     "order": 15,
+     "site": "Penggilingan Padi",
+     "week": "Week 4 Oct",
+     "weekStart": "2026-10-26"
+    }
+   },
+   {
+    "_id": "wb16",
+    "data": {
+     "date": "",
+     "item": "Pemasangan CCTV 2 unit",
+     "job": "",
+     "notes": "- Pemasangan modem dan CCTV 1 unit di area mess (depan kebun)\n- Pemasangan listrik dulu di gazebo\n- Setelah pemasangan Wi-Fi, modem akan dipindahkan ke area gazebo, CCTV akan dipasang",
+     "order": 16,
+     "site": "Kebun Buah Naga",
+     "week": "Week 4 Oct",
+     "weekStart": "2026-10-26"
+    }
+   },
+   {
+    "_id": "wb17",
+    "data": {
+     "date": "",
+     "item": "Permintaan monitor / TV untuk CCTY Yayasan",
+     "job": "",
+     "notes": "Permintaan spek TV untuk monitoring CCTV Yayasan",
+     "order": 17,
+     "site": "All Area Yayasan",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb18",
+    "data": {
+     "date": "",
+     "item": "",
+     "job": "",
+     "notes": "- Ada 12 unit CCTV disana, 1 mati\n- Permintaan pemasangan fingerprint, belum ada jaringan internet yang terpasang di Gudang Ciwandan",
+     "order": 18,
+     "site": "Gudang Ciwandan",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb19",
+    "data": {
+     "date": "",
+     "item": "Handover ke Mas Ali",
+     "job": "",
+     "notes": "",
+     "order": 19,
+     "site": "All Area",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb20",
+    "data": {
+     "date": "",
+     "item": "Denah",
+     "job": "",
+     "notes": "- Sudah dapat denah lahan di sereh wangi, kolam gurame, kebun baros, kebun buah naga, kebun pisang dari mas Leo\n- Follow up update denah ke kantor yayasan, tukik taman bacaan masyarakat (TBM), greenhouse, JJ Pottery, Koperasi (Trisya/Leo)",
+     "order": 20,
+     "site": "",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb21",
+    "data": {
+     "date": "",
+     "item": "Photo Evidence",
+     "job": "",
+     "notes": "CCTV, Monitor, panel box, switch pada jam 10.30",
+     "order": 21,
+     "site": "Gudang Ciwandan",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb22",
+    "data": {
+     "date": "",
+     "item": "CCTV",
+     "job": "",
+     "notes": "terdapat 12 CCTV dan 1 CCTV mati",
+     "order": 22,
+     "site": "Gudang Ciwandan",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb23",
+    "data": {
+     "date": "",
+     "item": "Denah",
+     "job": "",
+     "notes": "Denah tidak sesuai dengan yang dikirimkan",
+     "order": 23,
+     "site": "Bukit Arumdalu",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb24",
+    "data": {
+     "date": "",
+     "item": "CCTV",
+     "job": "",
+     "notes": "Terdapat 8 CCTV (belum dapat aksesnya)",
+     "order": 24,
+     "site": "Bukit Arumdalu",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb25",
+    "data": {
+     "date": "",
+     "item": "CCTV",
+     "job": "",
+     "notes": "Terdapat 1 CCTV(belum dapat aksesnya) ke mas Fajar Ari Nugroho",
+     "order": 25,
+     "site": "Vegan Leather",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb26",
+    "data": {
+     "date": "",
+     "item": "WIFI",
+     "job": "",
+     "notes": "Wifi tersedia hanya 1 SSID dan diletakan di atas plafon untuk routernya",
+     "order": 26,
+     "site": "Vegan Leather",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb27",
+    "data": {
+     "date": "",
+     "item": "Akses CCTV",
+     "job": "",
+     "notes": "- Baru dapat akses di Kebun Pisang, Lobster, Kebun Buah Naga, Penggilingan Padi, Taman Batu (Kandang Sapi)\n- Belum dapat akses di Omah Jati Anyer, Bukit Arumdalu, Arumdalu Sunset, Tukik Beach, Spektrum Studio, Villa Batu, Bobocabin, Gudang Ciwandan, Vegan Leather, Rumah Kupu Bandulu, Villa Utama (Mas Aka), Kantor Yayasan, Tukik Taman Bacaan (TBM), Greenhouse",
+     "order": 27,
+     "site": "All Area",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb28",
+    "data": {
+     "date": "",
+     "item": "FingerPrint",
+     "job": "",
+     "notes": "Terdapat 2 finger print",
+     "order": 28,
+     "site": "Kebun Pisang",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb29",
+    "data": {
+     "date": "",
+     "item": "WIFI",
+     "job": "",
+     "notes": "Terdapat 1 Router WIfi Indihome",
+     "order": 29,
+     "site": "Kebun Pisang",
+     "week": "Week 1 Nov",
+     "weekStart": "2026-11-02"
+    }
+   },
+   {
+    "_id": "wb30",
+    "data": {
+     "date": "",
+     "item": "Panel box",
+     "job": "",
+     "notes": "2 panel box korosi",
+     "order": 30,
+     "site": "Tukik Beach House",
+     "week": "Week 2 Nov",
+     "weekStart": "2026-11-09"
+    }
+   },
+   {
+    "_id": "wb31",
+    "data": {
+     "date": "",
+     "item": "Panel box",
+     "job": "",
+     "notes": "1 panel box tidak bisa di jangkau dikarenakan ada barang2 yang sulit untuk aksesnya",
+     "order": 31,
+     "site": "Tukik Beach House",
+     "week": "Week 2 Nov",
+     "weekStart": "2026-11-09"
+    }
+   },
+   {
+    "_id": "wb32",
+    "data": {
+     "date": "",
+     "item": "CCTV",
+     "job": "",
+     "notes": "tidak ada CCTV",
+     "order": 32,
+     "site": "Arumdalu Sunset",
+     "week": "Week 2 Nov",
+     "weekStart": "2026-11-09"
+    }
+   },
+   {
+    "_id": "wb33",
+    "data": {
+     "date": "",
+     "item": "Finger Print",
+     "job": "",
+     "notes": "ada info request akan pemasangan finger print",
+     "order": 33,
+     "site": "Gudang Ciwandan",
+     "week": "Week 2 Nov",
+     "weekStart": "2026-11-09"
+    }
+   },
+   {
+    "_id": "wb34",
+    "data": {
+     "date": "",
+     "item": "Mapping area",
+     "job": "",
+     "notes": "100 %",
+     "order": 34,
+     "site": "All Area",
+     "week": "Week 3 Nov",
+     "weekStart": "2026-11-16"
+    }
+   },
+   {
+    "_id": "wb35",
+    "data": {
+     "date": "",
+     "item": "Pengumpulan masalah",
+     "job": "",
+     "notes": "",
+     "order": 35,
+     "site": "All Area",
+     "week": "Week 4 Nov",
+     "weekStart": "2026-11-23"
+    }
+   },
+   {
+    "_id": "wb36",
+    "data": {
+     "date": "",
+     "item": "Handover issue",
+     "job": "",
+     "notes": "",
+     "order": 36,
+     "site": "",
+     "week": "Week 4 Nov",
+     "weekStart": "2026-11-23"
+    }
+   }
+  ],
+  "projects": [
+   {
+    "_id": "p-all-docs",
+    "data": {
+     "code": "PRJ-032",
+     "name": "Dokumentasi & akun IT (semua site)",
+     "notes": "Job yang berlaku untuk semua site.",
+     "pic": "",
+     "site": "All",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-bai-cctv",
+    "data": {
+     "code": "PRJ-003",
+     "name": "CCTV Bukit Arumdalu",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Bukit Arumdalu",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-bobo-cctv",
+    "data": {
+     "code": "PRJ-010",
+     "name": "CCTV & modem Bobocabin",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Bobocabin (Taman Batu)",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-cctv-greenhouse",
+    "data": {
+     "code": "PRJ-026",
+     "name": "CCTV & AP Greenhouse",
+     "notes": "Survey lokasi sudah selesai; berikutnya pembelian Bardi + SD card (perlu PR), lalu pemasangan.",
+     "pic": "",
+     "site": "Greenhouse",
+     "target": "",
+     "updated": "2026-12-03T19:03:19.451Z"
+    }
+   },
+   {
+    "_id": "p-dss-cctv",
+    "data": {
+     "code": "PRJ-007",
+     "name": "CCTV Spektrum Studio",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Spektrum Studio",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-gc-cctv",
+    "data": {
+     "code": "PRJ-011",
+     "name": "Perbaikan CCTV & ruang NVR Gudang Ciwandan",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Gudang Ciwandan",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-gc-fp",
+    "data": {
+     "code": "PRJ-012",
+     "name": "Internet & fingerprint Gudang Ciwandan",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini. Fingerprint perlu internet dulu.",
+     "pic": "",
+     "site": "Gudang Ciwandan",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-jj",
+    "data": {
+     "code": "PRJ-029",
+     "name": "CCTV JJ Pottery",
+     "notes": "Dikelompokkan otomatis dari masalah di lokasi ini. Belum ada job.",
+     "pic": "",
+     "site": "JJ Pottery",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-kop-cctv",
+    "data": {
+     "code": "PRJ-027",
+     "name": "CCTV Koperasi",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Koperasi Serba Usaha Kasih Ibu",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-kop-pos",
+    "data": {
+     "code": "PRJ-028",
+     "name": "POS system Koperasi",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Koperasi Serba Usaha Kasih Ibu",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-ky-cctv",
+    "data": {
+     "code": "PRJ-017",
+     "name": "CCTV & monitor Kantor Yayasan",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Kantor Yayasan",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-ky-storage",
+    "data": {
+     "code": "PRJ-018",
+     "name": "Storage database Yayasan",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Kantor Yayasan",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-ky-switch",
+    "data": {
+     "code": "PRJ-019",
+     "name": "Pendingin ruang switch Kantor Yayasan",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Kantor Yayasan",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-lobster",
+    "data": {
+     "code": "PRJ-022",
+     "name": "CCTV & jaringan Kolam Lobster",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Kolam Lobster",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-naga",
+    "data": {
+     "code": "PRJ-024",
+     "name": "CCTV & Wi-Fi Kebun Buah Naga",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Kebun Buah Naga",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-oja-network",
+    "data": {
+     "code": "PRJ-001",
+     "name": "Refreshment network Omah Jati Anyer",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Omah Jati Anyer",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-oja-panel",
+    "data": {
+     "code": "PRJ-002",
+     "name": "Panel box, ruang switch & monitor CCTV Omah Jati Anyer",
+     "notes": "Dikelompokkan otomatis dari masalah di lokasi ini. Belum ada job.",
+     "pic": "",
+     "site": "Omah Jati Anyer",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-padi",
+    "data": {
+     "code": "PRJ-031",
+     "name": "CCTV & AP Penggilingan Padi",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Penggilingan Padi",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-pisang",
+    "data": {
+     "code": "PRJ-023",
+     "name": "CCTV Kebun Pisang",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Kebun Pisang",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-rkb-parkir",
+    "data": {
+     "code": "PRJ-015",
+     "name": "Wi-Fi & CCTV area parkir Rumah Kupu-Kupu",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Rumah Kupu-Kupu Bandulu",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-sereh",
+    "data": {
+     "code": "PRJ-025",
+     "name": "CCTV & jaringan Sereh Wangi",
+     "notes": "Dikelompokkan otomatis dari masalah di lokasi ini. Belum ada job.",
+     "pic": "",
+     "site": "Sereh Wangi",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-sunset-cctv",
+    "data": {
+     "code": "PRJ-004",
+     "name": "CCTV Arumdalu Sunset",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Arumdalu Sunset",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-tamanbatu",
+    "data": {
+     "code": "PRJ-030",
+     "name": "CCTV Taman Batu (Kandang Sapi)",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Taman Batu",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-tbh-microsd",
+    "data": {
+     "code": "PRJ-005",
+     "name": "CCTV Tukik Beach House",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Tukik Beach House",
+     "target": "",
+     "updated": "2026-12-03T17:56:41.740Z"
+    }
+   },
+   {
+    "_id": "p-tbh-panel",
+    "data": {
+     "code": "PRJ-006",
+     "name": "Pemindahan panel box & mounting rack Tukik Beach House",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Tukik Beach House",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-tbm-cctv",
+    "data": {
+     "code": "PRJ-020",
+     "name": "CCTV Tukik TBM",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Tukik Taman Bacaan Masyarakat (TBM)",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-tbm-wifi",
+    "data": {
+     "code": "PRJ-021",
+     "name": "Refresh password Wi-Fi TBM",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Tukik Taman Bacaan Masyarakat (TBM)",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-vb-ap",
+    "data": {
+     "code": "PRJ-008",
+     "name": "Penambahan AP & CCTV depan Villa Batu",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Villa Batu",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-vb-internet",
+    "data": {
+     "code": "PRJ-009",
+     "name": "Internet & modem Villa Batu",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Villa Batu",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-vl-cctv",
+    "data": {
+     "code": "PRJ-013",
+     "name": "CCTV Vegan Leather",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Vegan Leather",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-vl-internet",
+    "data": {
+     "code": "PRJ-014",
+     "name": "Internet Vegan Leather",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Vegan Leather",
+     "target": ""
+    }
+   },
+   {
+    "_id": "p-vu-cctv",
+    "data": {
+     "code": "PRJ-016",
+     "name": "Replacement CCTV Villa Utama",
+     "notes": "Dikelompokkan otomatis dari job dan masalah di lokasi ini.",
+     "pic": "",
+     "site": "Villa Utama",
+     "target": ""
+    }
+   }
+  ],
+  "progress": [
+   {
+    "_id": "6b95kypyqs97wq8xazto",
+    "data": {
+     "at": "2026-12-03T17:57:00.587Z",
+     "date": "2026-12-04",
+     "from": "",
+     "job": "j051",
+     "no": 51,
+     "note": "Job created",
+     "task": "Pemasangan SD Card pada CCTV",
+     "to": "Not Started"
+    }
+   },
+   {
+    "_id": "80xc42nq2jr37z69hssj",
+    "data": {
+     "at": "2026-12-03T17:55:48.095Z",
+     "date": "2026-12-04",
+     "from": "",
+     "job": "j050",
+     "no": 50,
+     "note": "Job created",
+     "task": "Pemasangan CCTV",
+     "to": "Not Started"
+    }
+   },
+   {
+    "_id": "bl-j005",
+    "data": {
+     "at": "2026-12-04T00:35:00+07:00",
+     "date": "2026-12-04",
+     "from": "Not Started",
+     "job": "j005",
+     "no": 5,
+     "note": "Moved to backlog: low criticality, not started",
+     "task": "Penambahan fingerprint",
+     "to": "Backlog"
+    }
+   },
+   {
+    "_id": "bl-j015",
+    "data": {
+     "at": "2026-12-04T00:35:00+07:00",
+     "date": "2026-12-04",
+     "from": "Not Started",
+     "job": "j015",
+     "no": 15,
+     "note": "Moved to backlog: low criticality, not started",
+     "task": "Konfirmasi template BASO IT",
+     "to": "Backlog"
+    }
+   },
+   {
+    "_id": "bl-j017",
+    "data": {
+     "at": "2026-12-04T00:35:00+07:00",
+     "date": "2026-12-04",
+     "from": "Not Started",
+     "job": "j017",
+     "no": 17,
+     "note": "Moved to backlog: low criticality, not started",
+     "task": "Take down CCTV lama",
+     "to": "Backlog"
+    }
+   },
+   {
+    "_id": "bl-j033",
+    "data": {
+     "at": "2026-12-04T00:35:00+07:00",
+     "date": "2026-12-04",
+     "from": "Not Started",
+     "job": "j033",
+     "no": 33,
+     "note": "Moved to backlog: low criticality, not started",
+     "task": "Penambahan satu titik CCTV di bagian belakang (blindspot)",
+     "to": "Backlog"
+    }
+   },
+   {
+    "_id": "bl-j034",
+    "data": {
+     "at": "2026-12-04T00:35:00+07:00",
+     "date": "2026-12-04",
+     "from": "Not Started",
+     "job": "j034",
+     "no": 34,
+     "note": "Moved to backlog: low criticality, not started",
+     "task": "Akses CCTV vegan leather",
+     "to": "Backlog"
+    }
+   },
+   {
+    "_id": "bl-j035",
+    "data": {
+     "at": "2026-12-04T00:35:00+07:00",
+     "date": "2026-12-04",
+     "from": "Not Started",
+     "job": "j035",
+     "no": 35,
+     "note": "Moved to backlog: low criticality, not started",
+     "task": "Follow up denah bangunan",
+     "to": "Backlog"
+    }
+   },
+   {
+    "_id": "bl-j037",
+    "data": {
+     "at": "2026-12-04T00:35:00+07:00",
+     "date": "2026-12-04",
+     "from": "Not Started",
+     "job": "j037",
+     "no": 37,
+     "note": "Moved to backlog: low criticality, not started",
+     "task": "Rekomendasi layanan storage",
+     "to": "Backlog"
+    }
+   },
+   {
+    "_id": "bl-j039",
+    "data": {
+     "at": "2026-12-04T00:35:00+07:00",
+     "date": "2026-12-04",
+     "from": "Not Started",
+     "job": "j039",
+     "no": 39,
+     "note": "Moved to backlog: low criticality, not started",
+     "task": "Penambahan AC pada mounting rack lt. 2",
+     "to": "Backlog"
+    }
+   },
+   {
+    "_id": "esgu248no6t6fyjm8364",
+    "data": {
+     "at": "2026-12-03T18:32:06.906Z",
+     "date": "2026-12-04",
+     "from": "In Progress",
+     "job": "j001",
+     "no": 1,
+     "note": "",
+     "task": "Heatmapping Site OJA",
+     "to": "Completed"
+    }
+   },
+   {
+    "_id": "etxdfggsate0eanzg9mp",
+    "data": {
+     "at": "2026-12-03T17:31:50.628Z",
+     "date": "2026-12-04",
+     "from": "Backlog",
+     "job": "j037",
+     "no": 37,
+     "note": "Project moved back from backlog",
+     "task": "Rekomendasi layanan storage",
+     "to": "Not Started"
+    }
+   },
+   {
+    "_id": "f4d1nsdm0zbfku51pkbq",
+    "data": {
+     "at": "2026-12-03T18:34:22.522Z",
+     "date": "2026-12-04",
+     "from": "",
+     "job": "j052",
+     "no": 52,
+     "note": "Job created",
+     "task": "Deck Usulan Refreshment Network",
+     "to": "Not Started"
+    }
+   },
+   {
+    "_id": "nwjtuza4ia8klnml487w",
+    "data": {
+     "at": "2026-12-03T17:31:47.570Z",
+     "date": "2026-12-04",
+     "from": "Backlog",
+     "job": "j015",
+     "no": 15,
+     "note": "Project moved back from backlog",
+     "task": "Konfirmasi template BASO IT",
+     "to": "Not Started"
+    }
+   },
+   {
+    "_id": "qerv2e3stgldbqg4fy3n",
+    "data": {
+     "at": "2026-12-03T17:31:02.902Z",
+     "date": "2026-12-04",
+     "from": "Not Started",
+     "job": "j024",
+     "no": 24,
+     "note": "Project moved to backlog",
+     "task": "Pembuatan rekomendasi sistem CCTV",
+     "to": "Backlog"
+    }
+   }
+  ],
+  "weeks": [
+   {
+    "_id": "w-week-1-dec",
+    "data": {
+     "label": "Week 1 Dec",
+     "mapping_pct": null,
+     "start": "2026-11-30"
+    }
+   },
+   {
+    "_id": "w-week-1-nov",
+    "data": {
+     "label": "Week 1 Nov",
+     "mapping_pct": 55.96,
+     "start": "2026-11-02"
+    }
+   },
+   {
+    "_id": "w-week-2-nov",
+    "data": {
+     "label": "Week 2 Nov",
+     "mapping_pct": 71.72,
+     "start": "2026-11-09"
+    }
+   },
+   {
+    "_id": "w-week-3-nov",
+    "data": {
+     "label": "Week 3 Nov",
+     "mapping_pct": 89.01,
+     "start": "2026-11-16"
+    }
+   },
+   {
+    "_id": "w-week-3-oct",
+    "data": {
+     "label": "Week 3 Oct",
+     "mapping_pct": 19.45,
+     "start": "2026-10-19"
+    }
+   },
+   {
+    "_id": "w-week-4-nov",
+    "data": {
+     "label": "Week 4 Nov",
+     "mapping_pct": 89.01,
+     "start": "2026-11-23"
+    }
+   },
+   {
+    "_id": "w-week-4-oct",
+    "data": {
+     "label": "Week 4 Oct",
+     "mapping_pct": 45.16,
+     "start": "2026-10-26"
+    }
+   }
+  ],
+  "problems": [
+   {
+    "_id": "pr01",
+    "data": {
+     "area": "Hospitality",
+     "job": "j001",
+     "order": 1,
+     "problem": "Tidak ada sinyal pada circle plaza",
+     "project": "p-oja-network",
+     "site": "Omah Jati Anyer",
+     "solution": "Skema heatmap + suggestion untuk improvement scope jaringan secara keseluruhan",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr02",
+    "data": {
+     "area": "Hospitality",
+     "job": "j001",
+     "order": 2,
+     "problem": "Tidak ada sinyal pada mum's statue",
+     "project": "p-oja-network",
+     "site": "Omah Jati Anyer",
+     "solution": "",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr03",
+    "data": {
+     "area": "Hospitality",
+     "job": "j001",
+     "order": 3,
+     "problem": "Tidak ada sinyal pada area toilet luar",
+     "project": "p-oja-network",
+     "site": "Omah Jati Anyer",
+     "solution": "",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr04",
+    "data": {
+     "area": "Hospitality",
+     "job": "j001",
+     "order": 4,
+     "problem": "Tidak ada sinyal pada area event",
+     "project": "p-oja-network",
+     "site": "Omah Jati Anyer",
+     "solution": "",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr05",
+    "data": {
+     "area": "Hospitality",
+     "job": "",
+     "order": 5,
+     "problem": "Panel box pada area genset masih diletakkan di outdoor, suhu panas",
+     "project": "p-oja-panel",
+     "site": "Omah Jati Anyer",
+     "solution": "Improvement plan pada masing-masing area panel, SOP untuk menjaga area panel tetap steril",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr06",
+    "data": {
+     "area": "Hospitality",
+     "job": "",
+     "order": 6,
+     "problem": "Area panel box pada area r. switch basement digunakan sebagai storage room, tidak ada ventilasi, suhu panas",
+     "project": "p-oja-panel",
+     "site": "Omah Jati Anyer",
+     "solution": "",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr07",
+    "data": {
+     "area": "Hospitality",
+     "job": "",
+     "order": 7,
+     "problem": "Area panel box pada area r. switch cabin villa digunakan sebagai storage room, suhu panas",
+     "project": "p-oja-panel",
+     "site": "Omah Jati Anyer",
+     "solution": "",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr08",
+    "data": {
+     "area": "Hospitality",
+     "job": "j001",
+     "order": 8,
+     "problem": "SSID ada 3, (OMAJATIANYER,OJAEVENT,OJARESORT) (customer menginap dikasih OMAJATIANYER) (customer tidak menginap dikasih OJAEVENT) (OJARESORT untuk team internal) tapi sekarang tim internal bisa akses OJAEVENT & OJARESORT",
+     "project": "p-oja-network",
+     "site": "Omah Jati Anyer",
+     "solution": "konfigurasi secara keseluruhan WIFI TO BE setiap SSID sesuai dengan role list yang sudah diatur",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr09",
+    "data": {
+     "area": "Hospitality",
+     "job": "",
+     "order": 9,
+     "problem": "Monitor untuk CCTV di office basement rusak, monitor memiliki dead panel (titik hitam)",
+     "project": "p-oja-panel",
+     "site": "Omah Jati Anyer",
+     "solution": "Ganti monitor",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr10",
+    "data": {
+     "area": "Hospitality",
+     "job": "j001",
+     "order": 10,
+     "problem": "Beberapa switch pada r. switch basement dan r. switch cabin memiliki port yang sedikit (8 port)",
+     "project": "p-oja-panel",
+     "site": "Omah Jati Anyer",
+     "solution": "Penggantian ke switch manageable dengan port yang lebih banyak (16/24)",
+     "status": "In Progress",
+     "updated": "2026-12-03T17:50:51.227Z",
+     "week": ""
+    }
+   },
+   {
+    "_id": "pr11",
+    "data": {
+     "area": "Hospitality",
+     "job": "",
+     "order": 11,
+     "problem": "Panel box pada masing-masing area belum dikunci",
+     "project": "p-oja-panel",
+     "site": "Omah Jati Anyer",
+     "solution": "Kunci diatur dan dipegang oleh PIC yang berkepentingan",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr12",
+    "data": {
+     "area": "Hospitality",
+     "job": "j016",
+     "order": 12,
+     "problem": "Belum ada akses cctv",
+     "project": "p-bai-cctv",
+     "site": "Bukit Arumdalu",
+     "solution": "Pemberian akses ke CCTV existing",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr13",
+    "data": {
+     "area": "Hospitality",
+     "job": "j017",
+     "order": 13,
+     "problem": "4 CCTV mati, pada area taman, kebun belakang, toilet, dan mushola",
+     "project": "p-bai-cctv",
+     "site": "Bukit Arumdalu",
+     "solution": "Take down CCTV, pemetaan ulang untuk melihat blindspot",
+     "status": "Not Started"
+    }
+   },
+   {
+    "_id": "pr14",
+    "data": {
+     "area": "Hospitality",
+     "job": "j019",
+     "order": 14,
+     "problem": "Denah tidak sesuai bangunan CP 1-2 tidak ada di denah",
+     "project": "p-bai-cctv",
+     "site": "Bukit Arumdalu",
+     "solution": "Update denah terbaru",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr15",
+    "data": {
+     "area": "Hospitality",
+     "job": "j020",
+     "order": 15,
+     "problem": "Tidak ada cctv",
+     "project": "p-sunset-cctv",
+     "site": "Arumdalu Sunset",
+     "solution": "konfirmasi, pemetaan untuk area cctv",
+     "status": "Not Started",
+     "week": "Week 2"
+    }
+   },
+   {
+    "_id": "pr16",
+    "data": {
+     "area": "Hospitality",
+     "job": "j021",
+     "order": 16,
+     "problem": "Ada 2 CCTV yang belum ada microSD card, kafe dan lobby",
+     "project": "p-tbh-microsd",
+     "site": "Tukik Beach House",
+     "solution": "pembuatan PR dan pembelian microSD (jumlah 5)",
+     "status": "Not Started"
+    }
+   },
+   {
+    "_id": "pr17",
+    "data": {
+     "area": "Hospitality",
+     "job": "j022",
+     "order": 17,
+     "problem": "panel box berkarat & 1 panel box tidak bisa dijangkau",
+     "project": "p-tbh-panel",
+     "site": "Tukik Beach House",
+     "solution": "pemindahan panel box agar tidak gampang berkarat & bersihkan area panel box agar bisa dijangkau",
+     "status": "Not Started",
+     "week": "Week 2"
+    }
+   },
+   {
+    "_id": "pr18",
+    "data": {
+     "area": "Corporate",
+     "job": "j024",
+     "order": 18,
+     "problem": "Tidak ada CCTV",
+     "project": "p-dss-cctv",
+     "site": "Spektrum Studio",
+     "solution": "Pemetaan CCTV",
+     "status": "Not Started",
+     "week": "Week 2"
+    }
+   },
+   {
+    "_id": "pr19",
+    "data": {
+     "area": "Hospitality",
+     "job": "j027",
+     "order": 19,
+     "problem": "Belum ada contact sales Biznet",
+     "project": "p-vb-internet",
+     "site": "Villa Batu",
+     "solution": "Contact Sales Biznet ke mas Aka",
+     "status": "Not Started"
+    }
+   },
+   {
+    "_id": "pr20",
+    "data": {
+     "area": "Hospitality",
+     "job": "j011",
+     "order": 20,
+     "problem": "2 kamera di depan mati",
+     "project": "p-vb-ap",
+     "site": "Villa Batu",
+     "solution": "diskusi dengan Pak Febrians/Mas Ilham, untuk solusi (tetap modem orbit/jaringan diperpanjang), kemungkinan besar menambah AP di ruang storage depan villa batu",
+     "status": "Not Started"
+    }
+   },
+   {
+    "_id": "pr21",
+    "data": {
+     "area": "Hospitality",
+     "job": "j029",
+     "order": 21,
+     "problem": "2 kamera mati, 1 kamera dan panel box sedang dipakai di depan pembangunan patung",
+     "project": "p-bobo-cctv",
+     "site": "Bobocabin (Taman Batu)",
+     "solution": "pemasangan sementara modem+cctv bardi / menunggu pemasangan proper dari IT",
+     "status": "Not Started"
+    }
+   },
+   {
+    "_id": "pr22",
+    "data": {
+     "area": "Corporate",
+     "job": "j031",
+     "order": 22,
+     "problem": "Panel box & NVR didalam ruang security, tidak ada alat pendingin proper, bisa terjadi overheat pada alat tersebut",
+     "project": "p-gc-cctv",
+     "site": "Gudang Ciwandan",
+     "solution": "Penambahan Rak dan penambahan AC",
+     "status": "Not Started",
+     "week": "Week 2"
+    }
+   },
+   {
+    "_id": "pr23",
+    "data": {
+     "area": "Corporate",
+     "job": "j031",
+     "order": 23,
+     "problem": "Cam 1 CCTV mati",
+     "project": "p-gc-cctv",
+     "site": "Gudang Ciwandan",
+     "solution": "meminta vendor untuk mengkonfigurasi IP pada CCTV (minta contact info ke pak Ilham terkait CCTV Gudang Ciwandan)",
+     "status": "Not Started",
+     "week": "Week 2"
+    }
+   },
+   {
+    "_id": "pr24",
+    "data": {
+     "area": "Corporate",
+     "job": "j005",
+     "order": 24,
+     "problem": "belum ada fingerprint",
+     "project": "p-gc-fp",
+     "site": "Gudang Ciwandan",
+     "solution": "Penambahan fingerprint",
+     "status": "Not Started",
+     "week": "Week 2"
+    }
+   },
+   {
+    "_id": "pr25",
+    "data": {
+     "area": "Corporate",
+     "job": "j006",
+     "order": 25,
+     "problem": "awal dapat info belum ada internet",
+     "project": "p-vl-internet",
+     "site": "Vegan Leather",
+     "solution": "setelah survey, sudah ada orbit, peletakan ada di atas plafon",
+     "status": "Not Started"
+    }
+   },
+   {
+    "_id": "pr26",
+    "data": {
+     "area": "Corporate",
+     "job": "j033",
+     "order": 26,
+     "problem": "Blindspot CCTV di bagian belakang",
+     "project": "p-vl-cctv",
+     "site": "Vegan Leather",
+     "solution": "Penambahan satu titik CCTV di bagian belakang (blindspot)",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr27",
+    "data": {
+     "area": "Yayasan",
+     "job": "j035",
+     "order": 27,
+     "problem": "denah tidak sesuai, denah yang diberikan hanya denah yang didalam rumah kupu-kupu bandulu",
+     "project": "p-rkb-parkir",
+     "site": "Rumah Kupu-Kupu Bandulu",
+     "solution": "meminta denah dengan area luar",
+     "status": "Not Started",
+     "week": "Week 2"
+    }
+   },
+   {
+    "_id": "pr28",
+    "data": {
+     "area": "Yayasan",
+     "job": "j036",
+     "order": 28,
+     "problem": "tidak ada titik cctv diarea parkir kendaraan atau daerah masuk ke rumah kupu kupu",
+     "project": "p-rkb-parkir",
+     "site": "Rumah Kupu-Kupu Bandulu",
+     "solution": "pemetaan CCTV",
+     "status": "Not Started",
+     "week": "Week 2"
+    }
+   },
+   {
+    "_id": "pr29",
+    "data": {
+     "area": "Yayasan",
+     "job": "j036",
+     "order": 29,
+     "problem": "tidak ada WIFI di area parkiran Taman Kupu Kupu",
+     "project": "p-rkb-parkir",
+     "site": "Rumah Kupu-Kupu Bandulu",
+     "solution": "Koordinasi dengan ISP untuk mengetahui jalur dan penambahan AP",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr30",
+    "data": {
+     "area": "Yayasan",
+     "job": "j007",
+     "order": 30,
+     "problem": "CCTV Refreshment",
+     "project": "p-vu-cctv",
+     "site": "Villa Utama",
+     "solution": "Pengajuan rencana CCTV",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr31",
+    "data": {
+     "area": "Yayasan",
+     "job": "j007",
+     "order": 31,
+     "problem": "Rekomendasi Lokasi NVR",
+     "project": "p-vu-cctv",
+     "site": "Villa Utama",
+     "solution": "Suggestion di Mouting rack Lt 2, karena ketersediaan kunci",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr32",
+    "data": {
+     "area": "Yayasan",
+     "job": "j040",
+     "order": 32,
+     "problem": "CCTV mati 3",
+     "project": "p-ky-cctv",
+     "site": "Kantor Yayasan",
+     "solution": "Pengajuan Rencana CCTV",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr33",
+    "data": {
+     "area": "Yayasan",
+     "job": "j039",
+     "order": 33,
+     "problem": "Ruang Switch Belum Proper (tanpa Cooling Systems)",
+     "project": "p-ky-switch",
+     "site": "Kantor Yayasan",
+     "solution": "Penambahan Air conditioning untuk area ruang switch",
+     "status": "Not Started"
+    }
+   },
+   {
+    "_id": "pr34",
+    "data": {
+     "area": "Yayasan",
+     "job": "j038",
+     "order": 34,
+     "problem": "Perlu TV sebagai Media Monitor CCTV",
+     "project": "p-ky-cctv",
+     "site": "Kantor Yayasan",
+     "solution": "TV Sudah Datang, hanya harus setup",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr35",
+    "data": {
+     "area": "Yayasan",
+     "job": "j037",
+     "order": 35,
+     "problem": "tidak ada Penyimpanan untuk database yayasan",
+     "project": "p-ky-storage",
+     "site": "Kantor Yayasan",
+     "solution": "Rekomendasi layanan storage",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr36",
+    "data": {
+     "area": "Yayasan",
+     "job": "j044",
+     "order": 36,
+     "problem": "Tidak ada CCTV, tambahan CCTV di pagoda",
+     "project": "p-tbm-cctv",
+     "site": "Tukik Taman Bacaan Masyarakat (TBM)",
+     "solution": "Pemetaan CCTV di gedung baru dan gajebo",
+     "status": "Not Started",
+     "week": "Week 2"
+    }
+   },
+   {
+    "_id": "pr37",
+    "data": {
+     "area": "Yayasan",
+     "job": "j043",
+     "order": 37,
+     "problem": "Password wifi leak",
+     "project": "p-tbm-wifi",
+     "site": "Tukik Taman Bacaan Masyarakat (TBM)",
+     "solution": "Penggantian Password",
+     "status": "Not Started"
+    }
+   },
+   {
+    "_id": "pr38",
+    "data": {
+     "area": "Yayasan",
+     "job": "j044",
+     "order": 38,
+     "problem": "CCTV belum proper",
+     "project": "p-tbm-cctv",
+     "site": "Tukik Taman Bacaan Masyarakat (TBM)",
+     "solution": "Pengajuan Rencana CCTV",
+     "status": "Not Started"
+    }
+   },
+   {
+    "_id": "pr39",
+    "data": {
+     "area": "Yayasan",
+     "job": "j008",
+     "order": 39,
+     "problem": "Network belum proper, modem",
+     "project": "p-lobster",
+     "site": "Kolam Lobster",
+     "solution": "",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr40",
+    "data": {
+     "area": "Yayasan",
+     "job": "j008",
+     "order": 40,
+     "problem": "CCTV belum proper",
+     "project": "p-lobster",
+     "site": "Kolam Lobster",
+     "solution": "",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr41",
+    "data": {
+     "area": "Yayasan",
+     "job": "j010",
+     "order": 41,
+     "problem": "CCTV belum proper",
+     "project": "p-pisang",
+     "site": "Kebun Pisang",
+     "solution": "",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr42",
+    "data": {
+     "area": "Yayasan",
+     "job": "j045",
+     "order": 42,
+     "problem": "Pemasangan Wi-fi",
+     "project": "p-naga",
+     "site": "Kebun Buah Naga",
+     "solution": "Meminta Konfirmasi pada PIC yang bersangkutan.(membuat komparasi, apa yang terjadi bila melanjutkan WIFI dan Tidak). mrmbrikan opsi dan akibatnya.",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr43",
+    "data": {
+     "area": "Yayasan",
+     "job": "j045",
+     "order": 43,
+     "problem": "Pemindahan Modem",
+     "project": "p-naga",
+     "site": "Kebun Buah Naga",
+     "solution": "",
+     "status": "In Progress"
+    }
+   },
+   {
+    "_id": "pr44",
+    "data": {
+     "area": "Yayasan",
+     "job": "",
+     "order": 44,
+     "problem": "Tidak ada CCTV",
+     "project": "p-sereh",
+     "site": "Sereh Wangi",
+     "solution": "",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr45",
+    "data": {
+     "area": "Yayasan",
+     "job": "",
+     "order": 45,
+     "problem": "Tidak ada jaringan",
+     "project": "p-sereh",
+     "site": "Sereh Wangi",
+     "solution": "",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr46",
+    "data": {
+     "area": "Yayasan",
+     "job": "j046",
+     "order": 46,
+     "problem": "Tidak ada CCTV",
+     "project": "p-cctv-greenhouse",
+     "site": "Greenhouse",
+     "solution": "Pemetaan CCTV",
+     "status": "Not Started",
+     "week": "Week 2"
+    }
+   },
+   {
+    "_id": "pr47",
+    "data": {
+     "area": "Yayasan",
+     "job": "j046",
+     "order": 47,
+     "problem": "Kurang AP, perangkat jaringan kurang memadai",
+     "project": "p-cctv-greenhouse",
+     "site": "Greenhouse",
+     "solution": "",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr48",
+    "data": {
+     "area": "Yayasan",
+     "job": "j049",
+     "order": 48,
+     "problem": "menambahkan switch untuk memperbanyak AP",
+     "project": "p-cctv-greenhouse",
+     "site": "Greenhouse",
+     "solution": "",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr49",
+    "data": {
+     "area": "Yayasan",
+     "job": "j047",
+     "order": 49,
+     "problem": "tidak ada cctv dari luar atau dalam area",
+     "project": "p-kop-cctv",
+     "site": "Koperasi Serba Usaha Kasih Ibu",
+     "solution": "Pemetaan untuk area cctv",
+     "status": "Not Started",
+     "week": "Week 2"
+    }
+   },
+   {
+    "_id": "pr50",
+    "data": {
+     "area": "Yayasan",
+     "job": "j048",
+     "order": 50,
+     "problem": "Request Untuk POS system",
+     "project": "p-kop-pos",
+     "site": "Koperasi Serba Usaha Kasih Ibu",
+     "solution": "",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr51",
+    "data": {
+     "area": "Yayasan",
+     "job": "",
+     "order": 51,
+     "problem": "CCTV di daerah mess bu yanti",
+     "project": "p-jj",
+     "site": "JJ Pottery",
+     "solution": "Pemetaan ulang untuk CCTV",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr52",
+    "data": {
+     "area": "Yayasan",
+     "job": "",
+     "order": 52,
+     "problem": "belum ada CCTV",
+     "project": "p-jj",
+     "site": "JJ Pottery",
+     "solution": "Meminta informasi terkait Area memantauan",
+     "status": ""
+    }
+   },
+   {
+    "_id": "pr53",
+    "data": {
+     "area": "Yayasan",
+     "job": "j003",
+     "order": 53,
+     "problem": "CCTV 2 mati",
+     "project": "p-tamanbatu",
+     "site": "Taman Batu",
+     "solution": "crosscheck problemnya dimana (DONE)",
+     "status": "Completed"
+    }
+   },
+   {
+    "_id": "pr54",
+    "data": {
+     "area": "Yayasan",
+     "job": "j012",
+     "order": 54,
+     "problem": "Ekosistem CCTV dan Jaringan Belum Proper",
+     "project": "p-padi",
+     "site": "Penggilingan Padi",
+     "solution": "pemasangan AP yang proper dan ekosistem CCTV yang lebih memadai",
+     "status": ""
+    }
+   }
+  ],
+  "assessment": [
+   {
+    "_id": "a-arumdalu-sunset",
+    "data": {
+     "note": "Reset to workbook values",
+     "site": "Arumdalu Sunset",
+     "updated": "2026-12-04T02:10:00+07:00",
+     "values": {
+      "CCTV point & coverage": null,
+      "Digital Backbone": 100,
+      "HLD": null,
+      "LLD": 100,
+      "SSID list & password": 100,
+      "denah tampak atas/layout area": 100,
+      "evidence status & classification": 100,
+      "list area dan kategorisasi": 100,
+      "photo evidence": 100,
+      "rencana perbaikan": 0
+     }
+    }
+   },
+   {
+    "_id": "a-bobocabin-taman-batu",
+    "data": {
+     "note": "Reset to workbook values",
+     "site": "Bobocabin (Taman Batu)",
+     "updated": "2026-12-04T02:10:00+07:00",
+     "values": {
+      "CCTV point & coverage": 100,
+      "Digital Backbone": 100,
+      "HLD": null,
+      "LLD": 100,
+      "SSID list & password": null,
+      "denah tampak atas/layout area": 100,
+      "evidence status & classification": 100,
+      "list area dan kategorisasi": 100,
+      "photo evidence": 100,
+      "rencana perbaikan": 0
+     }
+    }
+   },
+   {
+    "_id": "a-kantor-yayasan",
+    "data": {
+     "note": "Reset to workbook values",
+     "site": "Kantor Yayasan",
+     "updated": "2026-12-04T02:10:00+07:00",
+     "values": {
+      "CCTV point & coverage": 100,
+      "Digital Backbone": null,
+      "HLD": null,
+      "LLD": 100,
+      "SSID list & password": 100,
+      "denah tampak atas/layout area": 100,
+      "evidence status & classification": 100,
+      "list area dan kategorisasi": 100,
+      "photo evidence": 100,
+      "rencana perbaikan": 0
+     }
+    }
+   },
+   {
+    "_id": "a-kebun-buah-naga",
+    "data": {
+     "note": "Reset to workbook values",
+     "site": "Kebun Buah Naga",
+     "updated": "2026-12-04T02:10:00+07:00",
+     "values": {
+      "CCTV point & coverage": 100,
+      "Digital Backbone": null,
+      "HLD": null,
+      "LLD": 100,
+      "SSID list & password": 100,
+      "denah tampak atas/layout area": 100,
+      "evidence status & classification": 100,
+      "list area dan kategorisasi": 100,
+      "photo evidence": 100,
+      "rencana perbaikan": 0
+     }
+    }
+   },
+   {
+    "_id": "a-sereh-wangi",
+    "data": {
+     "note": "Reset to workbook values",
+     "site": "Sereh Wangi",
+     "updated": "2026-12-04T02:10:00+07:00",
+     "values": {
+      "CCTV point & coverage": null,
+      "Digital Backbone": null,
+      "HLD": null,
+      "LLD": null,
+      "SSID list & password": null,
+      "denah tampak atas/layout area": 100,
+      "evidence status & classification": 100,
+      "list area dan kategorisasi": 100,
+      "photo evidence": 100,
+      "rencana perbaikan": null
+     }
+    }
+   },
+   {
+    "_id": "a-tukik-taman-bacaan-masyarakat-tbm",
+    "data": {
+     "note": "Reset to workbook values",
+     "site": "Tukik Taman Bacaan Masyarakat (TBM)",
+     "updated": "2026-12-04T02:10:00+07:00",
+     "values": {
+      "CCTV point & coverage": null,
+      "Digital Backbone": null,
+      "HLD": null,
+      "LLD": null,
+      "SSID list & password": 100,
+      "denah tampak atas/layout area": 100,
+      "evidence status & classification": 100,
+      "list area dan kategorisasi": 100,
+      "photo evidence": 100,
+      "rencana perbaikan": 0
+     }
+    }
+   }
+  ],
+  "sites": [
+   {
+    "_id": "anyer-001",
+    "data": {
+     "address": "Unnamed Road, Bandulu, Anyar, Serang Regency, Banten 42166",
+     "crit": "High",
+     "desc": "villa, tourism, experience",
+     "id": "ANYER - 001",
+     "lat": -6.0999102,
+     "layout": "https://drive.google.com/drive/folders/1Org-LzJtFX9hWCYpYPjDJESpQrUk9Tmi?usp=sharing",
+     "lng": 105.8950734,
+     "map": "https://maps.app.goo.gl/gqbTRiwUcnfzds4k9",
+     "map_label": "Omah Jati Anyer",
+     "name": "Omah Jati Anyer",
+     "pic": "Rusli Saleh",
+     "sbu": "Omah Jati Anyer (OJAA)",
+     "type": "Hospitality, Tourism"
+    }
+   },
+   {
+    "_id": "anyer-002",
+    "data": {
+     "address": "Jl. Raya Karang Bolong KM. 134, Bandulu, Anyer, Bandulu, Serang, Kabupaten Serang, Banten 65100",
+     "crit": "High",
+     "desc": "villa, cafe",
+     "id": "ANYER - 002",
+     "lat": -6.1054063,
+     "layout": "https://drive.google.com/drive/folders/1oL4VKZvVpdKuAWCSj6Y1OdKIxE2ZaMmU?usp=sharing",
+     "lng": 105.8828843,
+     "map": "https://maps.app.goo.gl/Xz8CccQvR5TtZE4i8",
+     "map_label": "Bukit Arumdalu",
+     "name": "Bukit Arumdalu",
+     "pic": "Rusli Saleh",
+     "sbu": "Bukit Arumdalu Indah (BAI)",
+     "type": "Hospitality"
+    }
+   },
+   {
+    "_id": "anyer-003",
+    "data": {
+     "address": "Jl. Raya Anyer-Sirih No.205, Bandulu, Kec. Anyar, Kabupaten Serang, Banten 42166",
+     "crit": "High",
+     "desc": "villa",
+     "id": "ANYER - 003",
+     "lat": -6.1024496,
+     "layout": "https://drive.google.com/drive/folders/1bErr9FJEGnYQMmr9El6FmCsnTiDWlciW?usp=sharing",
+     "lng": 105.8818762,
+     "map": "https://maps.app.goo.gl/xBSZkCMRDDEexSsM8",
+     "map_label": "Arumdalu Sunset Beach",
+     "name": "Arumdalu Sunset",
+     "pic": "Rusli Saleh",
+     "sbu": "Bukit Arumdalu Indah (BAI)",
+     "type": "Hospitality"
+    }
+   },
+   {
+    "_id": "anyer-004",
+    "data": {
+     "address": "VVXJ+4QR Bandulu, Serang Regency, Banten",
+     "crit": "High",
+     "desc": "villa, cafe",
+     "id": "ANYER - 004",
+     "lat": -6.102131,
+     "layout": "https://drive.google.com/drive/folders/1DM00dFGKerwId-2-xDAlTPk3ZJux8iyw?usp=sharing",
+     "lng": 105.881898,
+     "map": "https://maps.app.goo.gl/u9aBwLYTHrkn3xy96",
+     "map_label": "6° 6' 7.6716\" S 105° 52' 54.8328\" E",
+     "name": "Tukik Beach House",
+     "pic": "Rusli Saleh",
+     "sbu": "Bukit Arumdalu Indah (BAI)",
+     "type": "FnB"
+    }
+   },
+   {
+    "_id": "anyer-005",
+    "data": {
+     "address": "Jl. Raya Anyer-Sirih Jl. Raya Karang Bolong No.KM 133,6, Bandulu, Kec. Anyar, Kabupaten Serang, Banten 42166",
+     "crit": "Medium",
+     "desc": "pembuatan lampu, vendor lampu di daerah anyer",
+     "id": "ANYER - 005",
+     "lat": -6.1022708,
+     "layout": "https://drive.google.com/drive/folders/15tU0ZuYG7L-4nuFSzakK0BPGpvri1Sva?usp=drive_link",
+     "lng": 105.883248,
+     "map": "https://maps.app.goo.gl/hn1h4WGbRzi7xLHt7",
+     "map_label": "Spektrum Studio Workshop",
+     "name": "Spektrum Studio",
+     "pic": "Meutianda Latrisya",
+     "sbu": "Dimensi Spektrum Semesta (DSS)",
+     "type": "Workshop, Office"
+    }
+   },
+   {
+    "_id": "anyer-006",
+    "data": {
+     "address": "JL. Raya Desa, Tambang Ayam, Kec. Anyar, Kabupaten Serang, Banten 42166",
+     "crit": "High",
+     "desc": "villa",
+     "id": "ANYER - 006",
+     "lat": -6.0914184,
+     "layout": "https://drive.google.com/drive/folders/1fDUgnBSRsaJS5hASjkTj6gfXFcoqHsln?usp=drive_link",
+     "lng": 105.8864195,
+     "map": "https://maps.app.goo.gl/Vvbpc6QbJ1N5DQCe6",
+     "map_label": "TAMAN BATU ANYER",
+     "name": "Villa Batu",
+     "pic": "Rusli Saleh",
+     "sbu": "Dinara Semilir Indah (DINARA)",
+     "type": "Hospitality"
+    }
+   },
+   {
+    "_id": "anyer-007",
+    "data": {
+     "address": "JL. Raya Desa, Tambang Ayam, Kec. Anyar, Kabupaten Serang, Banten 42166",
+     "crit": "High",
+     "desc": "villa",
+     "id": "ANYER - 007",
+     "lat": -6.0914184,
+     "layout": "https://drive.google.com/drive/folders/1ceWG8gNvoPYU-rBK7cXtZllGgxB918TQ?usp=drive_link",
+     "lng": 105.8864195,
+     "map": "https://maps.app.goo.gl/Vvbpc6QbJ1N5DQCe6",
+     "map_label": "TAMAN BATU ANYER",
+     "name": "Bobocabin (Taman Batu)",
+     "pic": "Rusli Saleh",
+     "sbu": "Dinara Semilir Indah (DINARA)",
+     "type": "Hospitality"
+    }
+   },
+   {
+    "_id": "anyer-008",
+    "data": {
+     "address": "XXF5+9PV Kepuh, Cilegon, Banten",
+     "crit": "Medium",
+     "desc": "gudang untuk menyimpan barang2 BMSS & DSI group",
+     "id": "ANYER - 008",
+     "lat": -6.026516,
+     "layout": "https://drive.google.com/drive/folders/1FfVZK5z0L2VPy0G-uJ82LsfE7l04UNfW?usp=drive_link",
+     "lng": 105.95931,
+     "map": "https://maps.app.goo.gl/HYmYz6bBxpiUNyg87",
+     "map_label": "6° 1' 35.4576\" S 105° 57' 33.516\" E",
+     "name": "Gudang Ciwandan",
+     "pic": "Wulan Ramadhani/ Dwi Anditya Rizki",
+     "sbu": "Bumi Lahan Prima (BLP)",
+     "type": "Storage"
+    }
+   },
+   {
+    "_id": "anyer-009",
+    "data": {
+     "address": "VVWV+Q8R Bandulu, Serang Regency, Banten",
+     "crit": "Low",
+     "desc": "produksi vegan leather",
+     "id": "ANYER - 009",
+     "lat": -6.103005,
+     "layout": "https://drive.google.com/drive/folders/1VcHkzUxZNpMZBgLXy4AD66B7bJdcLRm7?usp=drive_link",
+     "lng": 105.893272,
+     "map": "https://maps.app.goo.gl/4MHJj6DmhYFP526R8",
+     "map_label": "6° 6' 10.818\" S 105° 53' 35.7792\" E",
+     "name": "Vegan Leather",
+     "pic": "Maria Regina Caeli, Fajar Ari Nugroho",
+     "sbu": "Inovasi Indonesia Berkarya (IIB)",
+     "type": "Workshop"
+    }
+   },
+   {
+    "_id": "anyer-010",
+    "data": {
+     "address": "Taman kupu-kupu JL. Raya Anyar-Sirih, Jl. Raya Karang Bolong No.KM.133, RW.7, Bandulu, Anyar, Serang Regency, Banten 42166",
+     "crit": "High",
+     "desc": "konservasi, avieri,merchandise store",
+     "id": "ANYER - 010",
+     "lat": -6.1042495,
+     "layout": "https://drive.google.com/drive/folders/17DsWJlYacQxqjIzououhdOgBEN30KVwP?usp=drive_link",
+     "lng": 105.8840075,
+     "map": "https://maps.app.goo.gl/FRbMv2piYTaaeENP7",
+     "map_label": "Home of Butterflies, Anyer",
+     "name": "Rumah Kupu-Kupu Bandulu",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "Tourism"
+    }
+   },
+   {
+    "_id": "anyer-011",
+    "data": {
+     "address": "VVWJ+VQM Bandulu, Serang Regency, Banten",
+     "crit": "High",
+     "desc": "villa pribadi owner",
+     "id": "ANYER - 011",
+     "lat": -6.102778,
+     "layout": "https://drive.google.com/drive/folders/1XxeAarb-uyjFcjogA894qcpX0MslDvBk?usp=sharing",
+     "lng": 105.881934,
+     "map": "https://maps.app.goo.gl/GGtijEwQvTbnuewU7",
+     "map_label": "6° 6' 10.0008\" S 105° 52' 54.9624\" E",
+     "name": "Villa Utama",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "Private Area"
+    }
+   },
+   {
+    "_id": "anyer-012",
+    "data": {
+     "address": "Jl. Raya Karang Bolong No.2, Bandulu, Kec. Anyar, Kabupaten Serang, Banten 42166",
+     "crit": "High",
+     "desc": "kantor untuk keperluan yayasan",
+     "id": "ANYER - 012",
+     "lat": -6.1037907,
+     "layout": "https://drive.google.com/drive/folders/1UYkK83-chawN-dFW89elnyvRZwrxlIKs?usp=drive_link",
+     "lng": 105.8825924,
+     "map": "https://maps.app.goo.gl/J4VkQUstWTV8tvXbA",
+     "map_label": "Yayasan Sinar Matahati Chakra Hadi Rasa",
+     "name": "Kantor Yayasan",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "Office"
+    }
+   },
+   {
+    "_id": "anyer-013",
+    "data": {
+     "address": "Jl. Raya Anyer-Sirih Jl. Raya Karang Bolong No.KM 133,6, Bandulu, Kec. Anyar, Kabupaten Serang, Banten 42166",
+     "crit": "High",
+     "desc": "sekolah sosial",
+     "id": "ANYER - 013",
+     "lat": -6.1023336,
+     "layout": "https://drive.google.com/drive/folders/1wmHyS1oDdu0MVzKqfHXMd2bOJtyoulEY?usp=sharing",
+     "lng": 105.8838943,
+     "map": "https://maps.app.goo.gl/4P38srK4xRYgBeB28",
+     "map_label": "Rumah Tukik (Taman Bacaan Masyarakat)",
+     "name": "Tukik Taman Bacaan Masyarakat (TBM)",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "NGO"
+    }
+   },
+   {
+    "_id": "anyer-014",
+    "data": {
+     "address": "VVJJ+M6J, Kamasan, Cinangka, Serang Regency, Banten 42167",
+     "crit": "High",
+     "desc": "kembang biak dan research",
+     "id": "ANYER - 014",
+     "lat": -6.118313,
+     "layout": "https://drive.google.com/drive/folders/1hhJ9QqV1FEX9hpOWYW71GT-GdCs5teP2?usp=sharing",
+     "lng": 105.880562,
+     "map": "https://maps.app.goo.gl/cmV9tT5XA4xFTnWx6",
+     "map_label": "Amandalu cherax farm",
+     "name": "Kolam Lobster",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "Vegetation/Aquaculture"
+    }
+   },
+   {
+    "_id": "anyer-015",
+    "data": {
+     "address": "VVXR+3MC Bandulu, Serang Regency, Banten",
+     "crit": "High",
+     "desc": "perkebunan",
+     "id": "ANYER - 015",
+     "lat": -6.102322,
+     "layout": "https://drive.google.com/drive/folders/1R82WIMlrbXCwfTWAq-K6tuEtsxKAkdg7?usp=drive_link",
+     "lng": 105.891634,
+     "map": "https://maps.app.goo.gl/n7YMam12F2y3masAA",
+     "map_label": "6° 6' 8.3592\" S 105° 53' 29.8824\" E",
+     "name": "Kebun Pisang",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "Vegetation/Aquaculture, Office"
+    }
+   },
+   {
+    "_id": "anyer-016",
+    "data": {
+     "address": "VW75+GG8, Jl. Makam KH. Syam'un', Mekarsari, Kec. Anyar, Kabupaten Serang, Banten 42167",
+     "crit": "High",
+     "desc": "perkebunan buah naga",
+     "id": "ANYER - 016",
+     "lat": -6.136188,
+     "layout": "https://drive.google.com/drive/folders/1CeuLzHBW1vOQoZvTQtLsgo4H47uX6aOH?usp=drive_link",
+     "lng": 105.908812,
+     "map": "https://maps.app.goo.gl/k3NV1nueLm8TjCqJ9",
+     "map_label": "Dragon Fruit Plantation Anyer",
+     "name": "Kebun Buah Naga",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "Vegetation/Aquaculture"
+    }
+   },
+   {
+    "_id": "anyer-017",
+    "data": {
+     "address": "RVXJ+V59 Kubang Baros, Serang Regency, Banten",
+     "crit": "Low",
+     "desc": "perkebunan",
+     "id": "ANYER - 017",
+     "lat": -6.150337,
+     "layout": "https://drive.google.com/drive/folders/1dGf5HvlTn1L9IExBYVFc1n1QYaD6JU1U?usp=drive_link",
+     "lng": 105.880481,
+     "map": "https://maps.app.goo.gl/47ESQF9nfHKE8XDu5",
+     "map_label": "6° 9' 1.2132\" S 105° 52' 49.7316\" E",
+     "name": "Baros",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "Vegetation/Aquaculture"
+    }
+   },
+   {
+    "_id": "anyer-018",
+    "data": {
+     "address": "Cikolelet, Anyar, Serang Regency, Banten 42167",
+     "crit": "Low",
+     "desc": "perkebunan dan kolam ikan",
+     "id": "ANYER - 018",
+     "lat": -6.156282,
+     "layout": "https://drive.google.com/drive/folders/1RyjOoJGDZxBrESHxFfrMTWPRxOOCHy2_?usp=drive_link",
+     "lng": 105.914906,
+     "map": "https://maps.app.goo.gl/JTMji8SjhwcH7tbr5",
+     "map_label": "Kolam Gurame Cikolelet",
+     "name": "Kolam Gurame Cikolelet",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "Vegetation/Aquaculture"
+    }
+   },
+   {
+    "_id": "anyer-019",
+    "data": {
+     "address": "RWQ3+FG3 Cikolelet, Serang Regency, Banten",
+     "crit": "Low",
+     "desc": "perkebunan",
+     "id": "ANYER - 019",
+     "lat": -6.161358,
+     "layout": "https://drive.google.com/drive/folders/1RmplIz_gx_CW23Azr2TdtpIDSlqOqW5t?usp=drive_link",
+     "lng": 105.903801,
+     "map": "https://maps.app.goo.gl/YhWeG6tBRSapMSEe9",
+     "map_label": "6° 9' 40.8888\" S 105° 54' 13.6836\" E",
+     "name": "Sereh Wangi",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "Vegetation/Aquaculture"
+    }
+   },
+   {
+    "_id": "anyer-020",
+    "data": {
+     "address": "VVWP+R5X, Bandulu, Anyar, Serang Regency, Banten 42166",
+     "crit": "High",
+     "desc": "budidaya anggrek",
+     "id": "ANYER - 020",
+     "lat": -6.102938,
+     "layout": "https://drive.google.com/drive/folders/1mVJN9NVn6SjOPyKHfbsfJNc99H42D3zE?usp=sharing",
+     "lng": 105.885437,
+     "map": "https://maps.app.goo.gl/mdQA5VifsrAekFUS9",
+     "map_label": "Yayu orchids green house",
+     "name": "Greenhouse",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "Vegetation/Aquaculture"
+    }
+   },
+   {
+    "_id": "anyer-021",
+    "data": {
+     "address": "VVWM+V28 Bandulu, Serang Regency, Banten",
+     "crit": "Low",
+     "desc": "koperasi",
+     "id": "ANYER - 021",
+     "lat": -6.102845,
+     "layout": "https://drive.google.com/drive/folders/1xyzu-F3UWAzEhBRXWND_x1EkCPpvylWn?usp=sharing",
+     "lng": 105.882566,
+     "map": "https://maps.app.goo.gl/MdpydsykgCXVJYf27",
+     "map_label": "6° 6' 10.242\" S 105° 52' 57.2376\" E",
+     "name": "Koperasi Serba Usaha Kasih Ibu",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "NGO"
+    }
+   },
+   {
+    "_id": "anyer-022",
+    "data": {
+     "address": "Jl. Raya Anyer Gg. H. Mail No.Km. 133, Bandulu, Kec. Anyar, Kabupaten Serang, Banten 42166",
+     "crit": "Low",
+     "desc": "workshop pottery, terbuka untuk umum",
+     "id": "ANYER - 022",
+     "lat": -6.1024695,
+     "layout": "https://drive.google.com/drive/folders/1CGMqzGhyY0v9DinCcvBL5ckgLWNRzvuX?usp=sharing",
+     "lng": 105.8824522,
+     "map": "https://maps.app.goo.gl/rz1chPUuRy3y78q39",
+     "map_label": "Pelatihan Penjualan Gerabah J2 Pottery",
+     "name": "JJ Pottery",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "Tourism"
+    }
+   },
+   {
+    "_id": "anyer-023",
+    "data": {
+     "address": "JL. Raya Desa, Tambang Ayam, Kec. Anyar, Kabupaten Serang, Banten 42166",
+     "crit": "High",
+     "desc": "area villa, kebun",
+     "id": "ANYER - 023",
+     "lat": -6.0914184,
+     "layout": "https://drive.google.com/drive/folders/1I4_R8GXjY2kyf3AB5emrjix-gpxG_Pao?usp=sharing",
+     "lng": 105.8864195,
+     "map": "https://maps.app.goo.gl/Vvbpc6QbJ1N5DQCe6",
+     "map_label": "TAMAN BATU ANYER",
+     "name": "Taman Batu",
+     "pic": "Rusli Saleh",
+     "sbu": "Dinara Semilir Indah (DINARA)",
+     "type": "Private Area"
+    }
+   },
+   {
+    "_id": "anyer-024",
+    "data": {
+     "address": "WV2W+C2C Bandulu, Serang Regency, Banten",
+     "crit": "Medium",
+     "desc": "penggilingan padi untuk pakan",
+     "id": "ANYER - 024",
+     "lat": -6.098936,
+     "layout": "https://drive.google.com/drive/folders/1FASbfGKjsiOVMoOV1Wmc8WXFDhAUN-it?usp=sharing",
+     "lng": 105.89501,
+     "map": "https://maps.app.goo.gl/XcuHtFaytL41M27T6",
+     "map_label": "6° 5' 56.1707\" S 105° 53' 42.0349\" E",
+     "name": "Penggilingan Padi",
+     "pic": "Suryanti",
+     "sbu": "Yayasan Sinar Mata Hari Chakra Hadi Rasa (SMHCHR)",
+     "type": "Vegetation/Aquaculture"
+    }
+   }
+  ]
+ }
+}
